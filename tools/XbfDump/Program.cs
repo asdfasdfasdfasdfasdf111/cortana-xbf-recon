@@ -5,7 +5,8 @@ class Program
 {
     static int Main(string[] args)
     {
-        if (args.Length < 1) { Console.WriteLine("usage: xbftool <file.xbf> [xaml|json]"); return 1; }
+        if (args.Length >= 3 && args[0] == "cmpdir") return CompareDirs(args[1], args[2]);
+        if (args.Length < 1) { Console.WriteLine("usage: XbfDump <file.xbf> [xaml|json|props|types] | XbfDump cmpdir <dirA> <dirB>"); return 1; }
         var mode = args.Length > 1 ? args[1] : "xaml";
         try
         {
@@ -29,6 +30,27 @@ class Program
             Console.Error.WriteLine(e.StackTrace);
             return 2;
         }
+    }
+
+    static int CompareDirs(string a, string b)
+    {
+        int eq = 0, ne = 0, err = 0;
+        foreach (var f in System.IO.Directory.GetFiles(a, "*.xbf", System.IO.SearchOption.AllDirectories).OrderBy(x => x, StringComparer.Ordinal))
+        {
+            var rel = System.IO.Path.GetRelativePath(a, f);
+            var orig = System.IO.Path.Combine(b, rel);
+            try
+            {
+                var ta = new XbfReader(f).RootObject.ToString();
+                var tb = new XbfReader(orig).RootObject.ToString();
+                var same = ta == tb;
+                Console.WriteLine("CMP " + rel + " " + (same ? "EQUAL" : "DIFF") + " lenA=" + ta.Length + " lenB=" + tb.Length);
+                if (same) eq++; else ne++;
+            }
+            catch (Exception e) { err++; Console.WriteLine("CMP " + rel + " ERR " + e.Message); }
+        }
+        Console.WriteLine("CMPTOTAL eq=" + eq + " ne=" + ne + " err=" + err);
+        return 0;
     }
 
     static string ToJson(XbfObject o)

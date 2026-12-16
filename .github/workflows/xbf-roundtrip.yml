@@ -21,5 +21,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
+      - name: Semantic compare (XbfAnalyzer parse: produced vs original)
+        run: dotnet run --project tools/XbfDump/XbfDump.csproj -c Release -- cmpdir out xbf
       - name: XbfDump sanity (XbfAnalyzer re-parse)
         run: dotnet run --project tools/XbfDump/XbfDump.csproj -c Release -- xbf/Views/SearchBoxControl.xbf xaml

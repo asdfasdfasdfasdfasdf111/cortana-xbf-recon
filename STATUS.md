@@ -67,3 +67,12 @@
   1. `<Page.State>` / `<UserControl.State>`（6 页，owner 类型未知）
   2. Storyboard 里的 `TargetName=` 报错（GreetingsControl 12:42、Chrome 27:72、COOBEPage 26:96、Dictionary 317:88…）
      —— TargetName 引用的对象在同一文件里有 x:Name，但仍报错，原因待查
+
+## 01:31 — **53/53 页全部能产出 XBF**
+- pass6：Storyboard.TargetName/TargetProperty 前缀（minitest 证实）、
+  `common:VisualStateHelper.State`（property 表里 owner=VisualStateHelper，namespace 从 type 表查）、
+  `Clip.ToBounds`、`DiscreteObjectKeyFrame Value="Visible"` 枚举值改写法、
+  SynthMember.IsAttachable/IsDependencyProperty=true（让 `Type.Member` 附加属性语法过关）、
+  `ShowsScrollingPlaceholders` 回退为裸属性（HomeburgerMenuListView 自己的成员，不是 ScrollViewer attached）
+- **TOTAL=53 same=0 diff=53 err=0**（produced 全部 >0，无异常）
+- 下一步：produced XBF 落盘 → XbfDump cmpdir 做语义树对比（新加的第 4 步）

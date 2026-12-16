@@ -5,6 +5,7 @@ Add-Type -AssemblyName System.Runtime.WindowsRuntime
 $null = [Windows.UI.Xaml.Markup.XamlBinaryWriter, Windows.UI.Xaml, ContentType=WindowsRuntime]
 $null = [Windows.Storage.Streams.InMemoryRandomAccessStream, Windows.Storage.Streams, ContentType=WindowsRuntime]
 $null = [Windows.Storage.Streams.DataWriter, Windows.Storage.Streams, ContentType=WindowsRuntime]
+$null = [Windows.Storage.Streams.DataReader, Windows.Storage.Streams, ContentType=WindowsRuntime]
 
 # ---- build + load minimal IXamlMetadataProvider (csc, .NET Framework + WinMD) ----
 $csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
@@ -65,6 +66,17 @@ foreach ($f in $files) {
         $ins.Add($in); $outs.Add($out)
         $r = [Windows.UI.Xaml.Markup.XamlBinaryWriter]::Write($ins, $outs, $provider)
 
+        if ($out.Size -gt 0) {
+            $out.Seek(0) | Out-Null
+            $dr = New-Object Windows.Storage.Streams.DataReader($out)
+            $null = Await ($dr.LoadAsync([uint32]$out.Size)) ([uint32])
+            $buf = New-Object byte[] $out.Size
+            $dr.ReadBytes($buf)
+            $dest = Join-Path (Join-Path (Get-Location) 'out') ($rel -replace '\.xaml$', '.xbf')
+            $dd = Split-Path $dest -Parent
+            if (-not (Test-Path $dd)) { New-Item -ItemType Directory -Path $dd -Force | Out-Null }
+            [System.IO.File]::WriteAllBytes($dest, $buf)
+        }
         $origLen = if (Test-Path $origPath) { (Get-Item $origPath).Length } else { -1 }
         $same = ($out.Size -eq $origLen)
         if ($same) { $exact++ } else { $diff++ }
