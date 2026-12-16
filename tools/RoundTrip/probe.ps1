@@ -22,7 +22,14 @@ TryWrite $minXaml $null
 
 "--- csc provider"
 $csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-& $csc /nologo /t:library /out:provider.dll /r:C:\Windows\System32\WinMetadata\Windows.UI.Xaml.winmd /r:C:\Windows\System32\WinMetadata\Windows.Foundation.winmd /r:System.Runtime.WindowsRuntime.dll tools\RoundTrip\provider.cs 2>&1 | Out-String | Write-Output
+$facade = Get-ChildItem 'C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework' -Directory -ErrorAction SilentlyContinue |
+          Sort-Object Name -Descending | ForEach-Object { Join-Path $_.FullName 'Facades\System.Runtime.dll' } |
+          Where-Object { Test-Path $_ } | Select-Object -First 1
+"facade=$facade"
+$refs = @('C:\Windows\System32\WinMetadata\Windows.UI.Xaml.winmd','C:\Windows\System32\WinMetadata\Windows.Foundation.winmd','C:\Windows\System32\WinMetadata\Windows.Foundation.FoundationContract.winmd','System.Runtime.WindowsRuntime.dll')
+if ($facade) { $refs += $facade }
+$cscArgs = @('/nologo','/t:library','/out:provider.dll') + ($refs | ForEach-Object { '/r:' + $_ }) + @('tools\RoundTrip\provider.cs')
+& $csc @cscArgs 2>&1 | Out-String | Write-Output
 if (Test-Path provider.dll) {
     try {
         $asm = [Reflection.Assembly]::LoadFrom((Resolve-Path provider.dll).Path)
