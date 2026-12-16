@@ -952,14 +952,14 @@
             <Grid.Resources>
                 <Storyboard x:Key="TurnChangeStoryboard">
                     <Storyboard.Children>
-                        <DoubleAnimationUsingKeyFrames TargetName="ReactiveContent" TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)">
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ReactiveContent" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)">
                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                 <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
                                 <DiscreteDoubleKeyFrame KeyTime="0.2" Value="28" />
                                 <SplineDoubleKeyFrame KeySpline="0.1, 0.9, 0.2, 1" KeyTime="0.8" Value="0" />
                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                         </DoubleAnimationUsingKeyFrames>
-                        <DoubleAnimationUsingKeyFrames TargetName="ReactiveContent" TargetProperty="Opacity">
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ReactiveContent" Storyboard.TargetProperty="Opacity">
                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                 <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
                                 <DiscreteDoubleKeyFrame KeyTime="0.2" Value="0" />
@@ -1273,12 +1273,12 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ReactiveContent">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility" Storyboard.TargetName="ReactiveContent">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="LocationPickerContent">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility" Storyboard.TargetName="LocationPickerContent">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -1291,12 +1291,12 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ReactiveContent">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility" Storyboard.TargetName="ReactiveContent">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="LocationPickerContent">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility" Storyboard.TargetName="LocationPickerContent">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -1313,17 +1313,17 @@
                             <VisualTransition.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <DoubleAnimation TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" TargetName="TurnTipChromeGrid" To="0" Duration="00:00:00.200">
+                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" Storyboard.TargetName="TurnTipChromeGrid" To="0" Duration="00:00:00.200">
                                             <DoubleAnimation.EasingFunction>
                                                 <QuadraticEase EasingMode="EaseOut" />
                                             </DoubleAnimation.EasingFunction>
                                         </DoubleAnimation>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="TurnTipChromeGrid">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility" Storyboard.TargetName="TurnTipChromeGrid">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <DoubleAnimation TargetProperty="Opacity" TargetName="TurnTipChromeGrid" To="1" Duration="00:00:00.100">
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" Storyboard.TargetName="TurnTipChromeGrid" To="1" Duration="00:00:00.100">
                                             <DoubleAnimation.EasingFunction>
                                                 <QuadraticEase EasingMode="EaseOut" />
                                             </DoubleAnimation.EasingFunction>
@@ -1336,17 +1336,17 @@
                             <VisualTransition.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <DoubleAnimation TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" TargetName="TurnTipChromeGrid" To="20" Duration="00:00:00.200">
+                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" Storyboard.TargetName="TurnTipChromeGrid" To="20" Duration="00:00:00.200">
                                             <DoubleAnimation.EasingFunction>
                                                 <QuadraticEase EasingMode="EaseIn" />
                                             </DoubleAnimation.EasingFunction>
                                         </DoubleAnimation>
-                                        <DoubleAnimation TargetProperty="Opacity" TargetName="TurnTipChromeGrid" To="0" Duration="00:00:00.100">
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" Storyboard.TargetName="TurnTipChromeGrid" To="0" Duration="00:00:00.100">
                                             <DoubleAnimation.EasingFunction>
                                                 <QuadraticEase EasingMode="EaseIn" />
                                             </DoubleAnimation.EasingFunction>
                                         </DoubleAnimation>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="TurnTipChromeGrid">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility" Storyboard.TargetName="TurnTipChromeGrid">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0.2" Value="Collapsed" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -1362,9 +1362,9 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <DoubleAnimation TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" TargetName="TurnTipChromeGrid" To="20" Duration="0" />
-                                        <DoubleAnimation TargetProperty="Opacity" TargetName="TurnTipChromeGrid" To="0" Duration="0" />
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="TurnTipChromeGrid">
+                                        <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" Storyboard.TargetName="TurnTipChromeGrid" To="20" Duration="0" />
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" Storyboard.TargetName="TurnTipChromeGrid" To="0" Duration="0" />
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility" Storyboard.TargetName="TurnTipChromeGrid">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>

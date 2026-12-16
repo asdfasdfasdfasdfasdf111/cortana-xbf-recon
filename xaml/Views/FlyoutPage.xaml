@@ -19,7 +19,7 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="ReactiveCat1ControlHost">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ReactiveCat1ControlHost">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -32,7 +32,7 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="SharedWebViewControl">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="SharedWebViewControl">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -45,12 +45,12 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SharedWebViewControl" TargetProperty="(UIElement.Visibility)">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SharedWebViewControl" Storyboard.TargetProperty="(UIElement.Visibility)">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SharedWebViewControl" TargetProperty="(Control.IsEnabled)">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SharedWebViewControl" Storyboard.TargetProperty="(Control.IsEnabled)">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="False" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -63,7 +63,7 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="MinimalHomeToolTipControl">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="MinimalHomeToolTipControl">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>

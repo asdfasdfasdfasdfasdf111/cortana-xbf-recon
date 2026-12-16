@@ -589,12 +589,12 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="Default_Content">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility" Storyboard.TargetName="Default_Content">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="FullPageEditor_Content">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility" Storyboard.TargetName="FullPageEditor_Content">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -607,12 +607,12 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="Default_Content">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility" Storyboard.TargetName="Default_Content">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="FullPageEditor_Content">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility" Storyboard.TargetName="FullPageEditor_Content">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>

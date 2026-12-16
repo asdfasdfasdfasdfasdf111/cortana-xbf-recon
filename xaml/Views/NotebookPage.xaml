@@ -27,12 +27,12 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="ProgressBar">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ProgressBar">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.IsIndeterminate)" TargetName="ProgressBar">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.IsIndeterminate)" Storyboard.TargetName="ProgressBar">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="true" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -45,17 +45,17 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="NotebookContent">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="NotebookContent">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="ButtonBar">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ButtonBar">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="AddButton">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="AddButton">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -68,7 +68,7 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="NotebookContent">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="NotebookContent">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -81,22 +81,22 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="NotebookContent">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="NotebookContent">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="ButtonBar">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="ButtonBar">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="SaveButton">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="SaveButton">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="DeleteButton">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="DeleteButton">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -109,7 +109,7 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="NotebookContent">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="NotebookContent">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>

@@ -23,7 +23,7 @@
                                                     <VisualState.Storyboard>
                                                         <Storyboard>
                                                             <Storyboard.Children>
-                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="BorderBrush">
+                                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="BorderBrush">
                                                                     <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                         <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumLowBrush}" />
                                                                     </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -36,22 +36,22 @@
                                                     <VisualState.Storyboard>
                                                         <Storyboard>
                                                             <Storyboard.Children>
-                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RootGrid" Storyboard.TargetProperty="Background">
                                                                     <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                         <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlBackgroundBaseMediumLowBrush}" />
                                                                     </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 </ObjectAnimationUsingKeyFrames>
-                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="BorderBrush">
+                                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="BorderBrush">
                                                                     <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                         <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightTransparentBrush}" />
                                                                     </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 </ObjectAnimationUsingKeyFrames>
-                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
                                                                     <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                         <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseHighBrush}" />
                                                                     </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 </ObjectAnimationUsingKeyFrames>
-                                                                <PointerDownThemeAnimation TargetName="RootGrid" />
+                                                                <PointerDownThemeAnimation Storyboard.TargetName="RootGrid" />
                                                             </Storyboard.Children>
                                                         </Storyboard>
                                                     </VisualState.Storyboard>
@@ -60,17 +60,17 @@
                                                     <VisualState.Storyboard>
                                                         <Storyboard>
                                                             <Storyboard.Children>
-                                                                <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RootGrid" Storyboard.TargetProperty="Background">
                                                                     <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                         <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlBackgroundBaseLowBrush}" />
                                                                     </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 </ObjectAnimationUsingKeyFrames>
-                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
                                                                     <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                         <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledBaseLowBrush}" />
                                                                     </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 </ObjectAnimationUsingKeyFrames>
-                                                                <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="BorderBrush">
+                                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="BorderBrush">
                                                                     <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                         <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledTransparentBrush}" />
                                                                     </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -85,7 +85,7 @@
                                                     <VisualTransition.Storyboard>
                                                         <Storyboard>
                                                             <Storyboard.Children>
-                                                                <PointerUpThemeAnimation TargetName="RootGrid" />
+                                                                <PointerUpThemeAnimation Storyboard.TargetName="RootGrid" />
                                                             </Storyboard.Children>
                                                         </Storyboard>
                                                     </VisualTransition.Storyboard>
@@ -94,7 +94,7 @@
                                                     <VisualTransition.Storyboard>
                                                         <Storyboard>
                                                             <Storyboard.Children>
-                                                                <PointerUpThemeAnimation TargetName="RootGrid" />
+                                                                <PointerUpThemeAnimation Storyboard.TargetName="RootGrid" />
                                                             </Storyboard.Children>
                                                         </Storyboard>
                                                     </VisualTransition.Storyboard>

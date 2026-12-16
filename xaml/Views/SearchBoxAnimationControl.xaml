@@ -40,31 +40,31 @@
                                 <Storyboard x:Name="EntranceAnimation">
                                     <Storyboard.Children>
                                         <DoubleAnimation
-                                            TargetName="SearchBoxGrid"
-                                            TargetProperty="(UIElement.Opacity)"
+                                            Storyboard.TargetName="SearchBoxGrid"
+                                            Storyboard.TargetProperty="(UIElement.Opacity)"
                                             To="0"
                                             BeginTime="00:00:00.100"
                                             Duration="00:00:00.200" />
                                         <DoubleAnimation
-                                            TargetName="AnimationGrid"
-                                            TargetProperty="(UIElement.Opacity)"
+                                            Storyboard.TargetName="AnimationGrid"
+                                            Storyboard.TargetProperty="(UIElement.Opacity)"
                                             To="1"
                                             BeginTime="00:00:00.100"
                                             Duration="00:00:00.200" />
-                                        <DoubleAnimationUsingKeyFrames TargetName="MarqueeTextBlock" TargetProperty="(UIElement.Opacity)">
+                                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="MarqueeTextBlock" Storyboard.TargetProperty="(UIElement.Opacity)">
                                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
                                                 <DiscreteDoubleKeyFrame KeyTime="0.3" Value="1" />
                                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                                         </DoubleAnimationUsingKeyFrames>
-                                        <DoubleAnimationUsingKeyFrames TargetName="MarqueeTextTransform" TargetProperty="X">
+                                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="MarqueeTextTransform" Storyboard.TargetProperty="X">
                                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteDoubleKeyFrame KeyTime="0.3" Value="0" />
                                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                                         </DoubleAnimationUsingKeyFrames>
                                         <DoubleAnimation x:Name="TextRevealAnimation"
-                                            TargetName="TextRevealTransform"
-                                            TargetProperty="X"
+                                            Storyboard.TargetName="TextRevealTransform"
+                                            Storyboard.TargetProperty="X"
                                             From="0"
                                             To="300"
                                             BeginTime="00:00:00.300"
@@ -81,24 +81,24 @@
                             <VisualState.Storyboard>
                                 <Storyboard x:Name="MarqueeAnimation">
                                     <Storyboard.Children>
-                                        <DoubleAnimationUsingKeyFrames TargetName="SearchBoxGrid" TargetProperty="(UIElement.Opacity)">
+                                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SearchBoxGrid" Storyboard.TargetProperty="(UIElement.Opacity)">
                                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
                                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                                         </DoubleAnimationUsingKeyFrames>
-                                        <DoubleAnimationUsingKeyFrames TargetName="AnimationGrid" TargetProperty="(UIElement.Opacity)">
+                                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="AnimationGrid" Storyboard.TargetProperty="(UIElement.Opacity)">
                                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
                                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                                         </DoubleAnimationUsingKeyFrames>
-                                        <DoubleAnimationUsingKeyFrames TargetName="MarqueeTextBlock" TargetProperty="(UIElement.Opacity)">
+                                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="MarqueeTextBlock" Storyboard.TargetProperty="(UIElement.Opacity)">
                                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
                                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                                         </DoubleAnimationUsingKeyFrames>
                                         <DoubleAnimation x:Name="MarqueeTextAnimation"
-                                            TargetName="MarqueeTextTransform"
-                                            TargetProperty="X"
+                                            Storyboard.TargetName="MarqueeTextTransform"
+                                            Storyboard.TargetProperty="X"
                                             From="0"
                                             To="0"
                                             Duration="00:00:00">
@@ -106,7 +106,7 @@
                                                 <QuadraticEase EasingMode="EaseOut" />
                                             </DoubleAnimation.EasingFunction>
                                         </DoubleAnimation>
-                                        <DoubleAnimationUsingKeyFrames TargetName="TextRevealTransform" TargetProperty="X">
+                                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="TextRevealTransform" Storyboard.TargetProperty="X">
                                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteDoubleKeyFrame KeyTime="0" Value="300" />
                                             </DoubleAnimationUsingKeyFrames.KeyFrames>
@@ -119,31 +119,31 @@
                             <VisualState.Storyboard>
                                 <Storyboard x:Name="ResetAnimation">
                                     <Storyboard.Children>
-                                        <DoubleAnimationUsingKeyFrames TargetName="SearchBoxGrid" TargetProperty="(UIElement.Opacity)">
+                                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SearchBoxGrid" Storyboard.TargetProperty="(UIElement.Opacity)">
                                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
                                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                                         </DoubleAnimationUsingKeyFrames>
-                                        <DoubleAnimationUsingKeyFrames TargetName="AnimationGrid" TargetProperty="(UIElement.Opacity)">
+                                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="AnimationGrid" Storyboard.TargetProperty="(UIElement.Opacity)">
                                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
                                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                                         </DoubleAnimationUsingKeyFrames>
-                                        <DoubleAnimationUsingKeyFrames TargetName="MarqueeTextBlock" TargetProperty="(UIElement.Opacity)">
+                                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="MarqueeTextBlock" Storyboard.TargetProperty="(UIElement.Opacity)">
                                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
                                                 <LinearDoubleKeyFrame KeyTime="0.2" Value="0" />
                                                 <DiscreteDoubleKeyFrame KeyTime="0.2" Value="1" />
                                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                                         </DoubleAnimationUsingKeyFrames>
-                                        <DoubleAnimationUsingKeyFrames TargetName="MarqueeTextTransform" TargetProperty="X">
+                                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="MarqueeTextTransform" Storyboard.TargetProperty="X">
                                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteDoubleKeyFrame KeyTime="0.2" Value="0" />
                                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                                         </DoubleAnimationUsingKeyFrames>
                                         <DoubleAnimation
-                                            TargetName="TextRevealTransform"
-                                            TargetProperty="X"
+                                            Storyboard.TargetName="TextRevealTransform"
+                                            Storyboard.TargetProperty="X"
                                             From="0"
                                             To="300"
                                             BeginTime="00:00:00.200"

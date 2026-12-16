@@ -314,12 +314,12 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Foreground" TargetName="Content">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Foreground" Storyboard.TargetName="Content">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AppBarItemPointerOverForegroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Background" TargetName="RootGrid">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Background" Storyboard.TargetName="RootGrid">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AppBarItemPointerOverBackgroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -332,12 +332,12 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Foreground" TargetName="Content">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Foreground" Storyboard.TargetName="Content">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AppBarItemPressedForegroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Background" TargetName="RootGrid">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Background" Storyboard.TargetName="RootGrid">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AppBarItemForegroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -350,7 +350,7 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Visibility">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RootGrid" Storyboard.TargetProperty="Visibility">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -367,8 +367,8 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="FocusVisualWhite" />
-                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="FocusVisualBlack" />
+                                                        <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="FocusVisualWhite" />
+                                                        <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="FocusVisualBlack" />
                                                     </Storyboard.Children>
                                                 </Storyboard>
                                             </VisualState.Storyboard>
@@ -425,12 +425,12 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Foreground" TargetName="Content">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Foreground" Storyboard.TargetName="Content">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AppBarItemPointerOverForegroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Background" TargetName="RootGrid">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Background" Storyboard.TargetName="RootGrid">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AppBarItemPointerOverBackgroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -443,12 +443,12 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Foreground" TargetName="Content">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Foreground" Storyboard.TargetName="Content">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AppBarItemPressedForegroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Background" TargetName="RootGrid">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Background" Storyboard.TargetName="RootGrid">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AppBarItemForegroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -461,7 +461,7 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Visibility">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RootGrid" Storyboard.TargetProperty="Visibility">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -478,8 +478,8 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="FocusVisualWhite" />
-                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="FocusVisualBlack" />
+                                                        <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="FocusVisualWhite" />
+                                                        <DoubleAnimation Duration="0" To="1" Storyboard.TargetProperty="Opacity" Storyboard.TargetName="FocusVisualBlack" />
                                                     </Storyboard.Children>
                                                 </Storyboard>
                                             </VisualState.Storyboard>
@@ -668,12 +668,12 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RootGrid" Storyboard.TargetProperty="Background">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemPointerOverBackgroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="Content" TargetProperty="Foreground">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Content" Storyboard.TargetProperty="Foreground">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemPointerOverForegroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -686,17 +686,17 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RootGrid" Storyboard.TargetProperty="Background">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemForegroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="Content" TargetProperty="Foreground">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Content" Storyboard.TargetProperty="Foreground">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemPressedForegroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="TextLabel" TargetProperty="Foreground">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="TextLabel" Storyboard.TargetProperty="Foreground">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemPressedForegroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -709,12 +709,12 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="Content" TargetProperty="Foreground">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Content" Storyboard.TargetProperty="Foreground">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemDisabledForegroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="TextLabel" TargetProperty="Foreground">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="TextLabel" Storyboard.TargetProperty="Foreground">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemDisabledForegroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -731,8 +731,8 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <DoubleAnimation TargetName="FocusVisualWhite" TargetProperty="Opacity" To="1" Duration="0" />
-                                                        <DoubleAnimation TargetName="FocusVisualBlack" TargetProperty="Opacity" To="1" Duration="0" />
+                                                        <DoubleAnimation Storyboard.TargetName="FocusVisualWhite" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                                                        <DoubleAnimation Storyboard.TargetName="FocusVisualBlack" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
                                                     </Storyboard.Children>
                                                 </Storyboard>
                                             </VisualState.Storyboard>
@@ -747,12 +747,12 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RootGrid" Storyboard.TargetProperty="Background">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemForegroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="Content" TargetProperty="Foreground">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Content" Storyboard.TargetProperty="Foreground">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemPressedForegroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -799,12 +799,12 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPlaceholder" TargetProperty="(TextBlock.Foreground)">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPlaceholder" Storyboard.TargetProperty="(TextBlock.Foreground)">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="LayoutRoot" TargetProperty="(Grid.Background)">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="LayoutRoot" Storyboard.TargetProperty="(Grid.Background)">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightListMediumBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -817,7 +817,7 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPlaceholder" TargetProperty="(TextBlock.Foreground)">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPlaceholder" Storyboard.TargetProperty="(TextBlock.Foreground)">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledBaseMediumLowBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -830,12 +830,12 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPlaceholder" TargetProperty="(TextBlock.Foreground)">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPlaceholder" Storyboard.TargetProperty="(TextBlock.Foreground)">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="LayoutRoot" TargetProperty="(Grid.Background)">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="LayoutRoot" Storyboard.TargetProperty="(Grid.Background)">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightListLowBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>

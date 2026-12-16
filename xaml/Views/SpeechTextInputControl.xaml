@@ -77,12 +77,12 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SpeechButton" TargetProperty="Background">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SpeechButton" Storyboard.TargetProperty="Background">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechButtonTransparentBackgroundBrush}" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SpeechButton" TargetProperty="Foreground">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SpeechButton" Storyboard.TargetProperty="Foreground">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0">
                                                     <DiscreteObjectKeyFrame.Value>
@@ -91,7 +91,7 @@
                                                 </DiscreteObjectKeyFrame>
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SpeechTextInputGrid" TargetProperty="Background">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SpeechTextInputGrid" Storyboard.TargetProperty="Background">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0">
                                                     <DiscreteObjectKeyFrame.Value>
@@ -100,7 +100,7 @@
                                                 </DiscreteObjectKeyFrame>
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SpeechContentLabel" TargetProperty="Foreground">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SpeechContentLabel" Storyboard.TargetProperty="Foreground">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0">
                                                     <DiscreteObjectKeyFrame.Value>
@@ -117,22 +117,22 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SpeechButton" TargetProperty="Background">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SpeechButton" Storyboard.TargetProperty="Background">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechButtonTransparentBackgroundBrush}" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SpeechButton" TargetProperty="Foreground">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SpeechButton" Storyboard.TargetProperty="Foreground">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechButtonGrayForegroundBrush}" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SpeechTextInputGrid" TargetProperty="Background">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SpeechTextInputGrid" Storyboard.TargetProperty="Background">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechTextInputGridHighOpacityBackgroundBrush}" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SpeechContentLabel" TargetProperty="Foreground">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SpeechContentLabel" Storyboard.TargetProperty="Foreground">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechContentLabelActiveInputForegroundBrush}" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -145,22 +145,22 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SpeechButton" TargetProperty="Background">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SpeechButton" Storyboard.TargetProperty="Background">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechButtonTransparentBackgroundBrush}" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SpeechButton" TargetProperty="Foreground">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SpeechButton" Storyboard.TargetProperty="Foreground">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechButtonGrayForegroundBrush}" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SpeechTextInputGrid" TargetProperty="Background">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SpeechTextInputGrid" Storyboard.TargetProperty="Background">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechTextInputGridHighOpacityBackgroundBrush}" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SpeechContentLabel" TargetProperty="Foreground">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SpeechContentLabel" Storyboard.TargetProperty="Foreground">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AccentHighBrush}" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -173,22 +173,22 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SpeechButton" TargetProperty="Background">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SpeechButton" Storyboard.TargetProperty="Background">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechButtonNoFocusBackgroundBrush}" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SpeechButton" TargetProperty="Foreground">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SpeechButton" Storyboard.TargetProperty="Foreground">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechButtonNoFocusForegroundBrush}" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SpeechTextInputGrid" TargetProperty="Background">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SpeechTextInputGrid" Storyboard.TargetProperty="Background">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechTextInputGridLowOpacityBackgroundBrush}" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetName="SpeechContentLabel" TargetProperty="Foreground">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SpeechContentLabel" Storyboard.TargetProperty="Foreground">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechContentLabelNoFocusForegroundBrush}" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>

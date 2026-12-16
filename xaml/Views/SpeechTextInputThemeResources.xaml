@@ -55,17 +55,17 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="Background">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border" Storyboard.TargetProperty="Background">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechButtonBackgroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource SystemBaseHighBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="BorderBrush">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border" Storyboard.TargetProperty="BorderBrush">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechTextInputBorderFocusBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -78,12 +78,12 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="Background">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border" Storyboard.TargetProperty="Background">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource SpeechButtonPressedBackgroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource SpeechButtonPressedForegroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -96,17 +96,17 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="Background">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border" Storyboard.TargetProperty="Background">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource SpeechButtonDisabledBackgroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource SpeechButtonDisabledForegroundThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="Border" TargetProperty="BorderBrush">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border" Storyboard.TargetProperty="BorderBrush">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource SpeechButtonDisabledBorderThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -160,7 +160,7 @@
                                                                         <VisualState.Storyboard>
                                                                             <Storyboard>
                                                                                 <Storyboard.Children>
-                                                                                    <ObjectAnimationUsingKeyFrames TargetName="GlyphElement" TargetProperty="Foreground">
+                                                                                    <ObjectAnimationUsingKeyFrames Storyboard.TargetName="GlyphElement" Storyboard.TargetProperty="Foreground">
                                                                                         <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                                             <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemChromeBlackMediumLowColor}" />
                                                                                         </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -173,7 +173,7 @@
                                                                         <VisualState.Storyboard>
                                                                             <Storyboard>
                                                                                 <Storyboard.Children>
-                                                                                    <ObjectAnimationUsingKeyFrames TargetName="GlyphElement" TargetProperty="Foreground">
+                                                                                    <ObjectAnimationUsingKeyFrames Storyboard.TargetName="GlyphElement" Storyboard.TargetProperty="Foreground">
                                                                                         <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                                             <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AccentHighBrush}" />
                                                                                         </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -186,12 +186,12 @@
                                                                         <VisualState.Storyboard>
                                                                             <Storyboard>
                                                                                 <Storyboard.Children>
-                                                                                    <ObjectAnimationUsingKeyFrames TargetName="BorderElement" TargetProperty="Background">
+                                                                                    <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderElement" Storyboard.TargetProperty="Background">
                                                                                         <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                                             <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AccentHighBrush}" />
                                                                                         </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                                     </ObjectAnimationUsingKeyFrames>
-                                                                                    <ObjectAnimationUsingKeyFrames TargetName="GlyphElement" TargetProperty="Foreground">
+                                                                                    <ObjectAnimationUsingKeyFrames Storyboard.TargetName="GlyphElement" Storyboard.TargetProperty="Foreground">
                                                                                         <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                                             <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemChromeWhiteColor}" />
                                                                                         </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -204,7 +204,7 @@
                                                                         <VisualState.Storyboard>
                                                                             <Storyboard>
                                                                                 <Storyboard.Children>
-                                                                                    <DoubleAnimation TargetName="BorderElement" TargetProperty="Opacity" To="0" Duration="0" />
+                                                                                    <DoubleAnimation Storyboard.TargetName="BorderElement" Storyboard.TargetProperty="Opacity" To="0" Duration="0" />
                                                                                 </Storyboard.Children>
                                                                             </Storyboard>
                                                                         </VisualState.Storyboard>
@@ -240,27 +240,27 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="HeaderContentPresenter" TargetProperty="Foreground">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="HeaderContentPresenter" Storyboard.TargetProperty="Foreground">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledBaseLowBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="BorderElement" TargetProperty="Background">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderElement" Storyboard.TargetProperty="Background">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlBackgroundBaseLowBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="BorderElement" TargetProperty="BorderBrush">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderElement" Storyboard.TargetProperty="BorderBrush">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechButtonDisabledBorderThemeBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentElement" TargetProperty="Foreground">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentElement" Storyboard.TargetProperty="Foreground">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledChromeDisabledLowBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="PlaceholderTextContentPresenter" TargetProperty="Foreground">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PlaceholderTextContentPresenter" Storyboard.TargetProperty="Foreground">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledChromeDisabledLowBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -274,12 +274,12 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="BorderElement" TargetProperty="Background">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderElement" Storyboard.TargetProperty="Background">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{TemplateBinding Background}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="BorderElement" TargetProperty="BorderBrush">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderElement" Storyboard.TargetProperty="BorderBrush">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechTextInputBorderFocusBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -292,12 +292,12 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="BorderElement" TargetProperty="Background">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderElement" Storyboard.TargetProperty="Background">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{TemplateBinding Background}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="BorderElement" TargetProperty="BorderBrush">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderElement" Storyboard.TargetProperty="BorderBrush">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SpeechTextInputBorderFocusBrush}" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
@@ -314,7 +314,7 @@
                                             <VisualState.Storyboard>
                                                 <Storyboard>
                                                     <Storyboard.Children>
-                                                        <ObjectAnimationUsingKeyFrames TargetName="DeleteButton" TargetProperty="Visibility">
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="DeleteButton" Storyboard.TargetProperty="Visibility">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                 <DiscreteObjectKeyFrame KeyTime="0">
                                                                     <DiscreteObjectKeyFrame.Value>

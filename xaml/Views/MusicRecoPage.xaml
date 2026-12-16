@@ -47,8 +47,8 @@
                                             <Storyboard.Children>
                                                 <DoubleAnimation
                                                     Duration="0:0:1"
-                                                    TargetName="SongImage"
-                                                    TargetProperty="Image.Opacity"
+                                                    Storyboard.TargetName="SongImage"
+                                                    Storyboard.TargetProperty="Image.Opacity"
                                                     From="0"
                                                     To="1" />
                                             </Storyboard.Children>

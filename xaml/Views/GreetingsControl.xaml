@@ -9,16 +9,16 @@
             <Grid.Resources>
                 <Storyboard x:Key="ResetAnimation">
                     <Storyboard.Children>
-                        <DoubleAnimation TargetName="GreetingsControlGrid" TargetProperty="(UIElement.Opacity)" Duration="00:00:00.050" To="0" />
+                        <DoubleAnimation Storyboard.TargetName="GreetingsControlGrid" Storyboard.TargetProperty="(UIElement.Opacity)" Duration="00:00:00.050" To="0" />
                         <DoubleAnimation
-                            TargetName="GreetingLine1"
-                            TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                            Storyboard.TargetName="GreetingLine1"
+                            Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
                             BeginTime="00:00:00.050"
                             Duration="00:00:00"
                             By="0" />
                         <DoubleAnimation
-                            TargetName="GreetingLine2"
-                            TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                            Storyboard.TargetName="GreetingLine2"
+                            Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
                             BeginTime="00:00:00.050"
                             Duration="00:00:00"
                             By="0" />
@@ -26,27 +26,27 @@
                 </Storyboard>
                 <Storyboard x:Key="UnFadeGreetingAnimation">
                     <Storyboard.Children>
-                        <DoubleAnimation TargetName="GreetingsControlGrid" TargetProperty="(UIElement.Opacity)" Duration="00:00:00.100" To="1" />
+                        <DoubleAnimation Storyboard.TargetName="GreetingsControlGrid" Storyboard.TargetProperty="(UIElement.Opacity)" Duration="00:00:00.100" To="1" />
                     </Storyboard.Children>
                 </Storyboard>
                 <Storyboard x:Key="FadeGreetingAnimation">
                     <Storyboard.Children>
-                        <DoubleAnimation TargetName="GreetingsControlGrid" TargetProperty="(UIElement.Opacity)" Duration="00:00:00.100" To="0.6" />
+                        <DoubleAnimation Storyboard.TargetName="GreetingsControlGrid" Storyboard.TargetProperty="(UIElement.Opacity)" Duration="00:00:00.100" To="0.6" />
                     </Storyboard.Children>
                 </Storyboard>
                 <Storyboard x:Key="OneLineGreetingAnimation">
                     <Storyboard.Children>
-                        <DoubleAnimation TargetName="GreetingsControlGrid" TargetProperty="(UIElement.Opacity)" Duration="00:00:00" To="1" />
+                        <DoubleAnimation Storyboard.TargetName="GreetingsControlGrid" Storyboard.TargetProperty="(UIElement.Opacity)" Duration="00:00:00" To="1" />
                         <DoubleAnimation
-                            TargetName="GreetingLine1"
-                            TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[0].(GradientStop.Offset)"
+                            Storyboard.TargetName="GreetingLine1"
+                            Storyboard.TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[0].(GradientStop.Offset)"
                             EnableDependentAnimation="True"
                             Duration="00:00:00.400"
                             From="-1"
                             To="1" />
                         <DoubleAnimation
-                            TargetName="GreetingLine1"
-                            TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[1].(GradientStop.Offset)"
+                            Storyboard.TargetName="GreetingLine1"
+                            Storyboard.TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[1].(GradientStop.Offset)"
                             EnableDependentAnimation="True"
                             Duration="00:00:00.400"
                             From="0"
@@ -57,15 +57,15 @@
                 <Storyboard x:Key="OneLineGreetingWithWaitAnimation" Duration="00:00:03">
                     <Storyboard.Children>
                         <DoubleAnimation
-                            TargetName="GreetingLine1"
-                            TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[0].(GradientStop.Offset)"
+                            Storyboard.TargetName="GreetingLine1"
+                            Storyboard.TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[0].(GradientStop.Offset)"
                             EnableDependentAnimation="True"
                             Duration="00:00:00.400"
                             From="-1"
                             To="1" />
                         <DoubleAnimation
-                            TargetName="GreetingLine1"
-                            TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[1].(GradientStop.Offset)"
+                            Storyboard.TargetName="GreetingLine1"
+                            Storyboard.TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[1].(GradientStop.Offset)"
                             EnableDependentAnimation="True"
                             Duration="00:00:00.400"
                             From="0"
@@ -75,32 +75,32 @@
                 <Storyboard x:Key="TwoLineGreetingAnimation">
                     <Storyboard.Children>
                         <DoubleAnimation
-                            TargetName="GreetingLine1"
-                            TargetProperty="(UIElement.Opacity)"
+                            Storyboard.TargetName="GreetingLine1"
+                            Storyboard.TargetProperty="(UIElement.Opacity)"
                             Duration="00:00:00.300"
                             From="0"
                             To="1" />
-                        <DoubleAnimationUsingKeyFrames TargetName="GreetingLine1" TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[0].(GradientStop.Offset)" EnableDependentAnimation="True">
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GreetingLine1" Storyboard.TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[0].(GradientStop.Offset)" EnableDependentAnimation="True">
                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                 <DiscreteDoubleKeyFrame Value="1" KeyTime="0" />
                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                         </DoubleAnimationUsingKeyFrames>
-                        <DoubleAnimationUsingKeyFrames TargetName="GreetingLine1" TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[1].(GradientStop.Offset)" EnableDependentAnimation="True">
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GreetingLine1" Storyboard.TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[1].(GradientStop.Offset)" EnableDependentAnimation="True">
                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                 <DiscreteDoubleKeyFrame Value="1" KeyTime="0" />
                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                         </DoubleAnimationUsingKeyFrames>
                         <DoubleAnimation
-                            TargetName="GreetingLine2"
-                            TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[0].(GradientStop.Offset)"
+                            Storyboard.TargetName="GreetingLine2"
+                            Storyboard.TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[0].(GradientStop.Offset)"
                             EnableDependentAnimation="True"
                             BeginTime="00:00:00.150"
                             Duration="00:00:00.300"
                             From="-1"
                             To="1" />
                         <DoubleAnimation
-                            TargetName="GreetingLine2"
-                            TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[1].(GradientStop.Offset)"
+                            Storyboard.TargetName="GreetingLine2"
+                            Storyboard.TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[1].(GradientStop.Offset)"
                             EnableDependentAnimation="True"
                             BeginTime="00:00:00.150"
                             Duration="00:00:00.300"
@@ -111,33 +111,33 @@
                 <Storyboard x:Key="StaticGreeting">
                     <Storyboard.Children>
                         <DoubleAnimation
-                            TargetName="GreetingLine1"
-                            TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                            Storyboard.TargetName="GreetingLine1"
+                            Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
                             BeginTime="00:00:00"
                             Duration="00:00:00"
                             To="0" />
                         <DoubleAnimation
-                            TargetName="GreetingLine2"
-                            TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                            Storyboard.TargetName="GreetingLine2"
+                            Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
                             BeginTime="00:00:00"
                             Duration="00:00:00"
                             To="0" />
-                        <DoubleAnimationUsingKeyFrames TargetName="GreetingLine1" TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[0].(GradientStop.Offset)" EnableDependentAnimation="True">
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GreetingLine1" Storyboard.TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[0].(GradientStop.Offset)" EnableDependentAnimation="True">
                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                 <DiscreteDoubleKeyFrame Value="1" KeyTime="0" />
                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                         </DoubleAnimationUsingKeyFrames>
-                        <DoubleAnimationUsingKeyFrames TargetName="GreetingLine1" TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[1].(GradientStop.Offset)" EnableDependentAnimation="True">
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GreetingLine1" Storyboard.TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[1].(GradientStop.Offset)" EnableDependentAnimation="True">
                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                 <DiscreteDoubleKeyFrame Value="1" KeyTime="0" />
                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                         </DoubleAnimationUsingKeyFrames>
-                        <DoubleAnimationUsingKeyFrames TargetName="GreetingLine2" TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[0].(GradientStop.Offset)" EnableDependentAnimation="True">
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GreetingLine2" Storyboard.TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[0].(GradientStop.Offset)" EnableDependentAnimation="True">
                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                 <DiscreteDoubleKeyFrame Value="1" KeyTime="0" />
                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                         </DoubleAnimationUsingKeyFrames>
-                        <DoubleAnimationUsingKeyFrames TargetName="GreetingLine2" TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[1].(GradientStop.Offset)" EnableDependentAnimation="True">
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GreetingLine2" Storyboard.TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[1].(GradientStop.Offset)" EnableDependentAnimation="True">
                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                 <DiscreteDoubleKeyFrame Value="1" KeyTime="0" />
                             </DoubleAnimationUsingKeyFrames.KeyFrames>
@@ -146,34 +146,34 @@
                 </Storyboard>
                 <Storyboard x:Key="TwoLineGreetingWithWaitAnimation" Duration="00:00:03">
                     <Storyboard.Children>
-                        <DoubleAnimation TargetName="GreetingsControlGrid" TargetProperty="(UIElement.Opacity)" Duration="00:00:00" To="1" />
+                        <DoubleAnimation Storyboard.TargetName="GreetingsControlGrid" Storyboard.TargetProperty="(UIElement.Opacity)" Duration="00:00:00" To="1" />
                         <DoubleAnimation
-                            TargetName="GreetingLine1"
-                            TargetProperty="(UIElement.Opacity)"
+                            Storyboard.TargetName="GreetingLine1"
+                            Storyboard.TargetProperty="(UIElement.Opacity)"
                             Duration="00:00:00.300"
                             From="0"
                             To="1" />
-                        <DoubleAnimationUsingKeyFrames TargetName="GreetingLine1" TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[0].(GradientStop.Offset)" EnableDependentAnimation="True">
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GreetingLine1" Storyboard.TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[0].(GradientStop.Offset)" EnableDependentAnimation="True">
                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                 <DiscreteDoubleKeyFrame Value="1" KeyTime="0" />
                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                         </DoubleAnimationUsingKeyFrames>
-                        <DoubleAnimationUsingKeyFrames TargetName="GreetingLine1" TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[1].(GradientStop.Offset)" EnableDependentAnimation="True">
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GreetingLine1" Storyboard.TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[1].(GradientStop.Offset)" EnableDependentAnimation="True">
                             <DoubleAnimationUsingKeyFrames.KeyFrames>
                                 <DiscreteDoubleKeyFrame Value="1" KeyTime="0" />
                             </DoubleAnimationUsingKeyFrames.KeyFrames>
                         </DoubleAnimationUsingKeyFrames>
                         <DoubleAnimation
-                            TargetName="GreetingLine2"
-                            TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[0].(GradientStop.Offset)"
+                            Storyboard.TargetName="GreetingLine2"
+                            Storyboard.TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[0].(GradientStop.Offset)"
                             EnableDependentAnimation="True"
                             BeginTime="00:00:00.150"
                             Duration="00:00:00.300"
                             From="-1"
                             To="1" />
                         <DoubleAnimation
-                            TargetName="GreetingLine2"
-                            TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[1].(GradientStop.Offset)"
+                            Storyboard.TargetName="GreetingLine2"
+                            Storyboard.TargetProperty="(TextBlock.Foreground).(LinearGradientBrush.GradientStops)[1].(GradientStop.Offset)"
                             EnableDependentAnimation="True"
                             BeginTime="00:00:00.150"
                             Duration="00:00:00.300"
@@ -183,10 +183,10 @@
                 </Storyboard>
                 <Storyboard x:Key="TransitionNextOneLineAnimation">
                     <Storyboard.Children>
-                        <DoubleAnimation TargetName="GreetingsControlGrid" TargetProperty="(UIElement.Opacity)" Duration="00:00:00.050" To="0" />
+                        <DoubleAnimation Storyboard.TargetName="GreetingsControlGrid" Storyboard.TargetProperty="(UIElement.Opacity)" Duration="00:00:00.050" To="0" />
                         <DoubleAnimation x:Name="TranslationLine1OneLineAnimation"
-                            TargetName="GreetingLine1"
-                            TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                            Storyboard.TargetName="GreetingLine1"
+                            Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
                             BeginTime="00:00:00.050"
                             Duration="00:00:00"
                             By="0" />
@@ -194,16 +194,16 @@
                 </Storyboard>
                 <Storyboard x:Key="TransitionNextMultilineAnimation">
                     <Storyboard.Children>
-                        <DoubleAnimation TargetName="GreetingsControlGrid" TargetProperty="(UIElement.Opacity)" Duration="00:00:00.050" To="0" />
+                        <DoubleAnimation Storyboard.TargetName="GreetingsControlGrid" Storyboard.TargetProperty="(UIElement.Opacity)" Duration="00:00:00.050" To="0" />
                         <DoubleAnimation x:Name="TranslationLine1MultilineAnimation"
-                            TargetName="GreetingLine1"
-                            TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                            Storyboard.TargetName="GreetingLine1"
+                            Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
                             BeginTime="00:00:00.050"
                             Duration="00:00:00"
                             By="0" />
                         <DoubleAnimation x:Name="TranslationLine2MultilineAnimation"
-                            TargetName="GreetingLine2"
-                            TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                            Storyboard.TargetName="GreetingLine2"
+                            Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
                             BeginTime="00:00:00.050"
                             Duration="00:00:00"
                             By="0" />
@@ -211,16 +211,16 @@
                 </Storyboard>
                 <Storyboard x:Key="UpdateGreetingAnimation">
                     <Storyboard.Children>
-                        <DoubleAnimation TargetName="GreetingsControlGrid" TargetProperty="(UIElement.Opacity)" Duration="00:00:00.050" To="0" />
+                        <DoubleAnimation Storyboard.TargetName="GreetingsControlGrid" Storyboard.TargetProperty="(UIElement.Opacity)" Duration="00:00:00.050" To="0" />
                         <DoubleAnimation
-                            TargetName="GreetingLine1"
-                            TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                            Storyboard.TargetName="GreetingLine1"
+                            Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
                             BeginTime="00:00:00.050"
                             Duration="00:00:00"
                             To="0" />
                         <DoubleAnimation
-                            TargetName="GreetingLine2"
-                            TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                            Storyboard.TargetName="GreetingLine2"
+                            Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
                             BeginTime="00:00:00.050"
                             Duration="00:00:00"
                             To="0" />
@@ -234,32 +234,32 @@
                             <VisualState.Storyboard>
                                 <Storyboard>
                                     <Storyboard.Children>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.HorizontalAlignment)" TargetName="GreetingLine1">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.HorizontalAlignment)" Storyboard.TargetName="GreetingLine1">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Left" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.TextAlignment)" TargetName="GreetingLine1">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.TextAlignment)" Storyboard.TargetName="GreetingLine1">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Left" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.HorizontalAlignment)" TargetName="GreetingLine2">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.HorizontalAlignment)" Storyboard.TargetName="GreetingLine2">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Left" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.TextAlignment)" TargetName="GreetingLine2">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.TextAlignment)" Storyboard.TargetName="GreetingLine2">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="Left" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Width)" TargetName="GreetingLine1">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Width)" Storyboard.TargetName="GreetingLine1">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource InkNotesGreetingsLineWidth}" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                         </ObjectAnimationUsingKeyFrames>
-                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Width)" TargetName="GreetingLine2">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Width)" Storyboard.TargetName="GreetingLine2">
                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
                                                 <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource InkNotesGreetingsLineWidth}" />
                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
