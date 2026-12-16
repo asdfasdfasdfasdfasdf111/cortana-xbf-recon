@@ -47,3 +47,14 @@
   3. `Row="1"`（应是 `Grid.Row`）等 attached property 丢了 owner 前缀
   4. `AutomationId=` 等个别属性 / `<Grid.VisualStateGroups>` 应为 `<VisualStateManager.VisualStateGroups>`
 - 下一步：按这几类做第二遍规范化（attached property 前缀、property element owner、FontFamily Value→内容、VisualStateManager）
+
+## 01:00 — pass2/pass3 规范化
+- pass2：`Grid.Row/Column/RowSpan/ColumnSpan` attached 前缀、`<Grid.VisualStateGroups>`→`<VisualStateManager.VisualStateGroups>`、FontFamily Value→内容
+- pass3：`AutomationProperties.AutomationId / AccessibilityView / LabeledBy / LiveSetting`、`Canvas.ZIndex`
+- 结果：produced>0 **31/53**（produced=0 从 36 → 29 → 22）
+- 剩余 22 页 error 新类别：
+  - `<Grid.AttachedFlyout>` → 应 `<FlyoutBase.AttachedFlyout>`
+  - `VerticalScrollMode="Disabled"` → 应 `ScrollViewer.VerticalScrollMode`（ListView 的 attached）
+  - `<UserControl.State>` / `<Page.State>`（owner 不明，3+3 处）
+  - `NormalizedAnchorPoint=`（是否真有这属性待查）
+  - 个别 Storyboard 内 `ObjectAnimationUsingKeyFrames TargetName="Content"` / `DoubleAnimationUsingKeyFrames …SplitViewControl` 报错（可能是 TargetName 指向的对象不在该 XAML 里）
