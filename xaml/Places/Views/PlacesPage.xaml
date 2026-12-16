@@ -56,7 +56,7 @@
                             MaxHeight="267"
                             MaxWidth="152"
                             Source="{ThemeResource FavoritesStarCatcherUri}"
-                            AccessibilityView="Raw" />
+                            AutomationProperties.AccessibilityView="Raw" />
                     </Grid.Children>
                 </Grid>
                 <customControls:PlacesListView x:Name="FavoritesListView" x:Uid="FavoritesListView" Grid.Row="2" IsItemClickEnabled="True" IsRightTapEnabled="True" SelectionMode="None">

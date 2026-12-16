@@ -24,7 +24,7 @@
             </Grid.RowDefinitions>
             <Grid.Children>
                 <DeferredElement>
-                    <ProgressBar x:Name="ProgressBar" ZIndex="10" Visibility="Collapsed" IsTabStop="False" Grid.Row="0" />
+                    <ProgressBar x:Name="ProgressBar" Canvas.ZIndex="10" Visibility="Collapsed" IsTabStop="False" Grid.Row="0" />
                 </DeferredElement>
                 <DeferredElement>
                     <TextBlock x:Name="ErrorTextBlock"

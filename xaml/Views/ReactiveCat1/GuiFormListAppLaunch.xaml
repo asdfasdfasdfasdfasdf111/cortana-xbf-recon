@@ -32,7 +32,7 @@
             </Grid.ColumnDefinitions>
             <Grid.Children>
                 <Button
-                    ZIndex="10"
+                    Canvas.ZIndex="10"
                     Grid.Column="0"
                     Grid.ColumnSpan="2"
                     HorizontalAlignment="Stretch"

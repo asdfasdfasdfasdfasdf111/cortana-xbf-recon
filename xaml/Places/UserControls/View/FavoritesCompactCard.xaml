@@ -29,7 +29,7 @@
                     VerticalAlignment="Top"
                     FontFamily="{StaticResource CortanaFontFamily}"
                     FontSize="16"
-                    AutomationId="FavoritesGlyph"
+                    AutomationProperties.AutomationId="FavoritesGlyph"
                     Foreground="{ThemeResource SystemBaseHighBrush}">
                     <FontIcon.Glyph>
                         <Binding Path="FavoritesGlyph" />
@@ -39,7 +39,7 @@
                     Grid.Column="1"
                     Style="{StaticResource SubtitleTextBlockStyle}"
                     TextWrapping="WrapWholeWords"
-                    AutomationId="Name"
+                    AutomationProperties.AutomationId="Name"
                     Foreground="{ThemeResource SystemBaseHighBrush}">
                     <TextBlock.Text>
                         <Binding Path="Name" />
@@ -47,7 +47,7 @@
                 </TextBlock>
                 <StackPanel Grid.Row="1" Grid.Column="1">
                     <StackPanel.Children>
-                        <TextBlock Style="{StaticResource BodyTextBlockStyle}" TextWrapping="WrapWholeWords" AutomationId="CreatedTimeString" Foreground="{ThemeResource SystemBaseMediumHighBrush}">
+                        <TextBlock Style="{StaticResource BodyTextBlockStyle}" TextWrapping="WrapWholeWords" AutomationProperties.AutomationId="CreatedTimeString" Foreground="{ThemeResource SystemBaseMediumHighBrush}">
                             <TextBlock.Visibility>
                                 <Binding Path="CreatedTimeString" Converter="{StaticResource StringToVisibilityConverter}" Mode="OneTime" />
                             </TextBlock.Visibility>
@@ -55,7 +55,7 @@
                                 <Binding Path="CreatedTimeString" Mode="OneTime" />
                             </TextBlock.Text>
                         </TextBlock>
-                        <TextBlock Style="{StaticResource BodyTextBlockStyle}" TextWrapping="WrapWholeWords" AutomationId="BusinessName" Foreground="{ThemeResource SystemBaseMediumHighBrush}">
+                        <TextBlock Style="{StaticResource BodyTextBlockStyle}" TextWrapping="WrapWholeWords" AutomationProperties.AutomationId="BusinessName" Foreground="{ThemeResource SystemBaseMediumHighBrush}">
                             <TextBlock.Visibility>
                                 <Binding Path="BusinessName" Converter="{StaticResource StringToVisibilityConverter}" Mode="OneTime" />
                             </TextBlock.Visibility>
@@ -63,7 +63,7 @@
                                 <Binding Path="BusinessName" Mode="OneTime" />
                             </TextBlock.Text>
                         </TextBlock>
-                        <TextBlock Style="{StaticResource BodyTextBlockStyle}" TextWrapping="WrapWholeWords" AutomationId="Address" Foreground="{ThemeResource SystemBaseMediumHighBrush}">
+                        <TextBlock Style="{StaticResource BodyTextBlockStyle}" TextWrapping="WrapWholeWords" AutomationProperties.AutomationId="Address" Foreground="{ThemeResource SystemBaseMediumHighBrush}">
                             <TextBlock.Visibility>
                                 <Binding Path="SingleLineAddress" Converter="{StaticResource StringToVisibilityConverter}" Mode="OneTime" />
                             </TextBlock.Visibility>
@@ -83,7 +83,7 @@
                                 <TextBlock x:Uid="DirectionsButton" TextWrapping="Wrap" />
                             </HyperlinkButton.Content>
                         </HyperlinkButton>
-                        <TextBlock Margin="4,5,4,0" Style="{StaticResource BodyTextBlockStyle}" Text="⋅" AccessibilityView="Raw">
+                        <TextBlock Margin="4,5,4,0" Style="{StaticResource BodyTextBlockStyle}" Text="⋅" AutomationProperties.AccessibilityView="Raw">
                             <TextBlock.Visibility>
                                 <Binding Path="PhoneNumber" Converter="{StaticResource StringToVisibilityConverter}" Mode="OneTime" />
                             </TextBlock.Visibility>

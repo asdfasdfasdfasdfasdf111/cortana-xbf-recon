@@ -48,17 +48,17 @@
                             </TextBlock.Inlines>
                         </TextBlock>
                         <TextBox x:Name="NicknameTextBox">
-                            <TextBox.LabeledBy>
+                            <AutomationProperties.LabeledBy>
                                 <Binding ElementName="FavoritesAddEditFormNicknameLabel" />
-                            </TextBox.LabeledBy>
+                            </AutomationProperties.LabeledBy>
                             <TextBox.Text>
                                 <Binding Path="Nickname" Mode="TwoWay" />
                             </TextBox.Text>
                         </TextBox>
                         <ToggleSwitch Margin="0,28,0,0">
-                            <ToggleSwitch.LabeledBy>
+                            <AutomationProperties.LabeledBy>
                                 <Binding ElementName="FavoritesAddEditFormHomeLabel" />
-                            </ToggleSwitch.LabeledBy>
+                            </AutomationProperties.LabeledBy>
                             <ToggleSwitch.IsOn>
                                 <Binding Path="IsHome" Mode="TwoWay" />
                             </ToggleSwitch.IsOn>
@@ -66,7 +66,7 @@
                                 <TextBlock x:Name="FavoritesAddEditFormHomeLabel" x:Uid="FavoritesAddEditForm_HomeLabel" Style="{StaticResource BodyTextBlockStyle}" />
                             </ToggleSwitch.Header>
                         </ToggleSwitch>
-                        <TextBlock x:Name="HomeWarningLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" TextWrapping="WrapWholeWords" LiveSetting="Assertive">
+                        <TextBlock x:Name="HomeWarningLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" TextWrapping="WrapWholeWords" AutomationProperties.LiveSetting="Assertive">
                             <TextBlock.Text>
                                 <Binding Path="HomeWarningLabel" />
                             </TextBlock.Text>
@@ -75,9 +75,9 @@
                             </TextBlock.Visibility>
                         </TextBlock>
                         <ToggleSwitch Margin="0,18,0,0">
-                            <ToggleSwitch.LabeledBy>
+                            <AutomationProperties.LabeledBy>
                                 <Binding ElementName="FavoritesAddEditFormWorkLabel" />
-                            </ToggleSwitch.LabeledBy>
+                            </AutomationProperties.LabeledBy>
                             <ToggleSwitch.IsOn>
                                 <Binding Path="IsWork" Mode="TwoWay" />
                             </ToggleSwitch.IsOn>
@@ -85,7 +85,7 @@
                                 <TextBlock x:Name="FavoritesAddEditFormWorkLabel" x:Uid="FavoritesAddEditForm_WorkLabel" Style="{StaticResource BodyTextBlockStyle}" />
                             </ToggleSwitch.Header>
                         </ToggleSwitch>
-                        <TextBlock x:Name="WorkWarningLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" TextWrapping="WrapWholeWords" LiveSetting="Assertive">
+                        <TextBlock x:Name="WorkWarningLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" TextWrapping="WrapWholeWords" AutomationProperties.LiveSetting="Assertive">
                             <TextBlock.Text>
                                 <Binding Path="WorkWarningLabel" />
                             </TextBlock.Text>

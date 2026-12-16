@@ -106,7 +106,7 @@
                     VerticalScrollBarVisibility="Hidden"
                     VerticalAlignment="Stretch"
                     ShowsScrollingPlaceholders="False"
-                    AutomationId="HomeburgerMenuControl">
+                    AutomationProperties.AutomationId="HomeburgerMenuControl">
                     <local:HomeburgerMenuListView.SelectedItem>
                         <Binding Path="HomeburgerMenuSelectedItem" Mode="TwoWay" />
                     </local:HomeburgerMenuListView.SelectedItem>
@@ -127,7 +127,7 @@
                     VerticalScrollBarVisibility="Hidden"
                     VerticalAlignment="Bottom"
                     ShowsScrollingPlaceholders="False"
-                    AutomationId="BottomHomeburgerMenuControl">
+                    AutomationProperties.AutomationId="BottomHomeburgerMenuControl">
                     <local:HomeburgerMenuListView.ItemsSource>
                         <Binding Path="BottomMenuItems" />
                     </local:HomeburgerMenuListView.ItemsSource>

@@ -130,7 +130,7 @@
                                             ContentTemplate="{TemplateBinding ContentTemplate}"
                                             ContentTransitions="{TemplateBinding ContentTransitions}"
                                             FontSize="{TemplateBinding FontSize}"
-                                            AccessibilityView="Raw" />
+                                            AutomationProperties.AccessibilityView="Raw" />
                                     </Border.Child>
                                 </Border>
                             </Grid.Children>
@@ -222,7 +222,7 @@
                                                                         FontSize="15"
                                                                         Text=""
                                                                         FontFamily="{ThemeResource ThemeFontFamily}"
-                                                                        AccessibilityView="Raw" />
+                                                                        AutomationProperties.AccessibilityView="Raw" />
                                                                 </Border.Child>
                                                             </Border>
                                                         </Grid.Children>
@@ -368,7 +368,7 @@
                                     Margin="{TemplateBinding BorderThickness}"
                                     Padding="{TemplateBinding Padding}"
                                     IsTabStop="False"
-                                    AccessibilityView="Raw"
+                                    AutomationProperties.AccessibilityView="Raw"
                                     ZoomMode="Disabled" />
                                 <ContentControl x:Name="PlaceholderTextContentPresenter"
                                     Grid.Row="1"

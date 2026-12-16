@@ -248,7 +248,7 @@
                             </StackPanel.Children>
                         </StackPanel>
                         <Button x:Name="SpeechButton" x:Uid="SpeechTextInputControl_SpeechButton"
-                            AutomationId="SpeechButton"
+                            AutomationProperties.AutomationId="SpeechButton"
                             TabIndex="2"
                             Grid.Column="1"
                             CommandParameter="AppMicButtonPressed"

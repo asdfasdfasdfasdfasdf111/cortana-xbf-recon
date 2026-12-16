@@ -103,7 +103,7 @@
                     Foreground="{ThemeResource SearchBoxZeroInputForegroundBrush}"
                     FontSize="15"
                     Style="{StaticResource SpeechTextInputTextStyle}"
-                    AutomationId="SearchTextBox"
+                    AutomationProperties.AutomationId="SearchTextBox"
                     InputScope="SearchIncremental"
                     DesiredCandidateWindowAlignment="BottomEdge">
                     <views:CortanaSearchBox.PlaceholderText>

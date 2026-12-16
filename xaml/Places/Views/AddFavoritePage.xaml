@@ -102,7 +102,7 @@
                     Grid.Row="2"
                     Margin="12"
                     TextWrapping="Wrap"
-                    AutomationId="ErrorText"
+                    AutomationProperties.AutomationId="ErrorText"
                     Style="{StaticResource BodyTextBlockStyle}">
                     <TextBlock.Visibility>
                         <Binding Path="ErrorMessage" Converter="{StaticResource StringToVisibilityConverter}" />
@@ -116,8 +116,8 @@
                     IsTabStop="True"
                     Style="{StaticResource SearchListViewBaseStyle}"
                     ItemTemplate="{StaticResource HighlightsItemDataTemplate}"
-                    AutomationId="AutosuggestList"
-                    LiveSetting="Assertive">
+                    AutomationProperties.AutomationId="AutosuggestList"
+                    AutomationProperties.LiveSetting="Assertive">
                     <customControls:AutosuggestListView.ItemsSource>
                         <Binding Path="Suggestions" />
                     </customControls:AutosuggestListView.ItemsSource>
@@ -125,7 +125,7 @@
                         <Binding Path="ShowSuggestions" Converter="{StaticResource BooleanToVisibilityConverter}" />
                     </customControls:AutosuggestListView.Visibility>
                 </customControls:AutosuggestListView>
-                <customControls:PlacesListView x:Name="SearchResultsListView" x:Uid="AddFavoritePage_SearchResultsListView" Grid.Row="2" Style="{StaticResource SearchListViewBaseStyle}" ItemTemplate="{StaticResource SearchResultDataTemplate}" AutomationId="SearchResultsListView">
+                <customControls:PlacesListView x:Name="SearchResultsListView" x:Uid="AddFavoritePage_SearchResultsListView" Grid.Row="2" Style="{StaticResource SearchListViewBaseStyle}" ItemTemplate="{StaticResource SearchResultDataTemplate}" AutomationProperties.AutomationId="SearchResultsListView">
                     <customControls:PlacesListView.Visibility>
                         <Binding Path="ShowSuggestions" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
                     </customControls:PlacesListView.Visibility>

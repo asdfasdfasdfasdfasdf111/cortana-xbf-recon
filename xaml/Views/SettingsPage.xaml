@@ -152,7 +152,7 @@
                                                                                 Text="Xg"
                                                                                 Margin="{TemplateBinding Padding}"
                                                                                 IsHitTestVisible="False"
-                                                                                AccessibilityView="Raw">
+                                                                                AutomationProperties.AccessibilityView="Raw">
                                                                                 <TextBlock.Foreground>
                                                                                     <NullExtension />
                                                                                 </TextBlock.Foreground>
@@ -197,7 +197,7 @@
                                                                 TextWrapping="Wrap"
                                                                 TextTrimming="WordEllipsis"
                                                                 Margin="18,9,0,0"
-                                                                AccessibilityView="Raw">
+                                                                AutomationProperties.AccessibilityView="Raw">
                                                                 <TextBlock.Text>
                                                                     <Binding Path="TemplateSettings.DragItemsCount">
                                                                         <Binding.RelativeSource>

@@ -531,7 +531,7 @@
                         <Binding Path="IsLoadingReminders" Converter="{StaticResource BooleanToVisibilityConverter}" />
                     </ProgressBar.Visibility>
                 </ProgressBar>
-                <Pivot x:Name="pivotReminders" x:Uid="/RemindersUIResources/RemindersHome_HomePivot" Grid.Row="0" Style="{StaticResource RemindersPivotStyle}" AutomationId="RemindersHomePivot">
+                <Pivot x:Name="pivotReminders" x:Uid="/RemindersUIResources/RemindersHome_HomePivot" Grid.Row="0" Style="{StaticResource RemindersPivotStyle}" AutomationProperties.AutomationId="RemindersHomePivot">
                     <Pivot.Items>
                         <PivotItem x:Name="PivotAll" x:Uid="/RemindersUIResources/RemindersHome_Pivot_All" Margin="0">
                             <PivotItem.Content>
@@ -541,7 +541,7 @@
                                             ItemTemplateSelector="{StaticResource ReminderItemTemplateSelector}"
                                             Style="{StaticResource RemindersListStyle}"
                                             Name="All Reminders List"
-                                            AutomationId="AllRemindersList"
+                                            AutomationProperties.AutomationId="AllRemindersList"
                                             IsItemClickEnabled="True">
                                             <ListView.ItemsSource>
                                                 <Binding Source="{StaticResource RemindersViewSource}" />
@@ -570,7 +570,7 @@
                                             ItemTemplateSelector="{StaticResource ReminderItemTemplateSelector}"
                                             Style="{StaticResource RemindersListStyle}"
                                             Name="Time Reminders List"
-                                            AutomationId="TimeRemindersList"
+                                            AutomationProperties.AutomationId="TimeRemindersList"
                                             IsItemClickEnabled="True">
                                             <ListView.ItemsSource>
                                                 <Binding Source="{StaticResource TimeBasedRemindersViewSource}" />
@@ -606,7 +606,7 @@
                                             ItemTemplateSelector="{StaticResource ReminderItemTemplateSelector}"
                                             Style="{StaticResource RemindersListStyle}"
                                             Name="Place Reminders List"
-                                            AutomationId="PlaceRemindersList"
+                                            AutomationProperties.AutomationId="PlaceRemindersList"
                                             IsItemClickEnabled="True">
                                             <ListView.ItemsSource>
                                                 <Binding Source="{StaticResource LocationBasedRemindersViewSource}" />
@@ -642,7 +642,7 @@
                                             ItemTemplateSelector="{StaticResource ReminderItemTemplateSelector}"
                                             Style="{StaticResource RemindersListStyle}"
                                             Name="People Reminders List"
-                                            AutomationId="PeopleRemindersList"
+                                            AutomationProperties.AutomationId="PeopleRemindersList"
                                             IsItemClickEnabled="True">
                                             <ListView.ItemsSource>
                                                 <Binding Source="{StaticResource PeopleBasedRemindersViewSource}" />

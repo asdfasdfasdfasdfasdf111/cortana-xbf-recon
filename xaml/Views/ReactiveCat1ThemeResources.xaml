@@ -133,7 +133,7 @@
                                     Padding="{TemplateBinding Padding}"
                                     HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                     VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                                    AccessibilityView="Raw" />
+                                    AutomationProperties.AccessibilityView="Raw" />
                             </Grid.Children>
                         </Grid>
                     </ControlTemplate.Template>
@@ -232,7 +232,7 @@
                                                                 FontSize="12"
                                                                 Text=""
                                                                 FontFamily="{ThemeResource SymbolThemeFontFamily}"
-                                                                AccessibilityView="Raw" />
+                                                                AutomationProperties.AccessibilityView="Raw" />
                                                         </Grid.Children>
                                                     </Grid>
                                                 </ControlTemplate.Template>
@@ -407,7 +407,7 @@
                                     Margin="{TemplateBinding BorderThickness}"
                                     Padding="{TemplateBinding Padding}"
                                     IsTabStop="False"
-                                    AccessibilityView="Raw"
+                                    AutomationProperties.AccessibilityView="Raw"
                                     ZoomMode="Disabled" />
                                 <ContentControl x:Name="PlaceholderTextContentPresenter"
                                     Grid.Row="1"
@@ -715,7 +715,7 @@
                                     Glyph=""
                                     HorizontalAlignment="Right"
                                     VerticalAlignment="Center"
-                                    AccessibilityView="Raw" />
+                                    AutomationProperties.AccessibilityView="Raw" />
                                 <Popup x:Name="Popup">
                                     <Popup.Child>
                                         <Border x:Name="PopupBorder" Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" BorderBrush="{ThemeResource SystemControlForegroundBaseMediumHighBrush}" BorderThickness="{ThemeResource ComboBoxDropdownBorderThickness}" HorizontalAlignment="Stretch">
@@ -734,7 +734,7 @@
                                                     IsDeferredScrollingEnabled="{TemplateBinding IsDeferredScrollingEnabled}"
                                                     BringIntoViewOnFocusChange="{TemplateBinding BringIntoViewOnFocusChange}"
                                                     ZoomMode="Disabled"
-                                                    AccessibilityView="Raw">
+                                                    AutomationProperties.AccessibilityView="Raw">
                                                     <ScrollViewer.Content>
                                                         <ItemsPresenter />
                                                     </ScrollViewer.Content>
@@ -869,7 +869,7 @@
                                     Padding="{TemplateBinding Padding}"
                                     HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                     VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                                    AccessibilityView="Raw" />
+                                    AutomationProperties.AccessibilityView="Raw" />
                             </Grid.Children>
                         </Grid>
                     </ControlTemplate.Template>
@@ -992,7 +992,7 @@
                                     Padding="{TemplateBinding Padding}"
                                     HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                     VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                                    AccessibilityView="Raw" />
+                                    AutomationProperties.AccessibilityView="Raw" />
                             </Grid.Children>
                         </Grid>
                     </ControlTemplate.Template>
@@ -1091,7 +1091,7 @@
                                                                                     FontSize="12"
                                                                                     Text=""
                                                                                     FontFamily="{ThemeResource SymbolThemeFontFamily}"
-                                                                                    AccessibilityView="Raw" />
+                                                                                    AutomationProperties.AccessibilityView="Raw" />
                                                                             </Border.Child>
                                                                         </Border>
                                                                     </Grid.Children>
@@ -1169,7 +1169,7 @@
                                                                                     Margin="{TemplateBinding Padding}"
                                                                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                                                                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                                                                    AccessibilityView="Raw" />
+                                                                                    AutomationProperties.AccessibilityView="Raw" />
                                                                             </Border.Child>
                                                                         </Border>
                                                                     </Grid.Children>
@@ -1350,7 +1350,7 @@
                                                 Margin="{TemplateBinding BorderThickness}"
                                                 Padding="{TemplateBinding Padding}"
                                                 IsTabStop="False"
-                                                AccessibilityView="Raw"
+                                                AutomationProperties.AccessibilityView="Raw"
                                                 ZoomMode="Disabled" />
                                             <ContentControl x:Name="PlaceholderTextContentPresenter"
                                                 Grid.Row="1"

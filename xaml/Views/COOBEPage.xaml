@@ -112,7 +112,7 @@
                                             Padding="{TemplateBinding Padding}"
                                             HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                             VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                                            AccessibilityView="Raw" />
+                                            AutomationProperties.AccessibilityView="Raw" />
                                     </Grid.Children>
                                 </Grid>
                             </ControlTemplate.Template>
@@ -401,9 +401,9 @@
                                     <Button.Visibility>
                                         <Binding Path="CurrentPage.HasLeftButton" Converter="{StaticResource BooleanToVisibilityConverter}" />
                                     </Button.Visibility>
-                                    <Button.AutomationId>
+                                    <AutomationProperties.AutomationId>
                                         <Binding Path="CurrentPage.LeftButtonAutomationID" />
-                                    </Button.AutomationId>
+                                    </AutomationProperties.AutomationId>
                                 </Button>
                                 <Button Grid.Column="1" Style="{StaticResource RightButtonStyle}" HorizontalAlignment="Stretch" Margin="2,0,0,0">
                                     <Button.IsEnabled>
@@ -418,9 +418,9 @@
                                     <Button.Visibility>
                                         <Binding Path="CurrentPage.HasRightButton" Converter="{StaticResource BooleanToVisibilityConverter}" />
                                     </Button.Visibility>
-                                    <Button.AutomationId>
+                                    <AutomationProperties.AutomationId>
                                         <Binding Path="CurrentPage.RightButtonAutomationID" />
-                                    </Button.AutomationId>
+                                    </AutomationProperties.AutomationId>
                                 </Button>
                             </Grid.Children>
                         </Grid>

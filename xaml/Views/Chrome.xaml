@@ -2254,7 +2254,7 @@
                                                                                             Visibility="Collapsed" />
                                                                                     </StackPanel.Children>
                                                                                 </StackPanel>
-                                                                                <Button x:Name="HomeburgerIcon" x:Uid="HomeburgerIcon" Style="{StaticResource MenuIconButtonStyle}" AutomationId="HomeburgerIcon" Grid.Column="0" Content="">
+                                                                                <Button x:Name="HomeburgerIcon" x:Uid="HomeburgerIcon" Style="{StaticResource MenuIconButtonStyle}" AutomationProperties.AutomationId="HomeburgerIcon" Grid.Column="0" Content="">
                                                                                     <Button.Command>
                                                                                         <Binding Path="HomeburgerClickCommand" />
                                                                                     </Button.Command>
@@ -2268,7 +2268,7 @@
                                                                                             Style="{StaticResource GlyphButtonStyle}"
                                                                                             Content=""
                                                                                             Visibility="Collapsed"
-                                                                                            AutomationId="BackButton"
+                                                                                            AutomationProperties.AutomationId="BackButton"
                                                                                             TabIndex="4">
                                                                                             <Button.Command>
                                                                                                 <Binding Path="BackButtonCommand" />
@@ -2290,7 +2290,7 @@
                                                                                             Style="{StaticResource ActionButtonStyle}"
                                                                                             Margin="{StaticResource ActionButtonMargin}"
                                                                                             Visibility="Collapsed"
-                                                                                            AutomationId="Action1Button"
+                                                                                            AutomationProperties.AutomationId="Action1Button"
                                                                                             TabIndex="5">
                                                                                             <Button.Command>
                                                                                                 <Binding Path="Action1ButtonCommand" />
@@ -2303,7 +2303,7 @@
                                                                                             Style="{StaticResource ActionButtonStyle}"
                                                                                             Margin="{StaticResource ActionButtonMargin}"
                                                                                             Visibility="Collapsed"
-                                                                                            AutomationId="Action2Button"
+                                                                                            AutomationProperties.AutomationId="Action2Button"
                                                                                             TabIndex="6">
                                                                                             <Button.Command>
                                                                                                 <Binding Path="Action2ButtonCommand" />

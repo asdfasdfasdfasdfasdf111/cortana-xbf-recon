@@ -82,7 +82,7 @@
                                             UpdateTextOnSelect="False"
                                             Style="{StaticResource CortanaAutoSuggestBoxStyle}"
                                             Name="LocationBox"
-                                            AutomationId="LocationBox"
+                                            AutomationProperties.AutomationId="LocationBox"
                                             Margin="0,0,0,8"
                                             ItemTemplate="{StaticResource PlaceAutoSuggestItemDataTemplate}">
                                             <AutoSuggestBox.Text>
@@ -91,12 +91,12 @@
                                         </AutoSuggestBox>
                                         <TextBlock x:Uid="/RemindersUIResources/LocationTriggerEditor_Instruction2" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" Margin="0,0,0,20" />
                                         <TextBlock x:Uid="/RemindersUIResources/LocationTriggerEditor_Direction_Header" Style="{StaticResource BodyTextBlockStyle}" Margin="0,0,0,8" />
-                                        <RadioButton x:Uid="/RemindersUIResources/LocationTriggerEditor_Direction_Arrive" AutomationId="DirectionArrive" GroupName="Direction" Margin="0,0,0,12">
+                                        <RadioButton x:Uid="/RemindersUIResources/LocationTriggerEditor_Direction_Arrive" AutomationProperties.AutomationId="DirectionArrive" GroupName="Direction" Margin="0,0,0,12">
                                             <RadioButton.IsChecked>
                                                 <Binding Path="SelectedGeofenceState" Mode="TwoWay" Converter="{StaticResource IntToBooleanConverter}" ConverterParameter="0" />
                                             </RadioButton.IsChecked>
                                         </RadioButton>
-                                        <RadioButton x:Uid="/RemindersUIResources/LocationTriggerEditor_Direction_Depart" AutomationId="DirectionDepart" GroupName="Direction" Margin="0,0,0,12">
+                                        <RadioButton x:Uid="/RemindersUIResources/LocationTriggerEditor_Direction_Depart" AutomationProperties.AutomationId="DirectionDepart" GroupName="Direction" Margin="0,0,0,12">
                                             <RadioButton.IsChecked>
                                                 <Binding Path="SelectedGeofenceState" Mode="TwoWay" Converter="{StaticResource IntToBooleanConverter}" ConverterParameter="1" />
                                             </RadioButton.IsChecked>

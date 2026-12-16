@@ -141,7 +141,7 @@
                                             Padding="{TemplateBinding Padding}"
                                             HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                             VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                                            AccessibilityView="Raw" />
+                                            AutomationProperties.AccessibilityView="Raw" />
                                         <Border x:Name="PressButtonBorder" BorderThickness="{TemplateBinding BorderThickness}" Opacity="0" BorderBrush="#99000000" />
                                     </Grid.Children>
                                 </Grid>
@@ -418,9 +418,9 @@
                             <Button.Visibility>
                                 <Binding Path="CurrentPage.HasRightButton" Converter="{StaticResource BooleanToVisibilityConverter}" />
                             </Button.Visibility>
-                            <Button.AutomationId>
+                            <AutomationProperties.AutomationId>
                                 <Binding Path="CurrentPage.RightButtonAutomationID" />
-                            </Button.AutomationId>
+                            </AutomationProperties.AutomationId>
                         </Button>
                         <HyperlinkButton x:Name="HyperlinkButton" Style="{StaticResource Xbox-CoobeHyperlinkButtonStyle}">
                             <HyperlinkButton.NavigateUri>
@@ -443,9 +443,9 @@
                             <Button.Visibility>
                                 <Binding Path="CurrentPage.HasLeftButton" Converter="{StaticResource BooleanToVisibilityConverter}" />
                             </Button.Visibility>
-                            <Button.AutomationId>
+                            <AutomationProperties.AutomationId>
                                 <Binding Path="CurrentPage.LeftButtonAutomationID" />
-                            </Button.AutomationId>
+                            </AutomationProperties.AutomationId>
                         </Button>
                     </StackPanel.Children>
                 </StackPanel>

@@ -370,7 +370,7 @@
                             ItemTemplateSelector="{StaticResource ReminderItemTemplateSelector}"
                             ItemContainerStyle="{StaticResource RemindersListItemStyle}"
                             Name="Completed Reminders List"
-                            AutomationId="CompletedRemindersList">
+                            AutomationProperties.AutomationId="CompletedRemindersList">
                             <ListView.ItemsSource>
                                 <Binding Source="{StaticResource CompletedRemindersViewSource}" />
                             </ListView.ItemsSource>

@@ -238,7 +238,7 @@
                                     Margin="{TemplateBinding Padding}"
                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                    AccessibilityView="Raw" />
+                                    AutomationProperties.AccessibilityView="Raw" />
                                 <DeferredElement>
                                     <Rectangle x:Name="ButtonPressRectangle" Visibility="Collapsed" StrokeThickness="4" Stroke="{StaticResource Xbox-AltMediumBrush}" />
                                 </DeferredElement>
@@ -578,7 +578,7 @@
                                     Margin="{TemplateBinding Padding}"
                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                    AccessibilityView="Raw" />
+                                    AutomationProperties.AccessibilityView="Raw" />
                                 <DeferredElement>
                                     <Rectangle x:Name="ButtonPressRectangle" Visibility="Collapsed" StrokeThickness="4" Stroke="{StaticResource Xbox-AltMediumBrush}" />
                                 </DeferredElement>

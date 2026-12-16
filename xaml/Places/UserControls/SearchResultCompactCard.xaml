@@ -19,12 +19,12 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <Grid.Children>
-                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Foreground="{ThemeResource SystemBaseHighBrush}" AutomationId="Name" Padding="0,0,0,3">
+                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Foreground="{ThemeResource SystemBaseHighBrush}" AutomationProperties.AutomationId="Name" Padding="0,0,0,3">
                             <TextBlock.Text>
                                 <Binding Path="Name" />
                             </TextBlock.Text>
                         </TextBlock>
-                        <TextBlock Grid.Row="1" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" AutomationId="Address">
+                        <TextBlock Grid.Row="1" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" AutomationProperties.AutomationId="Address">
                             <TextBlock.Visibility>
                                 <Binding Path="SingleLineAddress" Converter="{StaticResource StringToVisibilityConverter}" Mode="OneTime" />
                             </TextBlock.Visibility>
@@ -32,7 +32,7 @@
                                 <Binding Path="SingleLineAddress" Mode="OneTime" />
                             </TextBlock.Text>
                         </TextBlock>
-                        <TextBlock Grid.Row="2" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" AutomationId="PriceRange">
+                        <TextBlock Grid.Row="2" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" AutomationProperties.AutomationId="PriceRange">
                             <TextBlock.Visibility>
                                 <Binding Path="PriceRange" Converter="{StaticResource StringToVisibilityConverter}" Mode="OneTime" />
                             </TextBlock.Visibility>
