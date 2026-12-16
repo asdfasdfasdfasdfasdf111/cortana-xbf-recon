@@ -76,3 +76,13 @@
   `ShowsScrollingPlaceholders` 回退为裸属性（HomeburgerMenuListView 自己的成员，不是 ScrollViewer attached）
 - **TOTAL=53 same=0 diff=53 err=0**（produced 全部 >0，无异常）
 - 下一步：produced XBF 落盘 → XbfDump cmpdir 做语义树对比（新加的第 4 步）
+
+## 01:38 — **53/53 全部被微软自己的 XamlBinaryWriter 接受**
+- GitHub Actions run `49860881466` / `49861243742`: `TOTAL=53 same=0 diff=53 err=0`（每页 produced>0；errLn/errPos=0）
+- 把 produced XBF 传成 artifact（`produced-xbf`, 164 KB）下载回来看了 header：
+  - produced: `XBF\0 | … | major=1 minor=0`  ← **XamlBinaryWriter 写的是 XBF v1.0（Win8 时代老格式）**
+  - 原手机 XBF: major=2 minor=1 → 所以「逐字节一样 / sameSize」不可能成立（格式版本不同）
+- 因为 v1.0，XbfAnalyzer（只支持 v2+）解析 produced 时 NRE → `cmpdir` 全 ERR（预期）
+- 也就是说：**已证明的**是「微软自己的 XAML 编译器接受这 53 份重建 XAML，未报任何行/列错误」
+  （等价于类型/属性/附加属性/枚举写法都合法）；语义树对比得另想办法（v1 reader，或走 phone xaml reader 反编译）
+- 待办：③ phone `Windows.UI.Xaml.dll` 里 XBF v2 reader 反编译核对（一直没做）
