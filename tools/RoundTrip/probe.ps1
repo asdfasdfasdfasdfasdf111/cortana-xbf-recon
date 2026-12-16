@@ -1,45 +1,34 @@
 $ErrorActionPreference = 'Continue'
-"--- WinMetadata files ---"
-Get-ChildItem 'C:\Windows\System32\WinMetadata' | ForEach-Object { "WM: $($_.Name)" }
-
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
 $null = [Windows.UI.Xaml.Markup.XamlBinaryWriter, Windows.UI.Xaml, ContentType=WindowsRuntime]
 $null = [Windows.Storage.Streams.InMemoryRandomAccessStream, Windows.Storage.Streams, ContentType=WindowsRuntime]
 
-$code = @'
-using System;
-using Windows.UI.Xaml.Markup;
-
-public sealed class NullProvider : IXamlMetadataProvider
-{
-    public IXamlType GetXamlType(Type type) { return null; }
-    public IXamlType GetXamlType(string fullName) { return null; }
-    public XmlnsDefinition[] GetXmlnsDefinitions() { return new XmlnsDefinition[0]; }
-}
-'@
-try {
-    $refs = @(
-      'C:\Windows\System32\WinMetadata\Windows.UI.Xaml.winmd',
-      'C:\Windows\System32\WinMetadata\Windows.Foundation.FoundationContract.winmd'
-    ) | Where-Object { Test-Path $_ }
-    Add-Type -TypeDefinition $code -ReferencedAssemblies $refs -ErrorAction Stop
-    "ADDTYPE OK"
-    $p = New-Object NullProvider
-    "provider: $($p.GetType().FullName)"
-    $xaml = '<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"><TextBlock Text="hi"/></Grid>'
-    $bytes = [System.Text.Encoding]::UTF8.GetBytes($xaml)
+function TryWrite($xamlText, $provider) {
+    $bytes = [System.Text.Encoding]::UTF8.GetBytes($xamlText)
     $in = New-Object Windows.Storage.Streams.InMemoryRandomAccessStream
     $dw = New-Object Windows.Storage.Streams.DataWriter($in)
-    $dw.WriteBytes($bytes)
-    $dw.StoreAsync() | Out-Null
-    $dw.DetachStream() | Out-Null
-    $in.Seek(0)
+    $dw.WriteBytes($bytes); $dw.StoreAsync() | Out-Null; $dw.DetachStream() | Out-Null; $in.Seek(0)
+    $out = New-Object Windows.Storage.Streams.InMemoryRandomAccessStream
     $ins  = New-Object 'System.Collections.Generic.List[Windows.Storage.Streams.IRandomAccessStream]'
     $outs = New-Object 'System.Collections.Generic.List[Windows.Storage.Streams.IRandomAccessStream]'
-    $out = New-Object Windows.Storage.Streams.InMemoryRandomAccessStream
     $ins.Add($in); $outs.Add($out)
-    try { $r = [Windows.UI.Xaml.Markup.XamlBinaryWriter]::Write($ins, $outs, $p); "WRITE OK size=$($out.Size)"; $r | Format-List | Out-String | Write-Output }
+    try { $null = [Windows.UI.Xaml.Markup.XamlBinaryWriter]::Write($ins, $outs, $provider); "WRITE OK size=$($out.Size)" }
     catch { "WRITE ERR: $($_.Exception.Message)" }
-} catch {
-    "ADDTYPE ERR: $($_.Exception.Message)"
 }
+
+$minXaml = '<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"><TextBlock Text="hi"/></Grid>'
+"--- null provider, minimal xaml"
+TryWrite $minXaml $null
+
+"--- csc provider"
+$csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+& $csc /nologo /t:library /out:provider.dll /r:C:\Windows\System32\WinMetadata\Windows.UI.Xaml.winmd /r:C:\Windows\System32\WinMetadata\Windows.Foundation.winmd /r:System.Runtime.WindowsRuntime.dll tools\RoundTrip\provider.cs 2>&1 | Out-String | Write-Output
+if (Test-Path provider.dll) {
+    try {
+        $asm = [Reflection.Assembly]::LoadFrom((Resolve-Path provider.dll).Path)
+        $p = $asm.CreateInstance('NullProvider')
+        "provider loaded: $($p.GetType().FullName)"
+        "--- provider, minimal xaml"
+        TryWrite $minXaml $p
+    } catch { "LOAD ERR: $($_.Exception.Message)" }
+} else { "provider.dll not built" }
