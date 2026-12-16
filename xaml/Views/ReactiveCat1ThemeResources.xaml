@@ -349,11 +349,7 @@
                                                     <Storyboard.Children>
                                                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="DeleteButton" Storyboard.TargetProperty="Visibility">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
-                                                                <DiscreteObjectKeyFrame KeyTime="0">
-                                                                    <DiscreteObjectKeyFrame.Value>
-                                                                        <Visibility Value="Visible" />
-                                                                    </DiscreteObjectKeyFrame.Value>
-                                                                </DiscreteObjectKeyFrame>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
                                                     </Storyboard.Children>
@@ -612,11 +608,7 @@
                                                     <Storyboard.Children>
                                                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PopupBorder" Storyboard.TargetProperty="Visibility" Duration="0">
                                                             <ObjectAnimationUsingKeyFrames.KeyFrames>
-                                                                <DiscreteObjectKeyFrame KeyTime="0">
-                                                                    <DiscreteObjectKeyFrame.Value>
-                                                                        <Visibility Value="Visible" />
-                                                                    </DiscreteObjectKeyFrame.Value>
-                                                                </DiscreteObjectKeyFrame>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                                             </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                         </ObjectAnimationUsingKeyFrames>
                                                     </Storyboard.Children>
@@ -1288,11 +1280,7 @@
                                                                 <Storyboard.Children>
                                                                     <ObjectAnimationUsingKeyFrames Storyboard.TargetName="DeleteButton" Storyboard.TargetProperty="Visibility">
                                                                         <ObjectAnimationUsingKeyFrames.KeyFrames>
-                                                                            <DiscreteObjectKeyFrame KeyTime="0">
-                                                                                <DiscreteObjectKeyFrame.Value>
-                                                                                    <Visibility Value="Visible" />
-                                                                                </DiscreteObjectKeyFrame.Value>
-                                                                            </DiscreteObjectKeyFrame>
+                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
                                                                         </ObjectAnimationUsingKeyFrames.KeyFrames>
                                                                     </ObjectAnimationUsingKeyFrames>
                                                                 </Storyboard.Children>

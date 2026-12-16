@@ -38,66 +38,24 @@ $sv.GetProperties() | Where-Object { $_.Name -like '*Placeholder*' } | ForEach-O
 $clip = [Windows.UI.Xaml.Media.Clip, Windows.UI.Xaml, ContentType=WindowsRuntime]
 $clip.GetProperties() | ForEach-Object { "CLIPPROP $($_.Name)" }
 
-$hdr = '<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">'
+$hdr = '<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:common="using:Cortana.UI.Common">'
 $ftr = '</UserControl>'
 
-$sX1 = $hdr + @'
+$sY1 = $hdr + @'
+  <common:VisualStateHelper.State>
+    <Binding Path="VisualState" />
+  </common:VisualStateHelper.State>
   <Grid x:Name="G">
-    <Grid.Children>
-      <Button x:Name="B">
-        <Button.Resources>
-          <Storyboard x:Key="S">
-            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="B" Storyboard.TargetProperty="Visibility">
-              <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
-            </ObjectAnimationUsingKeyFrames>
-          </Storyboard>
-        </Button.Resources>
-      </Button>
-    </Grid.Children>
+    <TextBlock Text="x"/>
   </Grid>
 '@ + $ftr
-TryWrite2 'X1 DOKF value attr' $sX1
+TryWrite2 'Y1 state property element' $sY1
 
-$sX2 = $hdr + @'
-  <Grid x:Name="G">
-    <Grid.Children>
-      <Button x:Name="B">
-        <Button.Resources>
-          <Storyboard x:Key="S">
-            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="B" Storyboard.TargetProperty="Visibility">
-              <DiscreteObjectKeyFrame KeyTime="0">
-                <DiscreteObjectKeyFrame.Value>
-                  <Visibility>Visible</Visibility>
-                </DiscreteObjectKeyFrame.Value>
-              </DiscreteObjectKeyFrame>
-            </ObjectAnimationUsingKeyFrames>
-          </Storyboard>
-        </Button.Resources>
-      </Button>
-    </Grid.Children>
+$sY2 = $hdr + @'
+  <Grid x:Name="G" common:VisualStateHelper.State="{Binding VisualState}">
+    <TextBlock Text="x"/>
   </Grid>
 '@ + $ftr
-TryWrite2 'X2 DOKF Visibility elem' $sX2
-
-$sX3 = $hdr + @'
-  <Grid x:Name="G">
-    <Grid.Children>
-      <Button x:Name="B">
-        <Button.Resources>
-          <Storyboard x:Key="S">
-            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="B" Storyboard.TargetProperty="Visibility">
-              <DiscreteObjectKeyFrame KeyTime="0">
-                <DiscreteObjectKeyFrame.Value>
-                  <Visibility Value="Visible"/>
-                </DiscreteObjectKeyFrame.Value>
-              </DiscreteObjectKeyFrame>
-            </ObjectAnimationUsingKeyFrames>
-          </Storyboard>
-        </Button.Resources>
-      </Button>
-    </Grid.Children>
-  </Grid>
-'@ + $ftr
-TryWrite2 'X3 DOKF Visibility Value attr (current form)' $sX3
+TryWrite2 'Y2 state attribute on Grid' $sY2
 
 exit 0

@@ -95,8 +95,8 @@ public sealed class SynthMember : IXamlMember
     private readonly string _name;
     public SynthMember(SynthType target, string name) { _target = target; _name = name; }
 
-    public bool IsAttachable { get { return false; } }
-    public bool IsDependencyProperty { get { return false; } }
+    public bool IsAttachable { get { return true; } }
+    public bool IsDependencyProperty { get { return true; } }
     public bool IsReadOnly { get { return false; } }
     public string Name { get { return _name; } }
     public IXamlType Type { get { return new SynthType("System.Object"); } }
