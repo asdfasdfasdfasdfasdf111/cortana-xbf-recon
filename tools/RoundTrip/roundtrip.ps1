@@ -6,6 +6,19 @@ $null = [Windows.UI.Xaml.Markup.XamlBinaryWriter, Windows.UI.Xaml, ContentType=W
 $null = [Windows.Storage.Streams.InMemoryRandomAccessStream, Windows.Storage.Streams, ContentType=WindowsRuntime]
 $null = [Windows.Storage.Streams.DataWriter, Windows.Storage.Streams, ContentType=WindowsRuntime]
 
+# ---- build + load minimal IXamlMetadataProvider (csc, .NET Framework + WinMD) ----
+$csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+$facade = Get-ChildItem 'C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework' -Directory -ErrorAction SilentlyContinue |
+          Sort-Object Name -Descending | ForEach-Object { Join-Path $_.FullName 'Facades\System.Runtime.dll' } |
+          Where-Object { Test-Path $_ } | Select-Object -First 1
+$refs = @('C:\Windows\System32\WinMetadata\Windows.UI.Xaml.winmd','C:\Windows\System32\WinMetadata\Windows.Foundation.winmd','System.Runtime.WindowsRuntime.dll')
+if ($facade) { $refs += $facade }
+$cscArgs = @('/nologo','/t:library','/out:provider.dll') + ($refs | ForEach-Object { '/r:' + $_ }) + @('tools\RoundTrip\provider.cs')
+& $csc @cscArgs 2>&1 | Out-String | Write-Output
+$asm = [Reflection.Assembly]::LoadFrom((Resolve-Path provider.dll).Path)
+$provider = $asm.CreateInstance('NullProvider')
+"provider: $($provider.GetType().FullName)"
+
 function Await($WinRtTask, $ResultType) {
     $asTaskGeneric = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object {
         $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and
@@ -38,7 +51,7 @@ foreach ($f in $files) {
         $ins  = New-Object 'System.Collections.Generic.List[Windows.Storage.Streams.IRandomAccessStream]'
         $outs = New-Object 'System.Collections.Generic.List[Windows.Storage.Streams.IRandomAccessStream]'
         $ins.Add($in); $outs.Add($out)
-        $null = [Windows.UI.Xaml.Markup.XamlBinaryWriter]::Write($ins, $outs, $null)
+        $null = [Windows.UI.Xaml.Markup.XamlBinaryWriter]::Write($ins, $outs, $provider)
 
         $origLen = if (Test-Path $origPath) { (Get-Item $origPath).Length } else { -1 }
         $same = ($out.Size -eq $origLen)
