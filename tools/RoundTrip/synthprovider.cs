@@ -72,6 +72,9 @@ public sealed class SynthType : IXamlType
     public object Activator { get { return null; } }
     public object ActivateInstance() { return null; }
     public object CreateFromString(string value) { return value; }
+    public void AddToVector(object instance, object value) { }
+    public void AddToMap(object instance, object key, object value) { }
+    public void RunInitializer() { }
 
     public IXamlMember GetMember(string name)
     {
