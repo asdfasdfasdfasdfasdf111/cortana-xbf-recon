@@ -227,7 +227,7 @@
                     </Storyboard.Children>
                 </Storyboard>
             </Grid.Resources>
-            <Grid.VisualStateGroups>
+            <VisualStateManager.VisualStateGroups>
                 <VisualStateGroup x:Name="GreetingsStates">
                     <VisualStateGroup.States>
                         <VisualState x:Name="InkNotes">
@@ -271,7 +271,7 @@
                         <VisualState x:Name="Default" />
                     </VisualStateGroup.States>
                 </VisualStateGroup>
-            </Grid.VisualStateGroups>
+            </VisualStateManager.VisualStateGroups>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
@@ -279,7 +279,7 @@
                 <TextBlock x:Name="GreetingLine1"
                     Style="{StaticResource SubtitleTextBlockStyle}"
                     TextWrapping="Wrap"
-                    Row="0"
+                    Grid.Row="0"
                     Padding="0"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
@@ -304,7 +304,7 @@
                 <TextBlock x:Name="GreetingLine2"
                     Style="{StaticResource SubtitleTextBlockStyle}"
                     TextWrapping="Wrap"
-                    Row="0"
+                    Grid.Row="0"
                     Padding="0"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"

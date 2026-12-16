@@ -8,6 +8,6 @@
         <ResourceDictionary Source="../../../PersonPicture/Themes/Generic.xaml" />
     </ResourceDictionary.MergedDictionaries>
     <local:ViewModelLocator x:Key="ViewModelLocator" />
-    <FontFamily x:Key="SymbolFontFamily" Value="ms-appx:///Assets/Fonts/CortMDL2.ttf#Cortana MDL2 Assets" />
+    <FontFamily x:Key="SymbolFontFamily">ms-appx:///Assets/Fonts/CortMDL2.ttf#Cortana MDL2 Assets</FontFamily>
     <common:BooleanToSelectionModeConverter x:Key="BooleanToSelectionModeConverter" />
 </ResourceDictionary>

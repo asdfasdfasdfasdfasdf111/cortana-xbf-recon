@@ -27,7 +27,7 @@
                         <ControlTemplate TargetType="HyperlinkButton">
                             <ControlTemplate.Template>
                                 <Grid x:Name="RootGrid" Background="{TemplateBinding Background}">
-                                    <Grid.VisualStateGroups>
+                                    <VisualStateManager.VisualStateGroups>
                                         <VisualStateGroup x:Name="CommonStates">
                                             <VisualStateGroup.States>
                                                 <VisualState x:Name="Normal">
@@ -129,7 +129,7 @@
                                                 </VisualState>
                                             </VisualStateGroup.States>
                                         </VisualStateGroup>
-                                    </Grid.VisualStateGroups>
+                                    </VisualStateManager.VisualStateGroups>
                                     <Grid.Children>
                                         <Rectangle x:Name="FocusBackgroundRectangle" Opacity="0" Fill="{ThemeResource SystemControlBackgroundAccentBrush}" />
                                         <ContentPresenter x:Name="ContentPresenter"
@@ -199,7 +199,7 @@
             <DataTemplate x:Key="Xbox-CoobePageListViewItemTemplate">
                 <DataTemplate.Template>
                     <TextBlock
-                        Row="2"
+                        Grid.Row="2"
                         TextWrapping="Wrap"
                         TextAlignment="Left"
                         Style="{StaticResource BodyTextBlockStyle}"
@@ -223,7 +223,7 @@
                         <ControlTemplate TargetType="Button">
                             <ControlTemplate.Template>
                                 <Grid Background="{TemplateBinding Background}">
-                                    <Grid.VisualStateGroups>
+                                    <VisualStateManager.VisualStateGroups>
                                         <VisualStateGroup x:Name="CommonStates">
                                             <VisualStateGroup.States>
                                                 <VisualState x:Name="Normal" />
@@ -274,7 +274,7 @@
                                                 </VisualState>
                                             </VisualStateGroup.States>
                                         </VisualStateGroup>
-                                    </Grid.VisualStateGroups>
+                                    </VisualStateManager.VisualStateGroups>
                                     <Grid.Children>
                                         <Rectangle x:Name="FocusBackgroundRectangle" Opacity="0" Fill="{ThemeResource SystemControlBackgroundAccentBrush}" />
                                         <ContentPresenter x:Name="contentPresenter"
@@ -306,12 +306,12 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
             <Grid.Children>
-                <ProgressBar Row="0" IsTabStop="False" IsIndeterminate="True">
+                <ProgressBar Grid.Row="0" IsTabStop="False" IsIndeterminate="True">
                     <ProgressBar.Visibility>
                         <Binding Path="ShowProgressBar" Converter="{StaticResource BooleanToVisibilityConverter}" />
                     </ProgressBar.Visibility>
                 </ProgressBar>
-                <ScrollViewer Row="1" VerticalScrollBarVisibility="Auto">
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                     <ScrollViewer.Content>
                         <StackPanel>
                             <StackPanel.Resources>
@@ -349,7 +349,7 @@
                                     </Grid.RowDefinitions>
                                     <Grid.Children>
                                         <TextBlock x:Uid="COOBE_HeyCortanaText"
-                                            Row="1"
+                                            Grid.Row="1"
                                             TextAlignment="Left"
                                             Margin="10,0,3,0"
                                             VerticalAlignment="Bottom"
@@ -358,7 +358,7 @@
                                         <views:AnimatedImage
                                             IsRepeating="False"
                                             HorizontalAlignment="Left"
-                                            Row="2"
+                                            Grid.Row="2"
                                             Width="320"
                                             Height="174">
                                             <views:AnimatedImage.ImageUrl>
@@ -371,13 +371,13 @@
                         </StackPanel>
                     </ScrollViewer.Content>
                 </ScrollViewer>
-                <ScrollViewer Row="1" Margin="0">
+                <ScrollViewer Grid.Row="1" Margin="0">
                     <ScrollViewer.Visibility>
                         <Binding Path="CurrentPage.HasScrollViewer" Converter="{StaticResource BooleanToVisibilityConverter}" />
                     </ScrollViewer.Visibility>
                     <ScrollViewer.Content>
                         <ListView
-                            Row="0"
+                            Grid.Row="0"
                             IsEnabled="False"
                             Background="#00FFFFFF"
                             ItemContainerStyle="{StaticResource Xbox-CoobePageListViewItemStyle}"
@@ -389,7 +389,7 @@
                     </ScrollViewer.Content>
                 </ScrollViewer>
                 <TextBox x:Name="InputNameTextBox" x:Uid="COOBE_InputNameTextBox"
-                    Row="1"
+                    Grid.Row="1"
                     Margin="24,0,48,0"
                     VerticalAlignment="Top"
                     MaxLength="128"
@@ -403,7 +403,7 @@
                         <Binding Path="CurrentPage.HasTextBox" Converter="{StaticResource BooleanToVisibilityConverter}" />
                     </TextBox.Visibility>
                 </TextBox>
-                <StackPanel Row="2" Margin="0,5">
+                <StackPanel Grid.Row="2" Margin="0,5">
                     <StackPanel.Children>
                         <Button x:Name="RightButton" Style="{StaticResource Xbox-CoobeListViewButtonStyle}">
                             <Button.IsEnabled>

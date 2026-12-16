@@ -30,14 +30,14 @@
                 <ControlTemplate TargetType="local:PersonPicture">
                     <ControlTemplate.Template>
                         <Grid x:Name="RootGrid">
-                            <Grid.VisualStateGroups>
+                            <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualStateGroup.States>
                                         <VisualState x:Name="Photo" />
                                         <VisualState x:Name="Initials" />
                                     </VisualStateGroup.States>
                                 </VisualStateGroup>
-                            </Grid.VisualStateGroups>
+                            </VisualStateManager.VisualStateGroups>
                             <Grid.Children>
                                 <Ellipse
                                     Fill="{ThemeResource EllipseFillBrush}"

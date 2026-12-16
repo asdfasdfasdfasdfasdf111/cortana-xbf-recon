@@ -43,12 +43,12 @@
                                 <ColumnDefinition />
                             </Grid.ColumnDefinitions>
                             <Grid.Children>
-                                <peopleControls:PersonPicture Column="0" Width="32" Height="32" Margin="0,4,10,4">
+                                <peopleControls:PersonPicture Grid.Column="0" Width="32" Height="32" Margin="0,4,10,4">
                                     <peopleControls:PersonPicture.ProfilePicture>
                                         <Binding Path="ConnectedAccountPicture" />
                                     </peopleControls:PersonPicture.ProfilePicture>
                                 </peopleControls:PersonPicture>
-                                <TextBlock Column="1" VerticalAlignment="Center">
+                                <TextBlock Grid.Column="1" VerticalAlignment="Center">
                                     <TextBlock.Text>
                                         <Binding Path="ConnectedAccountUserName" />
                                     </TextBlock.Text>

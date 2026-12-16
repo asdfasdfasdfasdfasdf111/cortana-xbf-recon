@@ -20,7 +20,7 @@
                     <ControlTemplate TargetType="GridViewItem">
                         <ControlTemplate.Template>
                             <Border x:Name="OuterContainer">
-                                <Border.VisualStateGroups>
+                                <VisualStateManager.VisualStateGroups>
                                     <VisualStateGroup x:Name="CommonStates">
                                         <VisualStateGroup.States>
                                             <VisualState x:Name="Normal" />
@@ -99,7 +99,7 @@
                                             <VisualState x:Name="PointerFocused" />
                                         </VisualStateGroup.States>
                                     </VisualStateGroup>
-                                </Border.VisualStateGroups>
+                                </VisualStateManager.VisualStateGroups>
                                 <Border.Child>
                                     <Grid x:Name="ReorderHintContent" Background="#00FFFFFF">
                                         <Grid.Children>
@@ -223,7 +223,7 @@
     <Page.Content>
         <Grid>
             <Grid.Children>
-                <ScrollViewer Row="0">
+                <ScrollViewer Grid.Row="0">
                     <ScrollViewer.Content>
                         <StackPanel Margin="12,0" Padding="0,0,0,74">
                             <StackPanel.Resources>

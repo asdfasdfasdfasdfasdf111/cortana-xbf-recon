@@ -161,7 +161,7 @@
                                 <x:Double x:Key="InkNotesGreetingsControlTranslateX">-24</x:Double>
                                 <x:Double x:Key="InkNotesGreetingsControlWidth">541</x:Double>
                             </Grid.Resources>
-                            <Grid.VisualStateGroups>
+                            <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="ChromeStates">
                                     <VisualStateGroup.Transitions>
                                         <VisualTransition To="StandardSmall">
@@ -2139,7 +2139,7 @@
                                         </VisualState>
                                     </VisualStateGroup.States>
                                 </VisualStateGroup>
-                            </Grid.VisualStateGroups>
+                            </VisualStateManager.VisualStateGroups>
                             <Grid.Children>
                                 <Grid x:Name="ChromeParentGrid" VerticalAlignment="Stretch">
                                     <Grid.RenderTransform>
@@ -2187,13 +2187,13 @@
                                                         <RowDefinition Height="Auto" />
                                                     </Grid.RowDefinitions>
                                                     <Grid.Children>
-                                                        <ContentPresenter x:Name="ContentHost" Row="1" />
-                                                        <Border x:Name="SticSpaceFiller" Visibility="Collapsed" Row="2">
+                                                        <ContentPresenter x:Name="ContentHost" Grid.Row="1" />
+                                                        <Border x:Name="SticSpaceFiller" Visibility="Collapsed" Grid.Row="2">
                                                             <Border.Height>
                                                                 <Binding Path="SpeechTextInputVM.SpeechTextInputMinHeight" />
                                                             </Border.Height>
                                                         </Border>
-                                                        <Border x:Name="ChromeStates_HeaderWrapper" Row="0" VerticalAlignment="Top">
+                                                        <Border x:Name="ChromeStates_HeaderWrapper" Grid.Row="0" VerticalAlignment="Top">
                                                             <Border.Child>
                                                                 <Border x:Name="SearchBoxSipKeyboardStates_HeaderWrapper">
                                                                     <Border.Child>
@@ -2203,7 +2203,7 @@
                                                                                 <ColumnDefinition Width="*" />
                                                                             </Grid.ColumnDefinitions>
                                                                             <Grid.Children>
-                                                                                <StackPanel x:Name="PersonaGreetingPanel" Column="0" ColumnSpan="2">
+                                                                                <StackPanel x:Name="PersonaGreetingPanel" Grid.Column="0" Grid.ColumnSpan="2">
                                                                                     <StackPanel.RenderTransform>
                                                                                         <TranslateTransform X="0" Y="0" />
                                                                                     </StackPanel.RenderTransform>
@@ -2254,12 +2254,12 @@
                                                                                             Visibility="Collapsed" />
                                                                                     </StackPanel.Children>
                                                                                 </StackPanel>
-                                                                                <Button x:Name="HomeburgerIcon" x:Uid="HomeburgerIcon" Style="{StaticResource MenuIconButtonStyle}" AutomationId="HomeburgerIcon" Column="0" Content="">
+                                                                                <Button x:Name="HomeburgerIcon" x:Uid="HomeburgerIcon" Style="{StaticResource MenuIconButtonStyle}" AutomationId="HomeburgerIcon" Grid.Column="0" Content="">
                                                                                     <Button.Command>
                                                                                         <Binding Path="HomeburgerClickCommand" />
                                                                                     </Button.Command>
                                                                                 </Button>
-                                                                                <Grid x:Name="BackButtonWrapper" Column="0" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                                                                <Grid x:Name="BackButtonWrapper" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Top">
                                                                                     <Grid.Visibility>
                                                                                         <Binding Path="CanShowBackButton" Converter="{StaticResource BooleanToVisibilityConverter}" />
                                                                                     </Grid.Visibility>
@@ -2277,7 +2277,7 @@
                                                                                     </Grid.Children>
                                                                                 </Grid>
                                                                                 <StackPanel x:Name="ActionButtonsPanel"
-                                                                                    Column="1"
+                                                                                    Grid.Column="1"
                                                                                     HorizontalAlignment="Right"
                                                                                     Orientation="Horizontal"
                                                                                     VerticalAlignment="Center"
@@ -2314,7 +2314,7 @@
                                                                                         </Button>
                                                                                     </StackPanel.Children>
                                                                                 </StackPanel>
-                                                                                <StackPanel Column="1" HorizontalAlignment="Right" VerticalAlignment="Top" Orientation="Horizontal">
+                                                                                <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top" Orientation="Horizontal">
                                                                                     <StackPanel.Children>
                                                                                         <Grid x:Name="MusicRecoButtonWrapper" Visibility="Collapsed">
                                                                                             <Grid.Children>
@@ -2345,8 +2345,8 @@
                                                             </Border.Child>
                                                         </Border>
                                                         <Button x:Name="ContentDimmer"
-                                                            Row="0"
-                                                            RowSpan="2"
+                                                            Grid.Row="0"
+                                                            Grid.RowSpan="2"
                                                             Style="{StaticResource GridButtonStyle}"
                                                             HorizontalAlignment="Stretch"
                                                             VerticalAlignment="Stretch"
@@ -2360,8 +2360,8 @@
                                                         </Button>
                                                         <Grid x:Name="QueryFormulationHost"
                                                             HorizontalAlignment="Stretch"
-                                                            Row="0"
-                                                            RowSpan="2"
+                                                            Grid.Row="0"
+                                                            Grid.RowSpan="2"
                                                             Visibility="Collapsed"
                                                             ToBounds="True">
                                                             <Grid.RowDefinitions>
@@ -2380,7 +2380,7 @@
                                                                         <TranslateTransform X="0" Y="0" />
                                                                     </local:HostedWebViewControl.RenderTransform>
                                                                 </local:HostedWebViewControl>
-                                                                <Grid x:Name="IMECandidateWindowPlaceholder" Row="1" Height="0" Background="{ThemeResource IMECandidateWindowPlaceholderBackgroundBrush}">
+                                                                <Grid x:Name="IMECandidateWindowPlaceholder" Grid.Row="1" Height="0" Background="{ThemeResource IMECandidateWindowPlaceholderBackgroundBrush}">
                                                                     <Grid.Children>
                                                                         <Grid Background="{ThemeResource IMECandidateWindowPlaceholderBrush}" />
                                                                     </Grid.Children>
@@ -2391,7 +2391,7 @@
                                                 </Grid>
                                             </SplitView.Content>
                                         </SplitView>
-                                        <Border x:Name="SticHost" VerticalAlignment="Bottom" Row="1" Background="{ThemeResource HomeburgerMenuBackgroundColorBrush}">
+                                        <Border x:Name="SticHost" VerticalAlignment="Bottom" Grid.Row="1" Background="{ThemeResource HomeburgerMenuBackgroundColorBrush}">
                                             <Border.Child>
                                                 <Grid x:Name="STICGrid" Background="{ThemeResource ChromeWhiteBackgroundBrush}">
                                                     <Grid.Margin>

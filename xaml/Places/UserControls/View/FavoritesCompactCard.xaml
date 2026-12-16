@@ -36,7 +36,7 @@
                     </FontIcon.Glyph>
                 </FontIcon>
                 <TextBlock
-                    Column="1"
+                    Grid.Column="1"
                     Style="{StaticResource SubtitleTextBlockStyle}"
                     TextWrapping="WrapWholeWords"
                     AutomationId="Name"
@@ -45,7 +45,7 @@
                         <Binding Path="Name" />
                     </TextBlock.Text>
                 </TextBlock>
-                <StackPanel Row="1" Column="1">
+                <StackPanel Grid.Row="1" Grid.Column="1">
                     <StackPanel.Children>
                         <TextBlock Style="{StaticResource BodyTextBlockStyle}" TextWrapping="WrapWholeWords" AutomationId="CreatedTimeString" Foreground="{ThemeResource SystemBaseMediumHighBrush}">
                             <TextBlock.Visibility>
@@ -73,7 +73,7 @@
                         </TextBlock>
                     </StackPanel.Children>
                 </StackPanel>
-                <customControls:WrapPanel Orientation="Horizontal" Row="2" Column="1">
+                <customControls:WrapPanel Orientation="Horizontal" Grid.Row="2" Grid.Column="1">
                     <customControls:WrapPanel.Children>
                         <HyperlinkButton FontSize="15" FontWeight="Normal" Margin="-1,0,0,0" BorderThickness="0">
                             <HyperlinkButton.Background>

@@ -46,7 +46,7 @@
                 <ControlTemplate TargetType="Button">
                     <ControlTemplate.Template>
                         <Grid x:Name="RootGrid" Background="{TemplateBinding Background}">
-                            <Grid.VisualStateGroups>
+                            <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualStateGroup.States>
                                         <VisualState x:Name="Normal" />
@@ -122,7 +122,7 @@
                                         </VisualTransition>
                                     </VisualStateGroup.Transitions>
                                 </VisualStateGroup>
-                            </Grid.VisualStateGroups>
+                            </VisualStateManager.VisualStateGroups>
                             <Grid.Children>
                                 <ContentPresenter x:Name="ContentPresenter"
                                     BorderBrush="{TemplateBinding BorderBrush}"
@@ -176,7 +176,7 @@
                                             <ControlTemplate TargetType="Button">
                                                 <ControlTemplate.Template>
                                                     <Grid x:Name="ButtonLayoutGrid" BorderBrush="{ThemeResource TextBoxButtonBorderThemeBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{ThemeResource TextBoxButtonBackgroundThemeBrush}">
-                                                        <Grid.VisualStateGroups>
+                                                        <VisualStateManager.VisualStateGroups>
                                                             <VisualStateGroup x:Name="CommonStates">
                                                                 <VisualStateGroup.States>
                                                                     <VisualState x:Name="Normal" />
@@ -222,7 +222,7 @@
                                                                     </VisualState>
                                                                 </VisualStateGroup.States>
                                                             </VisualStateGroup>
-                                                        </Grid.VisualStateGroups>
+                                                        </VisualStateManager.VisualStateGroups>
                                                         <Grid.Children>
                                                             <TextBlock x:Name="GlyphElement"
                                                                 Foreground="{ThemeResource SystemControlForegroundChromeBlackMediumBrush}"
@@ -241,7 +241,7 @@
                                     </Setter>
                                 </Style>
                             </Grid.Resources>
-                            <Grid.VisualStateGroups>
+                            <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualStateGroup.States>
                                         <VisualState x:Name="Disabled">
@@ -363,7 +363,7 @@
                                         <VisualState x:Name="ButtonCollapsed" />
                                     </VisualStateGroup.States>
                                 </VisualStateGroup>
-                            </Grid.VisualStateGroups>
+                            </VisualStateManager.VisualStateGroups>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
@@ -374,29 +374,29 @@
                             </Grid.RowDefinitions>
                             <Grid.Children>
                                 <Border x:Name="BackgroundElement"
-                                    Row="1"
+                                    Grid.Row="1"
                                     Background="{TemplateBinding Background}"
                                     Margin="{TemplateBinding BorderThickness}"
                                     Opacity="{ThemeResource TextControlBackgroundRestOpacity}"
-                                    ColumnSpan="2"
-                                    RowSpan="1" />
+                                    Grid.ColumnSpan="2"
+                                    Grid.RowSpan="1" />
                                 <Border x:Name="BorderElement"
-                                    Row="1"
+                                    Grid.Row="1"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
-                                    ColumnSpan="2"
-                                    RowSpan="1" />
+                                    Grid.ColumnSpan="2"
+                                    Grid.RowSpan="1" />
                                 <ContentPresenter x:Name="HeaderContentPresenter"
                                     Visibility="Collapsed"
-                                    Row="0"
+                                    Grid.Row="0"
                                     Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}"
                                     Margin="0,0,0,8"
-                                    ColumnSpan="2"
+                                    Grid.ColumnSpan="2"
                                     Content="{TemplateBinding Header}"
                                     ContentTemplate="{TemplateBinding HeaderTemplate}"
                                     FontWeight="Normal" />
                                 <ScrollViewer x:Name="ContentElement"
-                                    Row="1"
+                                    Grid.Row="1"
                                     HorizontalScrollMode="{TemplateBinding HorizontalScrollMode}"
                                     HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
                                     VerticalScrollMode="{TemplateBinding VerticalScrollMode}"
@@ -410,21 +410,21 @@
                                     AccessibilityView="Raw"
                                     ZoomMode="Disabled" />
                                 <ContentControl x:Name="PlaceholderTextContentPresenter"
-                                    Row="1"
+                                    Grid.Row="1"
                                     Foreground="{ThemeResource PrimaryForegroundBrush}"
                                     Margin="{TemplateBinding BorderThickness}"
                                     Padding="{TemplateBinding Padding}"
                                     IsTabStop="False"
-                                    ColumnSpan="2"
+                                    Grid.ColumnSpan="2"
                                     Content="{TemplateBinding PlaceholderText}"
                                     IsHitTestVisible="False" />
                                 <Button x:Name="DeleteButton"
-                                    Row="1"
+                                    Grid.Row="1"
                                     Style="{StaticResource DeleteButtonStyle}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
                                     Margin="{ThemeResource HelperButtonThemePadding}"
                                     IsTabStop="False"
-                                    Column="1"
+                                    Grid.Column="1"
                                     Visibility="Collapsed"
                                     FontSize="{TemplateBinding FontSize}"
                                     MinWidth="34"
@@ -479,7 +479,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="32" />
                             </Grid.ColumnDefinitions>
-                            <Grid.VisualStateGroups>
+                            <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualStateGroup.States>
                                         <VisualState x:Name="Normal" />
@@ -677,7 +677,7 @@
                                         </VisualState>
                                     </VisualStateGroup.States>
                                 </VisualStateGroup>
-                            </Grid.VisualStateGroups>
+                            </VisualStateManager.VisualStateGroups>
                             <Grid.Children>
                                 <ContentPresenter x:Name="HeaderContentPresenter"
                                     Margin="{ThemeResource ComboBoxHeaderThemeMargin}"
@@ -687,26 +687,26 @@
                                     Content="{TemplateBinding Header}"
                                     ContentTemplate="{TemplateBinding HeaderTemplate}" />
                                 <Border x:Name="Background"
-                                    Row="1"
-                                    ColumnSpan="2"
+                                    Grid.Row="1"
+                                    Grid.ColumnSpan="2"
                                     Background="{TemplateBinding Background}"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}" />
                                 <Border x:Name="HighlightBackground"
-                                    Row="1"
-                                    ColumnSpan="2"
+                                    Grid.Row="1"
+                                    Grid.ColumnSpan="2"
                                     Background="{ThemeResource SystemControlHighlightListAccentLowBrush}"
                                     BorderBrush="{ThemeResource SystemControlHighlightBaseMediumLowBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
                                     Opacity="0" />
-                                <ContentPresenter x:Name="ContentPresenter" Row="1" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                                <ContentPresenter x:Name="ContentPresenter" Grid.Row="1" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                                     <ContentPresenter.Content>
                                         <TextBlock x:Name="PlaceholderTextBlock" Text="{TemplateBinding PlaceholderText}" Foreground="{ThemeResource SystemControlPageTextBaseHighBrush}" FontWeight="{ThemeResource ComboBoxPlaceholderTextThemeFontWeight}" />
                                     </ContentPresenter.Content>
                                 </ContentPresenter>
                                 <FontIcon x:Name="DropDownGlyph"
-                                    Row="1"
-                                    Column="1"
+                                    Grid.Row="1"
+                                    Grid.Column="1"
                                     IsHitTestVisible="False"
                                     Margin="0,10,10,10"
                                     Foreground="{ThemeResource SystemControlForegroundBaseMediumHighBrush}"
@@ -767,7 +767,7 @@
                 <ControlTemplate TargetType="Button">
                     <ControlTemplate.Template>
                         <Grid x:Name="RootGrid" Background="{TemplateBinding Background}">
-                            <Grid.VisualStateGroups>
+                            <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualStateGroup.States>
                                         <VisualState x:Name="Normal" />
@@ -858,7 +858,7 @@
                                         </VisualTransition>
                                     </VisualStateGroup.Transitions>
                                 </VisualStateGroup>
-                            </Grid.VisualStateGroups>
+                            </VisualStateManager.VisualStateGroups>
                             <Grid.Children>
                                 <ContentPresenter x:Name="ContentPresenter"
                                     BorderBrush="{TemplateBinding BorderBrush}"
@@ -890,7 +890,7 @@
                 <ControlTemplate TargetType="Button">
                     <ControlTemplate.Template>
                         <Grid x:Name="RootGrid" Background="{TemplateBinding Background}">
-                            <Grid.VisualStateGroups>
+                            <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualStateGroup.States>
                                         <VisualState x:Name="Normal" />
@@ -981,7 +981,7 @@
                                         </VisualTransition>
                                     </VisualStateGroup.Transitions>
                                 </VisualStateGroup>
-                            </Grid.VisualStateGroups>
+                            </VisualStateManager.VisualStateGroups>
                             <Grid.Children>
                                 <ContentPresenter x:Name="ContentPresenter"
                                     BorderBrush="{TemplateBinding BorderBrush}"
@@ -1028,7 +1028,7 @@
                                                         <ControlTemplate TargetType="Button">
                                                             <ControlTemplate.Template>
                                                                 <Grid>
-                                                                    <Grid.VisualStateGroups>
+                                                                    <VisualStateManager.VisualStateGroups>
                                                                         <VisualStateGroup x:Name="CommonStates">
                                                                             <VisualStateGroup.States>
                                                                                 <VisualState x:Name="Normal" />
@@ -1079,7 +1079,7 @@
                                                                                 </VisualState>
                                                                             </VisualStateGroup.States>
                                                                         </VisualStateGroup>
-                                                                    </Grid.VisualStateGroups>
+                                                                    </VisualStateManager.VisualStateGroups>
                                                                     <Grid.Children>
                                                                         <Border x:Name="BorderElement" BorderBrush="{ThemeResource TextBoxButtonBorderThemeBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{ThemeResource TextBoxButtonBackgroundThemeBrush}">
                                                                             <Border.Child>
@@ -1107,7 +1107,7 @@
                                                         <ControlTemplate TargetType="Button">
                                                             <ControlTemplate.Template>
                                                                 <Grid>
-                                                                    <Grid.VisualStateGroups>
+                                                                    <VisualStateManager.VisualStateGroups>
                                                                         <VisualStateGroup x:Name="CommonStates">
                                                                             <VisualStateGroup.States>
                                                                                 <VisualState x:Name="Normal" />
@@ -1158,7 +1158,7 @@
                                                                                 </VisualState>
                                                                             </VisualStateGroup.States>
                                                                         </VisualStateGroup>
-                                                                    </Grid.VisualStateGroups>
+                                                                    </VisualStateManager.VisualStateGroups>
                                                                     <Grid.Children>
                                                                         <Border x:Name="BorderElement" BorderBrush="{ThemeResource TextBoxButtonBorderThemeBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{ThemeResource TextBoxButtonBackgroundThemeBrush}">
                                                                             <Border.Child>
@@ -1180,7 +1180,7 @@
                                                 </Setter>
                                             </Style>
                                         </Grid.Resources>
-                                        <Grid.VisualStateGroups>
+                                        <VisualStateManager.VisualStateGroups>
                                             <VisualStateGroup x:Name="CommonStates">
                                                 <VisualStateGroup.States>
                                                     <VisualState x:Name="Disabled">
@@ -1302,7 +1302,7 @@
                                                     <VisualState x:Name="ButtonCollapsed" />
                                                 </VisualStateGroup.States>
                                             </VisualStateGroup>
-                                        </Grid.VisualStateGroups>
+                                        </VisualStateManager.VisualStateGroups>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
@@ -1314,32 +1314,32 @@
                                         </Grid.RowDefinitions>
                                         <Grid.Children>
                                             <Border x:Name="BackgroundElement"
-                                                Row="1"
+                                                Grid.Row="1"
                                                 Background="{TemplateBinding Background}"
                                                 MinWidth="284"
                                                 Margin="{TemplateBinding BorderThickness}"
                                                 Opacity="{ThemeResource TextControlBackgroundRestOpacity}"
-                                                ColumnSpan="3"
-                                                RowSpan="1" />
+                                                Grid.ColumnSpan="3"
+                                                Grid.RowSpan="1" />
                                             <Border x:Name="BorderElement"
-                                                Row="1"
+                                                Grid.Row="1"
                                                 MinWidth="284"
                                                 BorderBrush="{TemplateBinding BorderBrush}"
                                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                                ColumnSpan="3"
-                                                RowSpan="1" />
+                                                Grid.ColumnSpan="3"
+                                                Grid.RowSpan="1" />
                                             <ContentPresenter x:Name="HeaderContentPresenter"
                                                 Visibility="Collapsed"
-                                                Row="0"
+                                                Grid.Row="0"
                                                 Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}"
                                                 Margin="0,0,0,8"
-                                                ColumnSpan="3"
+                                                Grid.ColumnSpan="3"
                                                 Content="{TemplateBinding Header}"
                                                 ContentTemplate="{TemplateBinding HeaderTemplate}"
                                                 FontWeight="Normal"
                                                 TextWrapping="Wrap" />
                                             <ScrollViewer x:Name="ContentElement"
-                                                Row="1"
+                                                Grid.Row="1"
                                                 HorizontalScrollMode="{TemplateBinding HorizontalScrollMode}"
                                                 HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
                                                 VerticalScrollMode="{TemplateBinding VerticalScrollMode}"
@@ -1353,32 +1353,32 @@
                                                 AccessibilityView="Raw"
                                                 ZoomMode="Disabled" />
                                             <ContentControl x:Name="PlaceholderTextContentPresenter"
-                                                Row="1"
+                                                Grid.Row="1"
                                                 Foreground="{ThemeResource PrimaryForegroundBrush}"
                                                 Margin="{TemplateBinding BorderThickness}"
                                                 Padding="{TemplateBinding Padding}"
                                                 IsTabStop="False"
-                                                ColumnSpan="3"
+                                                Grid.ColumnSpan="3"
                                                 Content="{TemplateBinding PlaceholderText}"
                                                 IsHitTestVisible="False" />
                                             <Button x:Name="DeleteButton"
-                                                Row="1"
+                                                Grid.Row="1"
                                                 Style="{StaticResource DeleteButtonStyle}"
                                                 BorderThickness="{TemplateBinding BorderThickness}"
                                                 Margin="{ThemeResource HelperButtonThemePadding}"
                                                 IsTabStop="False"
-                                                Column="1"
+                                                Grid.Column="1"
                                                 Visibility="Collapsed"
                                                 FontSize="{TemplateBinding FontSize}"
                                                 MinWidth="34"
                                                 VerticalAlignment="Stretch" />
                                             <Button x:Name="QueryButton"
-                                                Row="1"
+                                                Grid.Row="1"
                                                 Style="{StaticResource QueryButtonStyle}"
                                                 BorderThickness="{TemplateBinding BorderThickness}"
                                                 Margin="{ThemeResource HelperButtonThemePadding}"
                                                 IsTabStop="False"
-                                                Column="2"
+                                                Grid.Column="2"
                                                 FontSize="{TemplateBinding FontSize}"
                                                 MinWidth="34"
                                                 VerticalAlignment="Stretch" />

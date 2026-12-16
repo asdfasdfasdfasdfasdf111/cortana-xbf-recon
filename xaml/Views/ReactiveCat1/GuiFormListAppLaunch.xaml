@@ -33,8 +33,8 @@
             <Grid.Children>
                 <Button
                     ZIndex="10"
-                    Column="0"
-                    ColumnSpan="2"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     Template="{StaticResource EmptyButtonTemplate}">
@@ -46,7 +46,7 @@
                     </Button.Name>
                 </Button>
                 <FontIcon
-                    Column="0"
+                    Grid.Column="0"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     Margin="0,2"
@@ -60,7 +60,7 @@
                     </FontIcon.Visibility>
                 </FontIcon>
                 <Border x:Name="ImageBorder"
-                    Column="0"
+                    Grid.Column="0"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     Margin="0,0,0,3"
@@ -73,7 +73,7 @@
                         <Image x:Name="AppIcon" Stretch="Fill" Width="48" Height="48" />
                     </Border.Child>
                 </Border>
-                <Grid Column="1" Margin="15,2,2,2" VerticalAlignment="Center" HorizontalAlignment="Left">
+                <Grid Grid.Column="1" Margin="15,2,2,2" VerticalAlignment="Center" HorizontalAlignment="Left">
                     <Grid.Visibility>
                         <Binding Path="Text" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                     </Grid.Visibility>
@@ -82,7 +82,7 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <Grid.Children>
-                        <TextBlock Row="0" FontSize="16" TextWrapping="Wrap">
+                        <TextBlock Grid.Row="0" FontSize="16" TextWrapping="Wrap">
                             <TextBlock.Visibility>
                                 <Binding Path="Text" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                             </TextBlock.Visibility>
@@ -90,7 +90,7 @@
                                 <Binding Path="Text.Content" />
                             </TextBlock.Text>
                         </TextBlock>
-                        <TextBlock Row="1" TextWrapping="Wrap" FontSize="12">
+                        <TextBlock Grid.Row="1" TextWrapping="Wrap" FontSize="12">
                             <TextBlock.Visibility>
                                 <Binding Path="Subtext" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                             </TextBlock.Visibility>

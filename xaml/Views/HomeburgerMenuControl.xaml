@@ -13,7 +13,7 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <Grid.Children>
-                            <Grid Column="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Grid Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <Grid.Children>
                                     <TextBlock FontFamily="{StaticResource SteeringWheelFontFamily}" TextAlignment="Center" Opacity="0.4" Text="">
                                         <TextBlock.FontSize>
@@ -28,7 +28,7 @@
                                 </Grid.Children>
                             </Grid>
                             <TextBlock x:Name="TextLabel"
-                                Column="1"
+                                Grid.Column="1"
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Center"
                                 Margin="12,0,0,0"
@@ -60,7 +60,7 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <Grid.Children>
-                            <FontIcon x:Name="Icon" Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{StaticResource CortanaFontFamily}">
+                            <FontIcon x:Name="Icon" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{StaticResource CortanaFontFamily}">
                                 <FontIcon.FontSize>
                                     <Binding Path="GlyphSize" />
                                 </FontIcon.FontSize>
@@ -69,7 +69,7 @@
                                 </FontIcon.Glyph>
                             </FontIcon>
                             <TextBlock x:Name="TextLabel"
-                                Column="1"
+                                Grid.Column="1"
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Center"
                                 Margin="12,0,0,0"
@@ -99,7 +99,7 @@
             </Grid.RowDefinitions>
             <Grid.Children>
                 <local:HomeburgerMenuListView x:Name="TopHomeburgerMenuListView"
-                    Row="0"
+                    Grid.Row="0"
                     SelectionMode="Single"
                     IsItemClickEnabled="True"
                     ItemTemplate="{StaticResource TopHomeburgerMenuItemTemplate}"
@@ -120,7 +120,7 @@
                     </local:HomeburgerMenuListView.ItemContainerStyle>
                 </local:HomeburgerMenuListView>
                 <local:HomeburgerMenuListView
-                    Row="1"
+                    Grid.Row="1"
                     SelectionMode="None"
                     IsItemClickEnabled="True"
                     ItemTemplate="{StaticResource BottomHomeburgerMenuItemTemplate}"

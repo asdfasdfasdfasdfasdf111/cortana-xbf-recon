@@ -39,12 +39,12 @@
                                 <Binding Path="Glyph" />
                             </FontIcon.Glyph>
                         </FontIcon>
-                        <TextBlock Row="0" Column="1" FontWeight="SemiBold" Style="{StaticResource BodyTextBlockStyle}">
+                        <TextBlock Grid.Row="0" Grid.Column="1" FontWeight="SemiBold" Style="{StaticResource BodyTextBlockStyle}">
                             <TextBlock.Text>
                                 <Binding Path="Title" />
                             </TextBlock.Text>
                         </TextBlock>
-                        <TextBlock Row="1" Column="1" Style="{StaticResource BodyTextBlockStyle}" TextTrimming="CharacterEllipsis">
+                        <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource BodyTextBlockStyle}" TextTrimming="CharacterEllipsis">
                             <TextBlock.Visibility>
                                 <Binding Path="SubtitleVisibility" Converter="{StaticResource BooleanToVisibilityConverter}" />
                             </TextBlock.Visibility>
@@ -52,7 +52,7 @@
                                 <Binding Path="Subtitle" />
                             </TextBlock.Text>
                         </TextBlock>
-                        <TextBlock Row="2" Column="1" Style="{StaticResource BodyTextBlockStyle}" TextTrimming="CharacterEllipsis">
+                        <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource BodyTextBlockStyle}" TextTrimming="CharacterEllipsis">
                             <TextBlock.Text>
                                 <Binding Path="Description" />
                             </TextBlock.Text>
@@ -113,23 +113,23 @@
                                 </StackPanel>
                             </Grid.Children>
                         </Grid>
-                        <TextBlock Row="1" Margin="12" Foreground="{ThemeResource AccentHighBrush}" TextWrapping="Wrap">
+                        <TextBlock Grid.Row="1" Margin="12" Foreground="{ThemeResource AccentHighBrush}" TextWrapping="Wrap">
                             <TextBlock.Text>
                                 <Binding Path="ErrorText" />
                             </TextBlock.Text>
                         </TextBlock>
-                        <Grid Row="2">
+                        <Grid Grid.Row="2">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition />
                                 <ColumnDefinition />
                             </Grid.ColumnDefinitions>
                             <Grid.Children>
-                                <Button x:Uid="/RemindersUIResources/LocationTriggerEditor_Done" Column="0" Style="{ThemeResource CortanaButtonStyle}" HorizontalAlignment="Stretch" Margin="12,12,4,12">
+                                <Button x:Uid="/RemindersUIResources/LocationTriggerEditor_Done" Grid.Column="0" Style="{ThemeResource CortanaButtonStyle}" HorizontalAlignment="Stretch" Margin="12,12,4,12">
                                     <Button.Command>
                                         <Binding Path="SubmitCommand" />
                                     </Button.Command>
                                 </Button>
-                                <Button x:Uid="/RemindersUIResources/LocationTriggerEditor_Cancel" Column="1" Style="{ThemeResource CortanaButtonStyle}" HorizontalAlignment="Stretch" Margin="0,12,12,12">
+                                <Button x:Uid="/RemindersUIResources/LocationTriggerEditor_Cancel" Grid.Column="1" Style="{ThemeResource CortanaButtonStyle}" HorizontalAlignment="Stretch" Margin="0,12,12,12">
                                     <Button.Command>
                                         <Binding Path="CancelCommand" />
                                     </Button.Command>
@@ -144,8 +144,8 @@
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
                     <Grid.Children>
-                        <TextBlock x:Uid="/RemindersUIResources/LocationTriggerEditor_Disambiguation_Title" Style="{StaticResource SubtitleTextBlockStyle}" Margin="12,0,0,13" Row="0" />
-                        <ListView x:Name="LocationDisambiguationList" x:Uid="/RemindersUIResources/LocationTriggerEditor_LocationDisambiguationList" SelectionMode="None" IsItemClickEnabled="True" IsSwipeEnabled="False" Row="1">
+                        <TextBlock x:Uid="/RemindersUIResources/LocationTriggerEditor_Disambiguation_Title" Style="{StaticResource SubtitleTextBlockStyle}" Margin="12,0,0,13" Grid.Row="0" />
+                        <ListView x:Name="LocationDisambiguationList" x:Uid="/RemindersUIResources/LocationTriggerEditor_LocationDisambiguationList" SelectionMode="None" IsItemClickEnabled="True" IsSwipeEnabled="False" Grid.Row="1">
                             <ListView.ItemsSource>
                                 <Binding Source="{StaticResource LocationsViewSource}" />
                             </ListView.ItemsSource>
@@ -197,18 +197,18 @@
                                 <TextBlock x:Name="PromptingForCurrentLocationName_Instruction2_TextBlock" x:Uid="/RemindersUIResources/LocationTriggerEditor_NameCurrentLocation_Instruction2" Style="{StaticResource BodyTextBlockStyle}" />
                             </StackPanel.Children>
                         </StackPanel>
-                        <Grid Row="1">
+                        <Grid Grid.Row="1">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition />
                                 <ColumnDefinition />
                             </Grid.ColumnDefinitions>
                             <Grid.Children>
-                                <Button x:Uid="/RemindersUIResources/LocationTriggerEditor_NameCurrentLocation_Done" Column="0" Style="{ThemeResource CortanaButtonStyle}" HorizontalAlignment="Stretch" Margin="12,12,4,12">
+                                <Button x:Uid="/RemindersUIResources/LocationTriggerEditor_NameCurrentLocation_Done" Grid.Column="0" Style="{ThemeResource CortanaButtonStyle}" HorizontalAlignment="Stretch" Margin="12,12,4,12">
                                     <Button.Command>
                                         <Binding Path="SubmitCurrentLocationNameCommand" />
                                     </Button.Command>
                                 </Button>
-                                <Button x:Uid="/RemindersUIResources/LocationTriggerEditor_NameCurrentLocation_Cancel" Column="1" Style="{ThemeResource CortanaButtonStyle}" HorizontalAlignment="Stretch" Margin="0,12,12,12">
+                                <Button x:Uid="/RemindersUIResources/LocationTriggerEditor_NameCurrentLocation_Cancel" Grid.Column="1" Style="{ThemeResource CortanaButtonStyle}" HorizontalAlignment="Stretch" Margin="0,12,12,12">
                                     <Button.Command>
                                         <Binding Path="CancelCommand" />
                                     </Button.Command>
@@ -218,7 +218,7 @@
                     </Grid.Children>
                 </Grid>
             </Grid.Children>
-            <Grid.VisualStateGroups>
+            <VisualStateManager.VisualStateGroups>
                 <VisualStateGroup>
                     <VisualStateGroup.States>
                         <VisualState x:Name="Default">
@@ -328,7 +328,7 @@
                         </VisualState>
                     </VisualStateGroup.States>
                 </VisualStateGroup>
-            </Grid.VisualStateGroups>
+            </VisualStateManager.VisualStateGroups>
         </Grid>
     </UserControl.Content>
 </UserControl>

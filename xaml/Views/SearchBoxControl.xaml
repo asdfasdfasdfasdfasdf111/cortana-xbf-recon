@@ -30,7 +30,7 @@
     </UserControl.Resources>
     <UserControl.Content>
         <Grid>
-            <Grid.VisualStateGroups>
+            <VisualStateManager.VisualStateGroups>
                 <VisualStateGroup x:Name="SearchBoxStates">
                     <VisualStateGroup.States>
                         <VisualState x:Name="UnfocusedInput">
@@ -91,7 +91,7 @@
                         </VisualState>
                     </VisualStateGroup.States>
                 </VisualStateGroup>
-            </Grid.VisualStateGroups>
+            </VisualStateManager.VisualStateGroups>
             <Grid.Children>
                 <views:CortanaSearchBox x:Name="SearchTextBox" x:Uid="SearchBoxControl_SearchTextBox"
                     MaxLength="400"

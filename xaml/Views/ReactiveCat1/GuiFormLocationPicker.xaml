@@ -22,12 +22,12 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <Grid.Children>
-                        <TextBlock Row="0" Margin="0" Foreground="{ThemeResource SystemBaseHighBrush}" Style="{StaticResource TitleTextBlockStyle}">
+                        <TextBlock Grid.Row="0" Margin="0" Foreground="{ThemeResource SystemBaseHighBrush}" Style="{StaticResource TitleTextBlockStyle}">
                             <TextBlock.Text>
                                 <Binding Path="NameField.Content" />
                             </TextBlock.Text>
                         </TextBlock>
-                        <TextBlock Row="1" Margin="0" Foreground="{ThemeResource SystemBaseHighBrush}" Style="{StaticResource BodyTextBlockStyle}">
+                        <TextBlock Grid.Row="1" Margin="0" Foreground="{ThemeResource SystemBaseHighBrush}" Style="{StaticResource BodyTextBlockStyle}">
                             <TextBlock.Text>
                                 <Binding Path="SubtextField.Content" />
                             </TextBlock.Text>

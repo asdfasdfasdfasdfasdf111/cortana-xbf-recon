@@ -60,7 +60,7 @@
     <Page.Content>
         <Grid>
             <Grid.Children>
-                <ScrollViewer Row="0">
+                <ScrollViewer Grid.Row="0">
                     <ScrollViewer.Content>
                         <Grid x:Name="SpeechHelpCategoryDetailContent" Margin="12,0">
                             <Grid.RowDefinitions>
@@ -70,7 +70,7 @@
                             </Grid.RowDefinitions>
                             <Grid.Children>
                                 <TextBlock
-                                    Row="0"
+                                    Grid.Row="0"
                                     Foreground="{ThemeResource SecondaryForegroundBrush}"
                                     Style="{StaticResource CaptionTextBlockStyle}"
                                     Margin="12,0,12,5"
@@ -79,12 +79,12 @@
                                         <Binding Path="Title" />
                                     </TextBlock.Text>
                                 </TextBlock>
-                                <TextBlock x:Uid="/Resources/SpeechHelpPage_HereAreSomeIdeas" Row="1" Style="{StaticResource BodyTextBlockStyle}" Margin="12,0,12,5" TextWrapping="Wrap">
+                                <TextBlock x:Uid="/Resources/SpeechHelpPage_HereAreSomeIdeas" Grid.Row="1" Style="{StaticResource BodyTextBlockStyle}" Margin="12,0,12,5" TextWrapping="Wrap">
                                     <TextBlock.Foreground>
                                         <Binding Path="CortanaAccentBrush" Source="{StaticResource ColorHelpers}" />
                                     </TextBlock.Foreground>
                                 </TextBlock>
-                                <Grid Row="2">
+                                <Grid Grid.Row="2">
                                     <Grid.Children>
                                         <ListView x:Name="Tips" ItemTemplate="{StaticResource TipItemTemplate}" Style="{StaticResource TipListStyle}">
                                             <ListView.ItemsSource>

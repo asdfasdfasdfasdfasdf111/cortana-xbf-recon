@@ -56,14 +56,14 @@
                                     </Grid.Resources>
                                     <Grid.Children>
                                         <Image
-                                            Column="0"
+                                            Grid.Column="0"
                                             Height="114"
                                             Width="114"
                                             VerticalAlignment="Top"
                                             Source="/Assets/MusicRecoPlaceholder.png"
                                             Margin="12,8,0,0" />
                                         <Image x:Name="SongImage"
-                                            Column="0"
+                                            Grid.Column="0"
                                             Height="114"
                                             Width="114"
                                             VerticalAlignment="Top"
@@ -76,7 +76,7 @@
                                                 <Binding Path="SongImageUri" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                                             </Image.Visibility>
                                         </Image>
-                                        <Grid Column="1">
+                                        <Grid Grid.Column="1">
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="Auto" />
                                                 <RowDefinition Height="Auto" />
@@ -88,9 +88,9 @@
                                             </Grid.ColumnDefinitions>
                                             <Grid.Children>
                                                 <TextBlock
-                                                    Column="0"
-                                                    ColumnSpan="2"
-                                                    Row="0"
+                                                    Grid.Column="0"
+                                                    Grid.ColumnSpan="2"
+                                                    Grid.Row="0"
                                                     Style="{StaticResource TitleTextBlockStyle}"
                                                     Foreground="{ThemeResource ReactiveHeaderForegroundThemeBrush}"
                                                     Margin="8,0"
@@ -102,8 +102,8 @@
                                                     </TextBlock.Text>
                                                 </TextBlock>
                                                 <TextBlock x:Uid="/Resources/MusicRecoPage_OnAlbumKey"
-                                                    Column="0"
-                                                    Row="1"
+                                                    Grid.Column="0"
+                                                    Grid.Row="1"
                                                     Style="{StaticResource BodyTextBlockStyle}"
                                                     Foreground="{ThemeResource ReactiveDisabledForegroundThemeBrush}"
                                                     Margin="8,2,0,0"
@@ -113,8 +113,8 @@
                                                     </TextBlock.Visibility>
                                                 </TextBlock>
                                                 <TextBlock
-                                                    Column="1"
-                                                    Row="1"
+                                                    Grid.Column="1"
+                                                    Grid.Row="1"
                                                     Style="{StaticResource BodyTextBlockStyle}"
                                                     Foreground="{ThemeResource ReactiveHeaderForegroundThemeBrush}"
                                                     Margin="3,2,8,0"
@@ -129,8 +129,8 @@
                                                     </TextBlock.Visibility>
                                                 </TextBlock>
                                                 <TextBlock x:Uid="/Resources/MusicRecoPage_ByArtistKey"
-                                                    Column="0"
-                                                    Row="2"
+                                                    Grid.Column="0"
+                                                    Grid.Row="2"
                                                     Style="{StaticResource BodyTextBlockStyle}"
                                                     Foreground="{ThemeResource ReactiveDisabledForegroundThemeBrush}"
                                                     Margin="8,2,0,0"
@@ -140,8 +140,8 @@
                                                     </TextBlock.Visibility>
                                                 </TextBlock>
                                                 <TextBlock
-                                                    Column="1"
-                                                    Row="2"
+                                                    Grid.Column="1"
+                                                    Grid.Row="2"
                                                     Style="{StaticResource BodyTextBlockStyle}"
                                                     Foreground="{ThemeResource ReactiveHeaderForegroundThemeBrush}"
                                                     Margin="3,2,8,0"
@@ -210,7 +210,7 @@
                                                     </Grid.ColumnDefinitions>
                                                     <Grid.Children>
                                                         <Image
-                                                            Column="0"
+                                                            Grid.Column="0"
                                                             Height="68"
                                                             Width="68"
                                                             VerticalAlignment="Bottom"
@@ -222,7 +222,7 @@
                                                                 <Binding Path="SongImageUri" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                                                             </Image.Visibility>
                                                         </Image>
-                                                        <Grid Column="1">
+                                                        <Grid Grid.Column="1">
                                                             <Grid.RowDefinitions>
                                                                 <RowDefinition Height="Auto" />
                                                                 <RowDefinition Height="Auto" />
@@ -234,9 +234,9 @@
                                                             </Grid.ColumnDefinitions>
                                                             <Grid.Children>
                                                                 <TextBlock
-                                                                    Column="0"
-                                                                    ColumnSpan="2"
-                                                                    Row="0"
+                                                                    Grid.Column="0"
+                                                                    Grid.ColumnSpan="2"
+                                                                    Grid.Row="0"
                                                                     Style="{StaticResource BodyTextBlockStyle}"
                                                                     Foreground="{ThemeResource ReactiveHeaderForegroundThemeBrush}"
                                                                     Margin="8,0"
@@ -248,8 +248,8 @@
                                                                     </TextBlock.Text>
                                                                 </TextBlock>
                                                                 <TextBlock x:Uid="/Resources/MusicRecoPage_OnAlbumKey"
-                                                                    Column="0"
-                                                                    Row="1"
+                                                                    Grid.Column="0"
+                                                                    Grid.Row="1"
                                                                     Style="{StaticResource BodyTextBlockStyle}"
                                                                     Foreground="{ThemeResource ReactiveDisabledForegroundThemeBrush}"
                                                                     Margin="8,2,0,0"
@@ -259,8 +259,8 @@
                                                                     </TextBlock.Visibility>
                                                                 </TextBlock>
                                                                 <TextBlock
-                                                                    Column="1"
-                                                                    Row="1"
+                                                                    Grid.Column="1"
+                                                                    Grid.Row="1"
                                                                     Style="{StaticResource BodyTextBlockStyle}"
                                                                     Foreground="{ThemeResource ReactiveHeaderForegroundThemeBrush}"
                                                                     Margin="3,2,8,0"
@@ -275,8 +275,8 @@
                                                                     </TextBlock.Visibility>
                                                                 </TextBlock>
                                                                 <TextBlock x:Uid="/Resources/MusicRecoPage_ByArtistKey"
-                                                                    Column="0"
-                                                                    Row="2"
+                                                                    Grid.Column="0"
+                                                                    Grid.Row="2"
                                                                     Style="{StaticResource BodyTextBlockStyle}"
                                                                     Foreground="{ThemeResource ReactiveDisabledForegroundThemeBrush}"
                                                                     Margin="8,2,0,0"
@@ -286,8 +286,8 @@
                                                                     </TextBlock.Visibility>
                                                                 </TextBlock>
                                                                 <TextBlock
-                                                                    Column="1"
-                                                                    Row="2"
+                                                                    Grid.Column="1"
+                                                                    Grid.Row="2"
                                                                     Style="{StaticResource BodyTextBlockStyle}"
                                                                     Foreground="{ThemeResource ReactiveHeaderForegroundThemeBrush}"
                                                                     Margin="3,2,8,0"

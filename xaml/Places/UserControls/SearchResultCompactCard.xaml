@@ -24,7 +24,7 @@
                                 <Binding Path="Name" />
                             </TextBlock.Text>
                         </TextBlock>
-                        <TextBlock Row="1" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" AutomationId="Address">
+                        <TextBlock Grid.Row="1" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" AutomationId="Address">
                             <TextBlock.Visibility>
                                 <Binding Path="SingleLineAddress" Converter="{StaticResource StringToVisibilityConverter}" Mode="OneTime" />
                             </TextBlock.Visibility>
@@ -32,7 +32,7 @@
                                 <Binding Path="SingleLineAddress" Mode="OneTime" />
                             </TextBlock.Text>
                         </TextBlock>
-                        <TextBlock Row="2" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" AutomationId="PriceRange">
+                        <TextBlock Grid.Row="2" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" AutomationId="PriceRange">
                             <TextBlock.Visibility>
                                 <Binding Path="PriceRange" Converter="{StaticResource StringToVisibilityConverter}" Mode="OneTime" />
                             </TextBlock.Visibility>

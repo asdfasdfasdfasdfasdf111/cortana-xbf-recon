@@ -95,7 +95,7 @@
                         </TextBlock>
                     </StackPanel.Children>
                 </StackPanel>
-                <CommandBar x:Name="ButtonBar" Background="{StaticResource AppBarBackgroundThemeBrush}" Row="1">
+                <CommandBar x:Name="ButtonBar" Background="{StaticResource AppBarBackgroundThemeBrush}" Grid.Row="1">
                     <CommandBar.PrimaryCommands>
                         <AppBarButton x:Uid="DefaultAppBarButton_Delete" Icon="Delete">
                             <AppBarButton.Visibility>

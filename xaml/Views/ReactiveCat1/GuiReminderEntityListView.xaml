@@ -21,7 +21,7 @@
                                     </Grid.ColumnDefinitions>
                                     <Grid.Children>
                                         <TextBlock
-                                            Column="0"
+                                            Grid.Column="0"
                                             FontFamily="Segoe MDL2 Assets"
                                             Foreground="{ThemeResource PrimaryForegroundBrush}"
                                             FontSize="18"
@@ -34,7 +34,7 @@
                                             </TextBlock.Text>
                                         </TextBlock>
                                         <TextBox
-                                            Column="1"
+                                            Grid.Column="1"
                                             Style="{StaticResource CortanaTextBoxStyle}"
                                             TextWrapping="Wrap"
                                             HorizontalAlignment="Left"

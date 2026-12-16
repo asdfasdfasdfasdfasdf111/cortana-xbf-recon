@@ -70,7 +70,7 @@
             <Border.Background>
                 <Binding Converter="{ThemeResource SpeechTextInputControlBackgroundColorConverter}" />
             </Border.Background>
-            <Border.VisualStateGroups>
+            <VisualStateManager.VisualStateGroups>
                 <VisualStateGroup x:Name="SpeechTextInputStates">
                     <VisualStateGroup.States>
                         <VisualState x:Name="Thinking">
@@ -199,7 +199,7 @@
                         </VisualState>
                     </VisualStateGroup.States>
                 </VisualStateGroup>
-            </Border.VisualStateGroups>
+            </VisualStateManager.VisualStateGroups>
             <Border.Child>
                 <Grid x:Name="SpeechTextInputGrid" Background="{ThemeResource SpeechTextInputGridHighOpacityBackgroundBrush}">
                     <Grid.ColumnDefinitions>
@@ -207,7 +207,7 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <Grid.Children>
-                        <local:SearchBoxControl x:Name="SearchBoxControl" Column="0" TabIndex="1" />
+                        <local:SearchBoxControl x:Name="SearchBoxControl" Grid.Column="0" TabIndex="1" />
                         <StackPanel x:Name="SpeechContentLabelContainer" Background="#00FFFFFF">
                             <StackPanel.Children>
                                 <ScrollViewer x:Name="SpeechContentScroller" VerticalScrollBarVisibility="Hidden" Margin="0">
@@ -225,7 +225,7 @@
                                             TextWrapping="Wrap"
                                             FontWeight="Normal"
                                             IsTapEnabled="True"
-                                            Column="0">
+                                            Grid.Column="0">
                                             <TextBlock.Padding>
                                                 <Binding Converter="{StaticResource SpeechTextInputTextPadding}" />
                                             </TextBlock.Padding>
@@ -250,7 +250,7 @@
                         <Button x:Name="SpeechButton" x:Uid="SpeechTextInputControl_SpeechButton"
                             AutomationId="SpeechButton"
                             TabIndex="2"
-                            Column="1"
+                            Grid.Column="1"
                             CommandParameter="AppMicButtonPressed"
                             ClickMode="Press"
                             Style="{StaticResource CortanaMicButtonStyle}"

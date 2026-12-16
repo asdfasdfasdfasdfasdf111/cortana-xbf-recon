@@ -96,8 +96,8 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <Grid.Children>
-                                <TextBlock Column="0" Text="" FontFamily="Segoe MDL2 Assets" FontSize="18" />
-                                <TextBlock Column="1" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                <TextBlock Grid.Column="0" Text="" FontFamily="Segoe MDL2 Assets" FontSize="18" />
+                                <TextBlock Grid.Column="1" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
                                     <TextBlock.Text>
                                         <Binding Path="Title" />
                                     </TextBlock.Text>
@@ -122,8 +122,8 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <Grid.Children>
-                                <TextBlock Column="0" Text="" FontFamily="Segoe MDL2 Assets" FontSize="18" />
-                                <TextBlock Column="1" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                <TextBlock Grid.Column="0" Text="" FontFamily="Segoe MDL2 Assets" FontSize="18" />
+                                <TextBlock Grid.Column="1" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
                                     <TextBlock.Text>
                                         <Binding Path="Title" />
                                     </TextBlock.Text>
@@ -143,7 +143,7 @@
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
                     <Grid.Children>
-                        <ProgressRing x:Name="ProgressRing" Row="0" HorizontalAlignment="Center" Margin="0,0,0,12">
+                        <ProgressRing x:Name="ProgressRing" Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,12">
                             <ProgressRing.IsActive>
                                 <Binding Path="IsLoadingAttachment" />
                             </ProgressRing.IsActive>
@@ -154,7 +154,7 @@
                                 <Binding Path="IsLoadingAttachment" Converter="{StaticResource BooleanToVisibilityConverter}" />
                             </ProgressRing.Visibility>
                         </ProgressRing>
-                        <Grid x:Name="inkItemGrid" Row="1" Width="500" HorizontalAlignment="Stretch">
+                        <Grid x:Name="inkItemGrid" Grid.Row="1" Width="500" HorizontalAlignment="Stretch">
                             <Grid.Visibility>
                                 <Binding Path="IsLoadingAttachment" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
                             </Grid.Visibility>
@@ -185,7 +185,7 @@
                             </Grid.Children>
                         </Grid>
                         <ListView x:Name="EntityList"
-                            Row="2"
+                            Grid.Row="2"
                             Background="#00FFFFFF"
                             Padding="0"
                             Margin="12,12,0,0"
@@ -238,7 +238,7 @@
                                                     </TextBox.Text>
                                                 </TextBox>
                                                 <Button
-                                                    Column="1"
+                                                    Grid.Column="1"
                                                     Margin="0"
                                                     Padding="0"
                                                     BorderThickness="0"
@@ -348,11 +348,11 @@
                                     <Grid.Children>
                                         <ContentControl
                                             Style="{StaticResource PersonPictureContentStyle}"
-                                            Column="0"
+                                            Grid.Column="0"
                                             Width="32"
                                             Height="32"
                                             VerticalAlignment="Center" />
-                                        <TextBlock Column="1" Style="{StaticResource TitleTextBlockStyle}" Margin="12,0,0,0" TextWrapping="NoWrap">
+                                        <TextBlock Grid.Column="1" Style="{StaticResource TitleTextBlockStyle}" Margin="12,0,0,0" TextWrapping="NoWrap">
                                             <TextBlock.Text>
                                                 <Binding Path="ContactName" />
                                             </TextBlock.Text>
@@ -387,12 +387,12 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <Grid.Children>
-                        <ProgressBar x:Name="ProgressBar" IsIndeterminate="True" IsTabStop="False" Row="0" VerticalAlignment="Top">
+                        <ProgressBar x:Name="ProgressBar" IsIndeterminate="True" IsTabStop="False" Grid.Row="0" VerticalAlignment="Top">
                             <ProgressBar.Visibility>
                                 <Binding Path="IsSavingReminder" Converter="{StaticResource BooleanToVisibilityConverter}" />
                             </ProgressBar.Visibility>
                         </ProgressBar>
-                        <ScrollViewer Row="0" VerticalScrollBarVisibility="Auto">
+                        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
                             <ScrollViewer.Content>
                                 <Grid Margin="0">
                                     <Grid.RowDefinitions>
@@ -401,13 +401,13 @@
                                         <RowDefinition Height="Auto" />
                                     </Grid.RowDefinitions>
                                     <Grid.Children>
-                                        <Grid Margin="12,0" Row="0">
+                                        <Grid Margin="12,0" Grid.Row="0">
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="Auto" />
                                             </Grid.RowDefinitions>
                                             <Grid.Children>
                                                 <TextBlock x:Uid="/RemindersUIResources/RemindersItem_Title"
-                                                    Row="0"
+                                                    Grid.Row="0"
                                                     Foreground="{ThemeResource SecondaryForegroundBrush}"
                                                     Style="{StaticResource CaptionTextBlockStyle}"
                                                     TextWrapping="NoWrap"
@@ -415,12 +415,12 @@
                                                     Margin="0,28,0,11" />
                                             </Grid.Children>
                                         </Grid>
-                                        <Grid Margin="0" Row="1">
+                                        <Grid Margin="0" Grid.Row="1">
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="Auto" />
                                             </Grid.RowDefinitions>
                                             <Grid.Children>
-                                                <Border x:Name="AttachmentPlaceholder" Row="0" Margin="0">
+                                                <Border x:Name="AttachmentPlaceholder" Grid.Row="0" Margin="0">
                                                     <Border.Visibility>
                                                         <Binding Path="HasAttachment" Converter="{StaticResource BooleanToVisibilityConverter}" />
                                                     </Border.Visibility>
@@ -438,7 +438,7 @@
                                                 </Border>
                                             </Grid.Children>
                                         </Grid>
-                                        <Grid Margin="12,0" Row="2">
+                                        <Grid Margin="12,0" Grid.Row="2">
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="Auto" />
                                                 <RowDefinition Height="Auto" />
@@ -474,7 +474,7 @@
                                                     </Grid.Children>
                                                 </Grid>
                                                 <Border
-                                                    Row="1"
+                                                    Grid.Row="1"
                                                     Margin="0,0,0,8"
                                                     Padding="4"
                                                     BorderThickness="1"
@@ -491,7 +491,7 @@
                                                         </TextBlock>
                                                     </Border.Child>
                                                 </Border>
-                                                <Grid Row="1" Margin="0,0,0,8" Padding="0,0,4,4" HorizontalAlignment="Left">
+                                                <Grid Grid.Row="1" Margin="0,0,0,8" Padding="0,0,4,4" HorizontalAlignment="Left">
                                                     <Grid.Visibility>
                                                         <Binding Path="IsReminderEditingEnabled" Converter="{StaticResource BooleanToVisibilityConverter}" />
                                                     </Grid.Visibility>
@@ -510,7 +510,7 @@
                             </ScrollViewer.Content>
                         </ScrollViewer>
                         <TextBlock x:Name="ErrorMessageTextBlock"
-                            Row="1"
+                            Grid.Row="1"
                             VerticalAlignment="Bottom"
                             TextWrapping="Wrap"
                             Margin="12,28,12,0"
@@ -523,7 +523,7 @@
                                 <Binding Path="ErrorDisplayText" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                             </TextBlock.Visibility>
                         </TextBlock>
-                        <CommandBar Row="2">
+                        <CommandBar Grid.Row="2">
                             <CommandBar.PrimaryCommands>
                                 <AppBarButton x:Name="DeleteButton" x:Uid="/RemindersUIResources/RemindersHome_AppBar_Delete" Icon="Delete" Label="$delete">
                                     <AppBarButton.Command>
@@ -582,7 +582,7 @@
                     </Grid.Children>
                 </Grid>
             </Grid.Children>
-            <Grid.VisualStateGroups>
+            <VisualStateManager.VisualStateGroups>
                 <VisualStateGroup>
                     <VisualStateGroup.States>
                         <VisualState x:Name="Default">
@@ -623,7 +623,7 @@
                         </VisualState>
                     </VisualStateGroup.States>
                 </VisualStateGroup>
-            </Grid.VisualStateGroups>
+            </VisualStateManager.VisualStateGroups>
         </Grid>
     </Page.Content>
 </Page>

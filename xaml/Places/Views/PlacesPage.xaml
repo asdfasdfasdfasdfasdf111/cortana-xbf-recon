@@ -30,13 +30,13 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <Grid.Children>
-                <ProgressBar Row="0" IsTabStop="False" IsIndeterminate="True">
+                <ProgressBar Grid.Row="0" IsTabStop="False" IsIndeterminate="True">
                     <ProgressBar.Visibility>
                         <Binding Path="Loaded" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
                     </ProgressBar.Visibility>
                 </ProgressBar>
-                <TextBlock x:Uid="PlacesPage_FavoritesHeader" Row="1" Style="{StaticResource BaseTextBlockStyle}" Foreground="{ThemeResource SystemBaseHighBrush}" Margin="12,0" />
-                <Grid Row="2">
+                <TextBlock x:Uid="PlacesPage_FavoritesHeader" Grid.Row="1" Style="{StaticResource BaseTextBlockStyle}" Foreground="{ThemeResource SystemBaseHighBrush}" Margin="12,0" />
+                <Grid Grid.Row="2">
                     <Grid.Visibility>
                         <Binding Path="ShowEmptyFavoriteImage" Converter="{StaticResource BooleanToVisibilityConverter}" />
                     </Grid.Visibility>
@@ -47,9 +47,9 @@
                     </Grid.RowDefinitions>
                     <Grid.Children>
                         <TextBlock x:Uid="PlacesPage_NoFavoritesTitle" Style="{StaticResource TitleTextBlockStyle}" Margin="12,23,12,0" TextWrapping="WrapWholeWords" />
-                        <TextBlock x:Uid="PlacesPage_NoFavoritesText" Row="1" Style="{StaticResource BodyTextBlockStyle}" Margin="12,0" TextWrapping="WrapWholeWords" />
+                        <TextBlock x:Uid="PlacesPage_NoFavoritesText" Grid.Row="1" Style="{StaticResource BodyTextBlockStyle}" Margin="12,0" TextWrapping="WrapWholeWords" />
                         <Image x:Name="FavoritesEmptyListMessageImage"
-                            Row="2"
+                            Grid.Row="2"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
                             Margin="0,12"
@@ -59,7 +59,7 @@
                             AccessibilityView="Raw" />
                     </Grid.Children>
                 </Grid>
-                <customControls:PlacesListView x:Name="FavoritesListView" x:Uid="FavoritesListView" Row="2" IsItemClickEnabled="True" IsRightTapEnabled="True" SelectionMode="None">
+                <customControls:PlacesListView x:Name="FavoritesListView" x:Uid="FavoritesListView" Grid.Row="2" IsItemClickEnabled="True" IsRightTapEnabled="True" SelectionMode="None">
                     <customControls:PlacesListView.Visibility>
                         <Binding Path="HasItems" Converter="{StaticResource BooleanToVisibilityConverter}" />
                     </customControls:PlacesListView.Visibility>
@@ -92,7 +92,7 @@
                         </DataTemplate>
                     </customControls:PlacesListView.ItemTemplate>
                 </customControls:PlacesListView>
-                <CommandBar x:Name="ButtonBar" Background="{StaticResource AppBarBackgroundThemeBrush}" Row="3">
+                <CommandBar x:Name="ButtonBar" Background="{StaticResource AppBarBackgroundThemeBrush}" Grid.Row="3">
                     <CommandBar.PrimaryCommands>
                         <AppBarButton x:Uid="DefaultAppBarButton_Add" Icon="Add">
                             <AppBarButton.Visibility>

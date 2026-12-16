@@ -56,12 +56,12 @@
                                 <Binding Path="Glyph" />
                             </FontIcon.Glyph>
                         </FontIcon>
-                        <TextBlock Column="1" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseHighBrush}">
+                        <TextBlock Grid.Column="1" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseHighBrush}">
                             <TextBlock.Text>
                                 <Binding Path="PrimaryText" />
                             </TextBlock.Text>
                         </TextBlock>
-                        <TextBlock Row="1" Column="1" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}">
+                        <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}">
                             <TextBlock.Visibility>
                                 <Binding Path="SecondaryText" Converter="{StaticResource StringToVisibilityConverter}" />
                             </TextBlock.Visibility>
@@ -84,14 +84,14 @@
             </Grid.RowDefinitions>
             <Grid.Children>
                 <TextBlock x:Uid="AddFavoritePage_Header" Style="{StaticResource BaseTextBlockStyle}" Margin="12,10" />
-                <Grid x:Name="SearchPanel" HorizontalAlignment="Stretch" Row="1" Margin="12,0,12,14">
+                <Grid x:Name="SearchPanel" HorizontalAlignment="Stretch" Grid.Row="1" Margin="12,0,12,14">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition />
                     </Grid.RowDefinitions>
                     <Grid.Children>
                         <AutoSuggestBox x:Name="SearchQueryBox" x:Uid="AddFavoritePage_SearchQueryBox" QueryIcon="Find" Margin="0,0,0,4" />
-                        <ProgressBar Row="1" VerticalAlignment="Top" IsIndeterminate="True">
+                        <ProgressBar Grid.Row="1" VerticalAlignment="Top" IsIndeterminate="True">
                             <ProgressBar.Visibility>
                                 <Binding Path="IsSearching" Converter="{StaticResource BooleanToVisibilityConverter}" />
                             </ProgressBar.Visibility>
@@ -99,7 +99,7 @@
                     </Grid.Children>
                 </Grid>
                 <TextBlock
-                    Row="2"
+                    Grid.Row="2"
                     Margin="12"
                     TextWrapping="Wrap"
                     AutomationId="ErrorText"
@@ -112,7 +112,7 @@
                     </TextBlock.Text>
                 </TextBlock>
                 <customControls:AutosuggestListView x:Name="AutosuggestList" x:Uid="AutosuggestList"
-                    Row="2"
+                    Grid.Row="2"
                     IsTabStop="True"
                     Style="{StaticResource SearchListViewBaseStyle}"
                     ItemTemplate="{StaticResource HighlightsItemDataTemplate}"
@@ -125,7 +125,7 @@
                         <Binding Path="ShowSuggestions" Converter="{StaticResource BooleanToVisibilityConverter}" />
                     </customControls:AutosuggestListView.Visibility>
                 </customControls:AutosuggestListView>
-                <customControls:PlacesListView x:Name="SearchResultsListView" x:Uid="AddFavoritePage_SearchResultsListView" Row="2" Style="{StaticResource SearchListViewBaseStyle}" ItemTemplate="{StaticResource SearchResultDataTemplate}" AutomationId="SearchResultsListView">
+                <customControls:PlacesListView x:Name="SearchResultsListView" x:Uid="AddFavoritePage_SearchResultsListView" Grid.Row="2" Style="{StaticResource SearchListViewBaseStyle}" ItemTemplate="{StaticResource SearchResultDataTemplate}" AutomationId="SearchResultsListView">
                     <customControls:PlacesListView.Visibility>
                         <Binding Path="ShowSuggestions" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
                     </customControls:PlacesListView.Visibility>

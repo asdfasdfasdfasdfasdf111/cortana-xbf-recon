@@ -18,7 +18,7 @@
             </Grid.RowDefinitions>
             <Grid.Children>
                 <TextBlock
-                    Row="0"
+                    Grid.Row="0"
                     Style="{StaticResource BaseTextBlockStyle}"
                     FontWeight="Normal"
                     FontSize="20"
@@ -30,7 +30,7 @@
                     </TextBlock.Text>
                 </TextBlock>
                 <TextBox x:Name="InputTextBox" x:Uid="NamePronunciationControl_InputTextBox"
-                    Row="1"
+                    Grid.Row="1"
                     Margin="12,28,12,0"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Top"
@@ -44,7 +44,7 @@
                     </TextBox.Visibility>
                 </TextBox>
                 <CheckBox x:Uid="/Resources/JpnNamePronunciation_CallMeWithSanCheckBox"
-                    Row="1"
+                    Grid.Row="1"
                     FontWeight="Normal"
                     FontSize="20"
                     Foreground="{ThemeResource AccentHighBrush}"
@@ -60,7 +60,7 @@
                 <StackPanel>
                     <StackPanel.Children>
                         <HyperlinkButton
-                            Row="1"
+                            Grid.Row="1"
                             Margin="12,48,12,0"
                             Padding="0"
                             HorizontalAlignment="Left"
@@ -90,7 +90,7 @@
                             </HyperlinkButton.Content>
                         </HyperlinkButton>
                         <HyperlinkButton
-                            Row="1"
+                            Grid.Row="1"
                             Margin="12,32,12,0"
                             Padding="0"
                             HorizontalAlignment="Left"
@@ -120,7 +120,7 @@
                             </HyperlinkButton.Content>
                         </HyperlinkButton>
                         <HyperlinkButton
-                            Row="1"
+                            Grid.Row="1"
                             Margin="12,32,12,0"
                             Padding="0"
                             HorizontalAlignment="Left"
@@ -151,14 +151,14 @@
                         </HyperlinkButton>
                     </StackPanel.Children>
                 </StackPanel>
-                <Grid Row="2" Margin="5,5,5,0">
+                <Grid Grid.Row="2" Margin="5,5,5,0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
                     <Grid.Children>
                         <Button
-                            Column="0"
+                            Grid.Column="0"
                             Background="#33000000"
                             HorizontalAlignment="Stretch"
                             VerticalAlignment="Bottom"
@@ -174,7 +174,7 @@
                             </Button.Visibility>
                         </Button>
                         <Button
-                            Column="1"
+                            Grid.Column="1"
                             Background="{ThemeResource SystemControlBackgroundAccentBrush}"
                             Foreground="{ThemeResource SystemControlForegroundChromeWhiteBrush}"
                             HorizontalAlignment="Stretch"
@@ -194,7 +194,7 @@
                             </Button.Opacity>
                         </Button>
                         <Grid
-                            Column="1"
+                            Grid.Column="1"
                             MinWidth="32"
                             Margin="8"
                             HorizontalAlignment="Right"
@@ -223,7 +223,7 @@
                                     </Grid.Children>
                                 </Grid>
                                 <Polygon
-                                    Row="1"
+                                    Grid.Row="1"
                                     Margin="0,0,4,0"
                                     HorizontalAlignment="Right"
                                     Fill="{ThemeResource AccentHighBrush}"

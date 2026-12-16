@@ -73,17 +73,17 @@
                                                         <ColumnDefinition />
                                                     </Grid.ColumnDefinitions>
                                                     <Grid.Children>
-                                                        <peopleControls:PersonPicture RowSpan="2" Width="50" Height="50" Margin="0,0,10,0">
+                                                        <peopleControls:PersonPicture Grid.RowSpan="2" Width="50" Height="50" Margin="0,0,10,0">
                                                             <peopleControls:PersonPicture.TargetContact>
                                                                 <Binding Path="ContactSource" />
                                                             </peopleControls:PersonPicture.TargetContact>
                                                         </peopleControls:PersonPicture>
-                                                        <TextBlock Row="0" Column="1" FontSize="30" FontWeight="Light">
+                                                        <TextBlock Grid.Row="0" Grid.Column="1" FontSize="30" FontWeight="Light">
                                                             <TextBlock.Text>
                                                                 <Binding Path="Title" />
                                                             </TextBlock.Text>
                                                         </TextBlock>
-                                                        <TextBlock Row="1" Column="1" FontSize="16" Opacity="0.6">
+                                                        <TextBlock Grid.Row="1" Grid.Column="1" FontSize="16" Opacity="0.6">
                                                             <TextBlock.Text>
                                                                 <Binding Path="Description" />
                                                             </TextBlock.Text>
@@ -98,7 +98,7 @@
                         </StackPanel>
                     </ScrollViewer.Content>
                 </ScrollViewer>
-                <CommandBar Row="1">
+                <CommandBar Grid.Row="1">
                     <CommandBar.PrimaryCommands>
                         <AppBarButton x:Uid="/Resources/BreakThroughListPage_AddAppBarButton" Icon="Add" Label="$add">
                             <AppBarButton.Command>

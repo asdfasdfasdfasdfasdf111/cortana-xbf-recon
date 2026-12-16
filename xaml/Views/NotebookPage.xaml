@@ -19,7 +19,7 @@
     </Page.Resources>
     <Page.Content>
         <Grid>
-            <Grid.VisualStateGroups>
+            <VisualStateManager.VisualStateGroups>
                 <VisualStateGroup x:Name="ApplicationState">
                     <VisualStateGroup.States>
                         <VisualState x:Name="Normal" />
@@ -120,7 +120,7 @@
                         </VisualState>
                     </VisualStateGroup.States>
                 </VisualStateGroup>
-            </Grid.VisualStateGroups>
+            </VisualStateManager.VisualStateGroups>
             <Grid.Children>
                 <Grid>
                     <Grid.RowDefinitions>
@@ -128,8 +128,8 @@
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
                     <Grid.Children>
-                        <ProgressBar x:Name="ProgressBar" IsTabStop="False" Visibility="Collapsed" Row="0" />
-                        <Grid x:Name="NotebookContent" Visibility="Collapsed" Row="1">
+                        <ProgressBar x:Name="ProgressBar" IsTabStop="False" Visibility="Collapsed" Grid.Row="0" />
+                        <Grid x:Name="NotebookContent" Visibility="Collapsed" Grid.Row="1">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
@@ -137,7 +137,7 @@
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
                             <Grid.Children>
-                                <TextBlock x:Name="InterestTitleTextBlock" VerticalAlignment="Bottom" FontSize="20" Margin="10,0,0,0" Row="0">
+                                <TextBlock x:Name="InterestTitleTextBlock" VerticalAlignment="Bottom" FontSize="20" Margin="10,0,0,0" Grid.Row="0">
                                     <TextBlock.Visibility>
                                         <Binding Path="InterestTitle" Converter="{StaticResource StringToVisibilityConverter}" />
                                     </TextBlock.Visibility>
@@ -145,7 +145,7 @@
                                         <Binding Path="InterestTitle" />
                                     </TextBlock.Text>
                                 </TextBlock>
-                                <TextBlock x:Name="InterestSubtitleTextBlock" VerticalAlignment="Bottom" FontSize="16" Margin="10,5,0,0" Row="1">
+                                <TextBlock x:Name="InterestSubtitleTextBlock" VerticalAlignment="Bottom" FontSize="16" Margin="10,5,0,0" Grid.Row="1">
                                     <TextBlock.Visibility>
                                         <Binding Path="InterestSubtitle" Converter="{StaticResource StringToVisibilityConverter}" />
                                     </TextBlock.Visibility>
@@ -153,8 +153,8 @@
                                         <Binding Path="InterestSubtitle" />
                                     </TextBlock.Text>
                                 </TextBlock>
-                                <local:HostedWebViewControl x:Name="NotebookWebView" Row="2" />
-                                <StackPanel x:Name="ButtonBar" Background="{StaticResource AppBarBackgroundThemeBrush}" HorizontalAlignment="Stretch" Visibility="Collapsed" Row="3">
+                                <local:HostedWebViewControl x:Name="NotebookWebView" Grid.Row="2" />
+                                <StackPanel x:Name="ButtonBar" Background="{StaticResource AppBarBackgroundThemeBrush}" HorizontalAlignment="Stretch" Visibility="Collapsed" Grid.Row="3">
                                     <StackPanel.Children>
                                         <StackPanel Margin="0" HorizontalAlignment="Right" Orientation="Horizontal">
                                             <StackPanel.Children>

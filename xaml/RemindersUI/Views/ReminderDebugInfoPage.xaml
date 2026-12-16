@@ -56,7 +56,7 @@
                                         <RowDefinition Height="*" />
                                     </Grid.RowDefinitions>
                                     <Grid.Children>
-                                        <maps:MapControl x:Name="Map" Row="0" MapServiceToken="S2Mm3o152Igr3aP0le21~siq1j87X0-E1_UUlOGbXlw~AhPTAsNBQhTrZ_oipYENHr2JidgC5qanyzLnVUOQ4Zvlrf_EfdDEB37len3iabqC">
+                                        <maps:MapControl x:Name="Map" Grid.Row="0" MapServiceToken="S2Mm3o152Igr3aP0le21~siq1j87X0-E1_UUlOGbXlw~AhPTAsNBQhTrZ_oipYENHr2JidgC5qanyzLnVUOQ4Zvlrf_EfdDEB37len3iabqC">
                                             <maps:MapControl.Children>
                                                 <Ellipse
                                                     Fill="#FF0000FF"
@@ -73,7 +73,7 @@
                                                 </Ellipse>
                                             </maps:MapControl.Children>
                                         </maps:MapControl>
-                                        <ListView Row="1" Margin="0,10,0,0">
+                                        <ListView Grid.Row="1" Margin="0,10,0,0">
                                             <ListView.ItemsSource>
                                                 <Binding Source="{StaticResource LocationsViewSource}" />
                                             </ListView.ItemsSource>

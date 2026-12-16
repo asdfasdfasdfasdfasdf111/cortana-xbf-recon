@@ -174,7 +174,7 @@
             <SolidColorBrush x:Key="XboxClr-VideoSafeWhiteBrush" Color="{StaticResource XboxClr-VideoSafeWhiteColor}" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
-    <FontFamily x:Key="BrowserFontFamily" Value="/Assets/Fonts/BroMDL2.ttf#Browser MDL2 Assets" />
+    <FontFamily x:Key="BrowserFontFamily">/Assets/Fonts/BroMDL2.ttf#Browser MDL2 Assets</FontFamily>
     <Style x:Key="Xbox-FocusedButtonStyle" TargetType="Button">
         <Setter Property="Background" Value="#00FFFFFF" />
         <Setter Property="BorderBrush" Value="{StaticResource Xbox-BaseHighBrush}" />
@@ -195,7 +195,7 @@
                 <ControlTemplate TargetType="Button">
                     <ControlTemplate.Template>
                         <Grid Background="{TemplateBinding Background}">
-                            <Grid.VisualStateGroups>
+                            <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualStateGroup.States>
                                         <VisualState x:Name="Normal" />
@@ -225,7 +225,7 @@
                                         <VisualState x:Name="PointerFocused" />
                                     </VisualStateGroup.States>
                                 </VisualStateGroup>
-                            </Grid.VisualStateGroups>
+                            </VisualStateManager.VisualStateGroups>
                             <Grid.Children>
                                 <Rectangle x:Name="ButtonBorder" Opacity="0.6" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="{TemplateBinding BorderThickness}" />
                                 <DeferredElement>
@@ -260,7 +260,7 @@
                 <ControlTemplate TargetType="Button">
                     <ControlTemplate.Template>
                         <Grid>
-                            <Grid.VisualStateGroups>
+                            <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualStateGroup.States>
                                         <VisualState x:Name="Normal" />
@@ -276,7 +276,7 @@
                                         <VisualState x:Name="PointerFocused" />
                                     </VisualStateGroup.States>
                                 </VisualStateGroup>
-                            </Grid.VisualStateGroups>
+                            </VisualStateManager.VisualStateGroups>
                             <Grid.Children>
                                 <Grid Background="{TemplateBinding Background}">
                                     <Grid.Children>
@@ -297,8 +297,8 @@
     </Style>
     <x:Double x:Key="Xbox-TextFontSize">15</x:Double>
     <SolidColorBrush x:Key="AccentHighBrush" Color="{ThemeResource SystemAccentColor}" />
-    <FontFamily x:Key="SteeringWheelFontFamily" Value="/Assets/Fonts/StrgMDL2.ttf#Steering Wheel MDL2 Assets" />
-    <FontFamily x:Key="ThemeFontFamily" Value="Segoe UI Symbol" />
+    <FontFamily x:Key="SteeringWheelFontFamily">/Assets/Fonts/StrgMDL2.ttf#Steering Wheel MDL2 Assets</FontFamily>
+    <FontFamily x:Key="ThemeFontFamily">Segoe UI Symbol</FontFamily>
     <Style x:Key="ActionButtonStyle" BasedOn="{StaticResource GlyphButtonStyle}" TargetType="Button">
         <Setter Property="FontSize" Value="32" />
         <Setter Property="Template">
@@ -306,7 +306,7 @@
                 <ControlTemplate TargetType="Button">
                     <ControlTemplate.Template>
                         <Grid x:Name="RootGrid" Background="#00FFFFFF">
-                            <Grid.VisualStateGroups>
+                            <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualStateGroup.States>
                                         <VisualState x:Name="Normal" />
@@ -377,7 +377,7 @@
                                         <VisualState x:Name="PointerFocused" />
                                     </VisualStateGroup.States>
                                 </VisualStateGroup>
-                            </Grid.VisualStateGroups>
+                            </VisualStateManager.VisualStateGroups>
                             <Grid.Children>
                                 <Grid Margin="3" Height="32" Width="32">
                                     <Grid.Children>
@@ -417,7 +417,7 @@
                 <ControlTemplate TargetType="Button">
                     <ControlTemplate.Template>
                         <Grid x:Name="RootGrid" Background="#00FFFFFF">
-                            <Grid.VisualStateGroups>
+                            <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualStateGroup.States>
                                         <VisualState x:Name="Normal" />
@@ -488,7 +488,7 @@
                                         <VisualState x:Name="PointerFocused" />
                                     </VisualStateGroup.States>
                                 </VisualStateGroup>
-                            </Grid.VisualStateGroups>
+                            </VisualStateManager.VisualStateGroups>
                             <Grid.Children>
                                 <Grid Margin="5" Height="30" Width="30">
                                     <Grid.Children>
@@ -537,7 +537,7 @@
                 <ControlTemplate TargetType="Button">
                     <ControlTemplate.Template>
                         <Grid Background="{TemplateBinding Background}">
-                            <Grid.VisualStateGroups>
+                            <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualStateGroup.States>
                                         <VisualState x:Name="Normal" />
@@ -566,7 +566,7 @@
                                         <VisualState x:Name="PointerFocused" />
                                     </VisualStateGroup.States>
                                 </VisualStateGroup>
-                            </Grid.VisualStateGroups>
+                            </VisualStateManager.VisualStateGroups>
                             <Grid.Children>
                                 <DeferredElement>
                                     <Rectangle x:Name="ButtonHighlight" Visibility="Collapsed" Fill="{StaticResource Xbox-PersonalColorBrush}" />
@@ -599,7 +599,7 @@
     </Style>
     <Thickness x:Key="ButtonThemePadding">0,0,-2,0</Thickness>
     <Thickness x:Key="Xbox-DefaultTileBorderThickness">2.6</Thickness>
-    <FontFamily x:Key="CortanaFontFamily" Value="/Assets/Fonts/CortMDL2.ttf#Cortana MDL2 Assets" />
+    <FontFamily x:Key="CortanaFontFamily">/Assets/Fonts/CortMDL2.ttf#Cortana MDL2 Assets</FontFamily>
     <Style x:Key="BasicTextStyle" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource ApplicationForegroundThemeBrush}" />
         <Setter Property="FontSize" Value="{StaticResource ControlContentThemeFontSize}" />
@@ -660,7 +660,7 @@
                                     Opacity="0"
                                     StrokeDashOffset="0.5" />
                             </Grid.Children>
-                            <Grid.VisualStateGroups>
+                            <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualStateGroup.States>
                                         <VisualState x:Name="Normal" />
@@ -765,7 +765,7 @@
                                         <VisualState x:Name="Indeterminate" />
                                     </VisualStateGroup.States>
                                 </VisualStateGroup>
-                            </Grid.VisualStateGroups>
+                            </VisualStateManager.VisualStateGroups>
                         </Grid>
                     </ControlTemplate.Template>
                 </ControlTemplate>
@@ -791,7 +791,7 @@
                 <ControlTemplate TargetType="Button">
                     <ControlTemplate.Template>
                         <Grid x:Name="LayoutRoot" Background="{TemplateBinding Background}">
-                            <Grid.VisualStateGroups>
+                            <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualStateGroup.States>
                                         <VisualState x:Name="Normal" />
@@ -846,7 +846,7 @@
                                         </VisualState>
                                     </VisualStateGroup.States>
                                 </VisualStateGroup>
-                            </Grid.VisualStateGroups>
+                            </VisualStateManager.VisualStateGroups>
                             <Grid.Children>
                                 <ContentPresenter x:Name="ContentPlaceholder" Content="{TemplateBinding Content}" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                             </Grid.Children>
@@ -942,7 +942,7 @@
                                 <RowDefinition />
                             </Grid.RowDefinitions>
                             <Grid.Children>
-                                <Border Row="0" Background="{ThemeResource SystemControlBackgroundAccentBrush}" BorderBrush="{ThemeResource SystemAltHighBrush}" BorderThickness="{ThemeResource TurnTipBorderThemeThickness}">
+                                <Border Grid.Row="0" Background="{ThemeResource SystemControlBackgroundAccentBrush}" BorderBrush="{ThemeResource SystemAltHighBrush}" BorderThickness="{ThemeResource TurnTipBorderThemeThickness}">
                                     <Border.Child>
                                         <TextBlock
                                             Margin="4"
@@ -959,7 +959,7 @@
                                     </Border.Child>
                                 </Border>
                                 <Polygon
-                                    Row="1"
+                                    Grid.Row="1"
                                     Margin="{ThemeResource TurnTipTriangleThemeMargin}"
                                     HorizontalAlignment="Right"
                                     Fill="{ThemeResource SystemControlBackgroundAccentBrush}"
@@ -967,7 +967,7 @@
                                     RenderTransformOrigin="0.5,0.5"
                                     Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" />
                                 <Line
-                                    Row="1"
+                                    Grid.Row="1"
                                     Margin="{ThemeResource TurnTipTriangleThemeMargin}"
                                     HorizontalAlignment="Right"
                                     X1="0"
@@ -978,7 +978,7 @@
                                     StrokeThickness="{ThemeResource TurnTipBorderThemeThickness}"
                                     Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" />
                                 <Polyline
-                                    Row="1"
+                                    Grid.Row="1"
                                     Margin="{ThemeResource TurnTipTriangleThemeMargin}"
                                     HorizontalAlignment="Right"
                                     Points="0,0 8,8, 16,0"

@@ -29,14 +29,14 @@
                             </Grid.ColumnDefinitions>
                             <Grid.Children>
                                 <FontIcon
-                                    Column="0"
+                                    Grid.Column="0"
                                     Margin="0,5,0,0"
                                     FontSize="12"
                                     FontFamily="Segoe MDL2 Assets"
                                     Glyph=""
                                     VerticalAlignment="Top" />
                                 <TextBlock
-                                    Column="1"
+                                    Grid.Column="1"
                                     Text="{TemplateBinding Content}"
                                     Style="{StaticResource BodyTextBlockStyle}"
                                     TextWrapping="Wrap"
@@ -86,9 +86,9 @@
                             </Grid.ColumnDefinitions>
                             <Grid.Children>
                                 <FontIcon
-                                    Row="0"
-                                    RowSpan="2"
-                                    Column="0"
+                                    Grid.Row="0"
+                                    Grid.RowSpan="2"
+                                    Grid.Column="0"
                                     Margin="0,4,0,0"
                                     FontSize="32"
                                     FontFamily="{StaticResource SymbolFontFamily}"
@@ -98,7 +98,7 @@
                                         <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" />
                                     </FontIcon.Visibility>
                                 </FontIcon>
-                                <Grid Row="0" RowSpan="2" Column="0" VerticalAlignment="Top">
+                                <Grid Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" VerticalAlignment="Top">
                                     <Grid.Visibility>
                                         <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
                                     </Grid.Visibility>
@@ -115,8 +115,8 @@
                                     </Grid.Children>
                                 </Grid>
                                 <TextBlock
-                                    Row="0"
-                                    Column="1"
+                                    Grid.Row="0"
+                                    Grid.Column="1"
                                     Style="{StaticResource BodyTextBlockStyle}"
                                     TextWrapping="Wrap"
                                     MaxLines="3"
@@ -129,7 +129,7 @@
                                         <Binding Path="IsInkNoteImageShown" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
                                     </TextBlock.Visibility>
                                 </TextBlock>
-                                <Grid x:Name="InkNoteImageContainer" Row="0" Column="1" Background="#FFEBEBEB" Margin="12,0,0,0">
+                                <Grid x:Name="InkNoteImageContainer" Grid.Row="0" Grid.Column="1" Background="#FFEBEBEB" Margin="12,0,0,0">
                                     <Grid.Visibility>
                                         <Binding Path="IsInkNoteImageShown" Converter="{StaticResource BooleanToVisibilityConverter}" />
                                     </Grid.Visibility>
@@ -142,8 +142,8 @@
                                     </Grid.Children>
                                 </Grid>
                                 <TextBlock
-                                    Row="1"
-                                    Column="1"
+                                    Grid.Row="1"
+                                    Grid.Column="1"
                                     Style="{StaticResource BodyTextBlockStyle}"
                                     Foreground="{ThemeResource SystemBaseMediumBrush}"
                                     TextWrapping="Wrap"
@@ -158,8 +158,8 @@
                                     </TextBlock.Visibility>
                                 </TextBlock>
                                 <TextBlock
-                                    Row="1"
-                                    Column="1"
+                                    Grid.Row="1"
+                                    Grid.Column="1"
                                     Style="{StaticResource BodyTextBlockStyle}"
                                     TextWrapping="Wrap"
                                     Foreground="{ThemeResource SystemBaseMediumBrush}"
@@ -179,7 +179,7 @@
                                         </Run>
                                     </TextBlock.Inlines>
                                 </TextBlock>
-                                <Grid Row="2" Column="1">
+                                <Grid Grid.Row="2" Grid.Column="1">
                                     <Grid.Visibility>
                                         <Binding Path="HasNonInkNoteAttachment" Converter="{StaticResource BooleanToVisibilityConverter}" />
                                     </Grid.Visibility>
@@ -243,9 +243,9 @@
                             </Grid.ColumnDefinitions>
                             <Grid.Children>
                                 <FontIcon
-                                    Row="0"
-                                    RowSpan="2"
-                                    Column="0"
+                                    Grid.Row="0"
+                                    Grid.RowSpan="2"
+                                    Grid.Column="0"
                                     Margin="0,4,0,0"
                                     FontSize="32"
                                     FontFamily="{StaticResource SymbolFontFamily}"
@@ -255,7 +255,7 @@
                                         <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" />
                                     </FontIcon.Visibility>
                                 </FontIcon>
-                                <Grid Row="0" RowSpan="2" Column="0" VerticalAlignment="Top">
+                                <Grid Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" VerticalAlignment="Top">
                                     <Grid.Visibility>
                                         <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
                                     </Grid.Visibility>
@@ -272,8 +272,8 @@
                                     </Grid.Children>
                                 </Grid>
                                 <TextBlock
-                                    Row="0"
-                                    Column="1"
+                                    Grid.Row="0"
+                                    Grid.Column="1"
                                     Style="{StaticResource BodyTextBlockStyle}"
                                     TextWrapping="Wrap"
                                     MaxLines="3"
@@ -286,7 +286,7 @@
                                         <Binding Path="IsInkNoteImageShown" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
                                     </TextBlock.Visibility>
                                 </TextBlock>
-                                <Grid x:Name="InkNoteImageContainer" Row="0" Column="1" Background="#FFEBEBEB" Margin="12,0,0,0">
+                                <Grid x:Name="InkNoteImageContainer" Grid.Row="0" Grid.Column="1" Background="#FFEBEBEB" Margin="12,0,0,0">
                                     <Grid.Visibility>
                                         <Binding Path="IsInkNoteImageShown" Converter="{StaticResource BooleanToVisibilityConverter}" />
                                     </Grid.Visibility>
@@ -299,8 +299,8 @@
                                     </Grid.Children>
                                 </Grid>
                                 <TextBlock
-                                    Row="1"
-                                    Column="1"
+                                    Grid.Row="1"
+                                    Grid.Column="1"
                                     Style="{StaticResource BodyTextBlockStyle}"
                                     TextWrapping="Wrap"
                                     Foreground="{ThemeResource SystemBaseMediumBrush}"
@@ -315,8 +315,8 @@
                                     </TextBlock.Visibility>
                                 </TextBlock>
                                 <TextBlock
-                                    Row="1"
-                                    Column="1"
+                                    Grid.Row="1"
+                                    Grid.Column="1"
                                     Style="{StaticResource BodyTextBlockStyle}"
                                     TextWrapping="Wrap"
                                     Foreground="{ThemeResource SystemBaseMediumBrush}"
@@ -336,7 +336,7 @@
                                         </Run>
                                     </TextBlock.Inlines>
                                 </TextBlock>
-                                <Grid Row="2" Column="1">
+                                <Grid Grid.Row="2" Grid.Column="1">
                                     <Grid.Visibility>
                                         <Binding Path="HasNonInkNoteAttachment" Converter="{StaticResource BooleanToVisibilityConverter}" />
                                     </Grid.Visibility>
@@ -387,9 +387,9 @@
                             <Grid.Children>
                                 <ContentControl
                                     Style="{StaticResource PersonPictureContentStyle}"
-                                    Row="0"
-                                    RowSpan="2"
-                                    Column="0"
+                                    Grid.Row="0"
+                                    Grid.RowSpan="2"
+                                    Grid.Column="0"
                                     Width="32"
                                     Height="32"
                                     Margin="0,4,0,0"
@@ -398,7 +398,7 @@
                                         <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" />
                                     </ContentControl.Visibility>
                                 </ContentControl>
-                                <Grid Row="0" RowSpan="2" Column="0" VerticalAlignment="Top">
+                                <Grid Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" VerticalAlignment="Top">
                                     <Grid.Visibility>
                                         <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
                                     </Grid.Visibility>
@@ -415,8 +415,8 @@
                                     </Grid.Children>
                                 </Grid>
                                 <TextBlock
-                                    Row="0"
-                                    Column="1"
+                                    Grid.Row="0"
+                                    Grid.Column="1"
                                     Style="{StaticResource BodyTextBlockStyle}"
                                     TextWrapping="Wrap"
                                     MaxLines="3"
@@ -429,7 +429,7 @@
                                         <Binding Path="IsInkNoteImageShown" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
                                     </TextBlock.Visibility>
                                 </TextBlock>
-                                <Grid x:Name="InkNoteImageContainer" Row="0" Column="1" Background="#FFEBEBEB" Margin="12,0,0,0">
+                                <Grid x:Name="InkNoteImageContainer" Grid.Row="0" Grid.Column="1" Background="#FFEBEBEB" Margin="12,0,0,0">
                                     <Grid.Visibility>
                                         <Binding Path="IsInkNoteImageShown" Converter="{StaticResource BooleanToVisibilityConverter}" />
                                     </Grid.Visibility>
@@ -442,8 +442,8 @@
                                     </Grid.Children>
                                 </Grid>
                                 <TextBlock
-                                    Row="1"
-                                    Column="1"
+                                    Grid.Row="1"
+                                    Grid.Column="1"
                                     Style="{StaticResource BodyTextBlockStyle}"
                                     TextWrapping="Wrap"
                                     Foreground="{ThemeResource SystemBaseMediumBrush}"
@@ -458,8 +458,8 @@
                                     </TextBlock.Visibility>
                                 </TextBlock>
                                 <TextBlock
-                                    Row="1"
-                                    Column="1"
+                                    Grid.Row="1"
+                                    Grid.Column="1"
                                     Style="{StaticResource BodyTextBlockStyle}"
                                     TextWrapping="Wrap"
                                     Foreground="{ThemeResource SystemBaseMediumBrush}"
@@ -479,7 +479,7 @@
                                         </Run>
                                     </TextBlock.Inlines>
                                 </TextBlock>
-                                <Grid Row="2" Column="1">
+                                <Grid Grid.Row="2" Grid.Column="1">
                                     <Grid.Visibility>
                                         <Binding Path="HasNonInkNoteAttachment" Converter="{StaticResource BooleanToVisibilityConverter}" />
                                     </Grid.Visibility>
@@ -526,12 +526,12 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <Grid.Children>
-                <ProgressBar x:Name="ProgressBar" IsIndeterminate="True" IsTabStop="False" Row="0" VerticalAlignment="Top">
+                <ProgressBar x:Name="ProgressBar" IsIndeterminate="True" IsTabStop="False" Grid.Row="0" VerticalAlignment="Top">
                     <ProgressBar.Visibility>
                         <Binding Path="IsLoadingReminders" Converter="{StaticResource BooleanToVisibilityConverter}" />
                     </ProgressBar.Visibility>
                 </ProgressBar>
-                <Pivot x:Name="pivotReminders" x:Uid="/RemindersUIResources/RemindersHome_HomePivot" Row="0" Style="{StaticResource RemindersPivotStyle}" AutomationId="RemindersHomePivot">
+                <Pivot x:Name="pivotReminders" x:Uid="/RemindersUIResources/RemindersHome_HomePivot" Grid.Row="0" Style="{StaticResource RemindersPivotStyle}" AutomationId="RemindersHomePivot">
                     <Pivot.Items>
                         <PivotItem x:Name="PivotAll" x:Uid="/RemindersUIResources/RemindersHome_Pivot_All" Margin="0">
                             <PivotItem.Content>
@@ -672,7 +672,7 @@
                         </PivotItem>
                     </Pivot.Items>
                 </Pivot>
-                <CommandBar Row="1">
+                <CommandBar Grid.Row="1">
                     <CommandBar.Visibility>
                         <Binding Path="IsMultiSelectionMode" Converter="{StaticResource BooleanToVisibilityConverter}" />
                     </CommandBar.Visibility>
@@ -694,7 +694,7 @@
                         </AppBarButton>
                     </CommandBar.PrimaryCommands>
                 </CommandBar>
-                <CommandBar Row="1">
+                <CommandBar Grid.Row="1">
                     <CommandBar.Visibility>
                         <Binding Path="IsMultiSelectionMode" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
                     </CommandBar.Visibility>

@@ -24,7 +24,7 @@
             </Grid.RowDefinitions>
             <Grid.Children>
                 <DeferredElement>
-                    <ProgressBar x:Name="ProgressBar" ZIndex="10" Visibility="Collapsed" IsTabStop="False" Row="0" />
+                    <ProgressBar x:Name="ProgressBar" ZIndex="10" Visibility="Collapsed" IsTabStop="False" Grid.Row="0" />
                 </DeferredElement>
                 <DeferredElement>
                     <TextBlock x:Name="ErrorTextBlock"
@@ -32,7 +32,7 @@
                         FontWeight="Normal"
                         Visibility="Collapsed"
                         Margin="12,20,12,0"
-                        Row="0">
+                        Grid.Row="0">
                         <TextBlock.Text>
                             <Binding Path="WebViewErrorText" />
                         </TextBlock.Text>

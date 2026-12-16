@@ -40,7 +40,7 @@
                                     <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
                                 <Grid.Children>
-                                    <TextBlock Row="0" Foreground="{ThemeResource PrimaryForegroundBrush}" Style="{ThemeResource TitleTextBlockStyle}">
+                                    <TextBlock Grid.Row="0" Foreground="{ThemeResource PrimaryForegroundBrush}" Style="{ThemeResource TitleTextBlockStyle}">
                                         <TextBlock.Text>
                                             <Binding Path="Text.Content" />
                                         </TextBlock.Text>
@@ -48,7 +48,7 @@
                                             <Binding Path="Text.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                                         </TextBlock.Visibility>
                                     </TextBlock>
-                                    <Rectangle x:Name="LoadedImage" Row="1" Margin="0,12" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                    <Rectangle x:Name="LoadedImage" Grid.Row="1" Margin="0,12" HorizontalAlignment="Left" VerticalAlignment="Top">
                                         <Rectangle.Width>
                                             <Binding Path="Image.ImageAspect" Converter="{StaticResource ImageAspectEnumToDimensionsConverter}" ConverterParameter="Width" />
                                         </Rectangle.Width>
@@ -64,14 +64,14 @@
                                         </Rectangle.Fill>
                                     </Rectangle>
                                     <peopleControls:PersonPicture x:Name="PersonPicture"
-                                        Row="1"
+                                        Grid.Row="1"
                                         Width="32"
                                         Height="32"
                                         Margin="0,12"
                                         HorizontalAlignment="Left"
                                         VerticalAlignment="Top"
                                         Visibility="Collapsed" />
-                                    <TextBlock Row="2" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                    <TextBlock Grid.Row="2" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
                                         <TextBlock.Text>
                                             <Binding Path="Subtext.Content" />
                                         </TextBlock.Text>
@@ -79,7 +79,7 @@
                                             <Binding Path="Subtext.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                                         </TextBlock.Visibility>
                                     </TextBlock>
-                                    <TextBlock Row="3" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                    <TextBlock Grid.Row="3" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
                                         <TextBlock.Text>
                                             <Binding Path="SubtextLine2.Content" />
                                         </TextBlock.Text>
@@ -87,7 +87,7 @@
                                             <Binding Path="SubtextLine2.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                                         </TextBlock.Visibility>
                                     </TextBlock>
-                                    <TextBlock Row="4" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                    <TextBlock Grid.Row="4" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
                                         <TextBlock.Text>
                                             <Binding Path="SubtextLine3.Content" />
                                         </TextBlock.Text>
@@ -130,12 +130,12 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <Grid.Children>
-                            <TextBlock Column="0" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource CaptionTextBlockStyle}">
+                            <TextBlock Grid.Column="0" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource CaptionTextBlockStyle}">
                                 <TextBlock.Text>
                                     <Binding Path="Text.Content" />
                                 </TextBlock.Text>
                             </TextBlock>
-                            <Button Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Template="{StaticResource EmptyButtonTemplate}">
+                            <Button Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Template="{StaticResource EmptyButtonTemplate}">
                                 <Button.Name>
                                     <Binding Path="Text.Content" />
                                 </Button.Name>
@@ -144,7 +144,7 @@
                                 </Button.Visibility>
                             </Button>
                             <Rectangle
-                                Column="2"
+                                Grid.Column="2"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Center"
                                 Fill="{ThemeResource SecondaryForegroundBrush}"
@@ -180,7 +180,7 @@
                                     <RowDefinition />
                                 </Grid.RowDefinitions>
                                 <Grid.Children>
-                                    <TextBlock Row="0" Foreground="{ThemeResource PrimaryForegroundBrush}" Style="{StaticResource TitleTextBlockStyle}">
+                                    <TextBlock Grid.Row="0" Foreground="{ThemeResource PrimaryForegroundBrush}" Style="{StaticResource TitleTextBlockStyle}">
                                         <TextBlock.Text>
                                             <Binding Path="Text.Content" />
                                         </TextBlock.Text>
@@ -254,7 +254,7 @@
                                             <Binding Path="Label" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                                         </TextBlock.Visibility>
                                     </TextBlock>
-                                    <ItemsControl x:Name="ContactPickerItemsControl" Row="1" HorizontalAlignment="Left" IsTabStop="False">
+                                    <ItemsControl x:Name="ContactPickerItemsControl" Grid.Row="1" HorizontalAlignment="Left" IsTabStop="False">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
                                                 <ItemsPanelTemplate.Template>
@@ -278,7 +278,7 @@
                                                             <StackPanel Orientation="Horizontal">
                                                                 <StackPanel.Children>
                                                                     <peopleControls:PersonPicture x:Name="PersonPicture"
-                                                                        Column="0"
+                                                                        Grid.Column="0"
                                                                         Width="32"
                                                                         Height="32"
                                                                         Margin="0,0,12,0"
@@ -289,7 +289,7 @@
                                                                             <Binding Path="ContactId" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                                                                         </peopleControls:PersonPicture.Visibility>
                                                                     </peopleControls:PersonPicture>
-                                                                    <StackPanel Column="1" Margin="0" VerticalAlignment="Top">
+                                                                    <StackPanel Grid.Column="1" Margin="0" VerticalAlignment="Top">
                                                                         <StackPanel.Visibility>
                                                                             <Binding Path="NameField.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                                                                         </StackPanel.Visibility>
@@ -435,7 +435,7 @@
                                                 </Grid.ColumnDefinitions>
                                                 <Grid.Children>
                                                     <FontIcon
-                                                        Column="0"
+                                                        Grid.Column="0"
                                                         VerticalAlignment="Top"
                                                         Width="32"
                                                         Height="32"
@@ -451,7 +451,7 @@
                                                             <Binding Path="ImageType" Converter="{StaticResource UndefinedToCollapsedConverter}" FallbackValue="Collapsed" />
                                                         </FontIcon.Visibility>
                                                     </FontIcon>
-                                                    <Grid Column="1" Margin="0,3,0,6" VerticalAlignment="Top">
+                                                    <Grid Grid.Column="1" Margin="0,3,0,6" VerticalAlignment="Top">
                                                         <Grid.RowDefinitions>
                                                             <RowDefinition />
                                                             <RowDefinition />
@@ -459,7 +459,7 @@
                                                         </Grid.RowDefinitions>
                                                         <Grid.Children>
                                                             <TextBlock
-                                                                Row="0"
+                                                                Grid.Row="0"
                                                                 FontSize="24"
                                                                 FontWeight="SemiLight"
                                                                 Foreground="{ThemeResource SystemBaseHighBrush}"
@@ -473,7 +473,7 @@
                                                                 </TextBlock.Visibility>
                                                             </TextBlock>
                                                             <TextBlock
-                                                                Row="1"
+                                                                Grid.Row="1"
                                                                 FontSize="24"
                                                                 FontWeight="SemiLight"
                                                                 Foreground="{ThemeResource SystemBaseHighBrush}"
@@ -485,7 +485,7 @@
                                                                     <Binding Path="SubHeaderText" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                                                                 </TextBlock.Visibility>
                                                             </TextBlock>
-                                                            <ItemsControl Row="2" IsTabStop="False">
+                                                            <ItemsControl Grid.Row="2" IsTabStop="False">
                                                                 <ItemsControl.ItemsSource>
                                                                     <Binding Path="SubHeaderList" />
                                                                 </ItemsControl.ItemsSource>
@@ -638,7 +638,7 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <Grid.Children>
-                                    <Rectangle x:Name="LoadedImage" Column="0" Margin="0,12,12,12" VerticalAlignment="Center">
+                                    <Rectangle x:Name="LoadedImage" Grid.Column="0" Margin="0,12,12,12" VerticalAlignment="Center">
                                         <Rectangle.Width>
                                             <Binding Path="Image.ImageAspect" Converter="{StaticResource ImageAspectEnumToDimensionsConverter}" ConverterParameter="Width" />
                                         </Rectangle.Width>
@@ -654,13 +654,13 @@
                                         </Rectangle.Fill>
                                     </Rectangle>
                                     <peopleControls:PersonPicture x:Name="PersonPicture"
-                                        Column="0"
+                                        Grid.Column="0"
                                         Width="32"
                                         Height="32"
                                         Margin="0,12,12,12"
                                         VerticalAlignment="Center"
                                         Visibility="Collapsed" />
-                                    <Grid Column="1" Margin="0,6" VerticalAlignment="Center">
+                                    <Grid Grid.Column="1" Margin="0,6" VerticalAlignment="Center">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto" />
                                             <RowDefinition Height="Auto" />
@@ -668,12 +668,12 @@
                                             <RowDefinition Height="Auto" />
                                         </Grid.RowDefinitions>
                                         <Grid.Children>
-                                            <TextBlock Row="0" Foreground="{ThemeResource PrimaryForegroundBrush}" Style="{StaticResource TitleTextBlockStyle}">
+                                            <TextBlock Grid.Row="0" Foreground="{ThemeResource PrimaryForegroundBrush}" Style="{StaticResource TitleTextBlockStyle}">
                                                 <TextBlock.Text>
                                                     <Binding Path="Text.Content" />
                                                 </TextBlock.Text>
                                             </TextBlock>
-                                            <TextBlock Row="1" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                            <TextBlock Grid.Row="1" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
                                                 <TextBlock.Text>
                                                     <Binding Path="Subtext.Content" />
                                                 </TextBlock.Text>
@@ -681,7 +681,7 @@
                                                     <Binding Path="Subtext.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                                                 </TextBlock.Visibility>
                                             </TextBlock>
-                                            <TextBlock Row="2" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                            <TextBlock Grid.Row="2" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
                                                 <TextBlock.Text>
                                                     <Binding Path="SubtextLine2.Content" />
                                                 </TextBlock.Text>
@@ -689,7 +689,7 @@
                                                     <Binding Path="SubtextLine2.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                                                 </TextBlock.Visibility>
                                             </TextBlock>
-                                            <TextBlock Row="3" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                            <TextBlock Grid.Row="3" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
                                                 <TextBlock.Text>
                                                     <Binding Path="SubtextLine3.Content" />
                                                 </TextBlock.Text>
@@ -725,12 +725,12 @@
                                             <RowDefinition />
                                         </Grid.RowDefinitions>
                                         <Grid.Children>
-                                            <TextBlock Row="0" Foreground="{ThemeResource PrimaryForegroundBrush}" Style="{StaticResource TitleTextBlockStyle}">
+                                            <TextBlock Grid.Row="0" Foreground="{ThemeResource PrimaryForegroundBrush}" Style="{StaticResource TitleTextBlockStyle}">
                                                 <TextBlock.Text>
                                                     <Binding Path="Text.Content" />
                                                 </TextBlock.Text>
                                             </TextBlock>
-                                            <TextBlock Row="1" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                            <TextBlock Grid.Row="1" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
                                                 <TextBlock.Text>
                                                     <Binding Path="Subtext.Content" />
                                                 </TextBlock.Text>
@@ -738,7 +738,7 @@
                                                     <Binding Path="Subtext.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                                                 </TextBlock.Visibility>
                                             </TextBlock>
-                                            <TextBlock Row="2" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                            <TextBlock Grid.Row="2" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
                                                 <TextBlock.Text>
                                                     <Binding Path="SubtextLine2.Content" />
                                                 </TextBlock.Text>
@@ -746,7 +746,7 @@
                                                     <Binding Path="SubtextLine2.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
                                                 </TextBlock.Visibility>
                                             </TextBlock>
-                                            <TextBlock Row="3" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                            <TextBlock Grid.Row="3" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
                                                 <TextBlock.Text>
                                                     <Binding Path="SubtextLine3.Content" />
                                                 </TextBlock.Text>
@@ -1011,9 +1011,9 @@
                                             </Grid.ColumnDefinitions>
                                             <Grid.Children>
                                                 <TextBlock
-                                                    Row="0"
-                                                    Column="0"
-                                                    ColumnSpan="2"
+                                                    Grid.Row="0"
+                                                    Grid.Column="0"
+                                                    Grid.ColumnSpan="2"
                                                     Margin="0,0,0,12"
                                                     Foreground="{ThemeResource SecondaryForegroundBrush}"
                                                     Style="{StaticResource CaptionTextBlockStyle}">
@@ -1025,8 +1025,8 @@
                                                     </TextBlock.Visibility>
                                                 </TextBlock>
                                                 <FontIcon
-                                                    Row="1"
-                                                    Column="0"
+                                                    Grid.Row="1"
+                                                    Grid.Column="0"
                                                     VerticalAlignment="Top"
                                                     Width="32"
                                                     Height="32"
@@ -1042,14 +1042,14 @@
                                                         <Binding Path="Header.ImageType" Converter="{StaticResource UndefinedToCollapsedConverter}" FallbackValue="Collapsed" />
                                                     </FontIcon.Visibility>
                                                 </FontIcon>
-                                                <Grid Row="1" Column="1" MinHeight="0" VerticalAlignment="Center">
+                                                <Grid Grid.Row="1" Grid.Column="1" MinHeight="0" VerticalAlignment="Center">
                                                     <Grid.RowDefinitions>
                                                         <RowDefinition />
                                                         <RowDefinition />
                                                     </Grid.RowDefinitions>
                                                     <Grid.Children>
                                                         <TextBlock
-                                                            Row="0"
+                                                            Grid.Row="0"
                                                             Foreground="{ThemeResource PrimaryForegroundBrush}"
                                                             MaxLines="3"
                                                             Style="{StaticResource BodyTextBlockStyle}"
@@ -1062,7 +1062,7 @@
                                                             </TextBlock.Visibility>
                                                         </TextBlock>
                                                         <TextBlock
-                                                            Row="1"
+                                                            Grid.Row="1"
                                                             Foreground="{ThemeResource PrimaryForegroundBrush}"
                                                             MaxLines="3"
                                                             Style="{StaticResource BodyTextBlockStyle}"
@@ -1091,7 +1091,7 @@
                                             </Grid.ColumnDefinitions>
                                             <Grid.Children>
                                                 <Button x:Name="NearSideButton"
-                                                    Column="0"
+                                                    Grid.Column="0"
                                                     Background="{ThemeResource CortanaButtonAccentBrush}"
                                                     HorizontalAlignment="Stretch"
                                                     VerticalAlignment="Top"
@@ -1110,7 +1110,7 @@
                                                     </Button.Visibility>
                                                 </Button>
                                                 <Button x:Name="FarSideButton"
-                                                    Column="2"
+                                                    Grid.Column="2"
                                                     Background="{ThemeResource CortanaButtonAccentBrush}"
                                                     HorizontalAlignment="Stretch"
                                                     VerticalAlignment="Top"
@@ -1163,7 +1163,7 @@
                                                                         </Run>
                                                                     </TextBlock.Inlines>
                                                                 </TextBlock>
-                                                                <TextBlock Row="1" Foreground="{ThemeResource ReactiveEscapeHatchTextSecondaryForegroundThemeBrush}" Style="{StaticResource CaptionTextBlockStyle}">
+                                                                <TextBlock Grid.Row="1" Foreground="{ThemeResource ReactiveEscapeHatchTextSecondaryForegroundThemeBrush}" Style="{StaticResource CaptionTextBlockStyle}">
                                                                     <TextBlock.Text>
                                                                         <Binding Path="Subtext.Content" />
                                                                     </TextBlock.Text>
@@ -1195,7 +1195,7 @@
                                                     </Grid.ColumnDefinitions>
                                                     <Grid.Children>
                                                         <Ellipse
-                                                            Column="0"
+                                                            Grid.Column="0"
                                                             Width="32"
                                                             Height="32"
                                                             Margin="0,12,12,12"
@@ -1211,13 +1211,13 @@
                                                                 </ImageBrush>
                                                             </Ellipse.Fill>
                                                         </Ellipse>
-                                                        <Grid Column="1" Margin="0,6" VerticalAlignment="Center">
+                                                        <Grid Grid.Column="1" Margin="0,6" VerticalAlignment="Center">
                                                             <Grid.RowDefinitions>
                                                                 <RowDefinition Height="Auto" />
                                                                 <RowDefinition Height="Auto" />
                                                             </Grid.RowDefinitions>
                                                             <Grid.Children>
-                                                                <TextBlock Row="0" Foreground="{ThemeResource CortanaPickerButtonBorderBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                                                <TextBlock Grid.Row="0" Foreground="{ThemeResource CortanaPickerButtonBorderBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
                                                                     <TextBlock.Inlines>
                                                                         <Run>
                                                                             <Run.Text>
@@ -1226,7 +1226,7 @@
                                                                         </Run>
                                                                     </TextBlock.Inlines>
                                                                 </TextBlock>
-                                                                <TextBlock Row="1" Foreground="{ThemeResource ReactiveEscapeHatchTextSecondaryForegroundThemeBrush}" Style="{StaticResource CaptionTextBlockStyle}">
+                                                                <TextBlock Grid.Row="1" Foreground="{ThemeResource ReactiveEscapeHatchTextSecondaryForegroundThemeBrush}" Style="{StaticResource CaptionTextBlockStyle}">
                                                                     <TextBlock.Text>
                                                                         <Binding Path="Subtext.Content" />
                                                                     </TextBlock.Text>
@@ -1266,7 +1266,7 @@
                 </Grid>
                 <Grid x:Name="LocationPickerContent" Visibility="Collapsed" />
             </Grid.Children>
-            <Grid.VisualStateGroups>
+            <VisualStateManager.VisualStateGroups>
                 <VisualStateGroup>
                     <VisualStateGroup.States>
                         <VisualState x:Name="Default">
@@ -1375,7 +1375,7 @@
                         </VisualState>
                     </VisualStateGroup.States>
                 </VisualStateGroup>
-            </Grid.VisualStateGroups>
+            </VisualStateManager.VisualStateGroups>
         </Grid>
     </UserControl.Content>
 </UserControl>

@@ -31,7 +31,7 @@
                     </ResourceDictionary.ThemeDictionaries>
                 </ResourceDictionary>
             </Grid.Resources>
-            <Grid.VisualStateGroups>
+            <VisualStateManager.VisualStateGroups>
                 <VisualStateGroup x:Name="PageStates">
                     <VisualStateGroup.States>
                         <VisualState x:Name="Disabled" />
@@ -158,7 +158,7 @@
                         </VisualState>
                     </VisualStateGroup.States>
                 </VisualStateGroup>
-            </Grid.VisualStateGroups>
+            </VisualStateManager.VisualStateGroups>
             <Grid.Children>
                 <Border Background="{ThemeResource TaskBarSearchBoxBackgroundColorBrush}">
                     <Border.Child>
@@ -177,7 +177,7 @@
                                             </Grid.ColumnDefinitions>
                                             <Grid.Children>
                                                 <Image
-                                                    Column="0"
+                                                    Grid.Column="0"
                                                     Style="{StaticResource GlyphImageStyle}"
                                                     HorizontalAlignment="Left"
                                                     Width="24"
@@ -185,7 +185,7 @@
                                                     Margin="8,0,0,0"
                                                     VerticalAlignment="Center" />
                                                 <TextBlock
-                                                    Column="1"
+                                                    Grid.Column="1"
                                                     Foreground="{ThemeResource TaskBarSearchBoxForegroundColorBrush}"
                                                     HorizontalAlignment="Left"
                                                     VerticalAlignment="Center"
@@ -198,7 +198,7 @@
                                                     </TextBlock.Text>
                                                 </TextBlock>
                                                 <TextBlock
-                                                    Column="2"
+                                                    Grid.Column="2"
                                                     Text=""
                                                     Foreground="{ThemeResource TaskBarSearchBoxForegroundColorBrush}"
                                                     Padding="0,0,12,0"

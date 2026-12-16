@@ -47,17 +47,17 @@
                     </Grid.ColumnDefinitions>
                     <Grid.Children>
                         <FontIcon
-                            Row="0"
-                            RowSpan="3"
-                            Column="0"
+                            Grid.Row="0"
+                            Grid.RowSpan="3"
+                            Grid.Column="0"
                             Margin="0,4,0,0"
                             FontSize="32"
                             FontFamily="{StaticResource SymbolFontFamily}"
                             VerticalAlignment="Center"
                             Glyph="" />
                         <TextBlock
-                            Row="0"
-                            Column="1"
+                            Grid.Row="0"
+                            Grid.Column="1"
                             Style="{StaticResource BodyTextBlockStyle}"
                             TextWrapping="Wrap"
                             MaxLines="3"
@@ -83,7 +83,7 @@
                                 </Run>
                             </TextBlock.Inlines>
                         </TextBlock>
-                        <Grid x:Name="InkNoteImageContainer" Row="0" Column="1" Background="#FFEBEBEB" Margin="12,0,0,0">
+                        <Grid x:Name="InkNoteImageContainer" Grid.Row="0" Grid.Column="1" Background="#FFEBEBEB" Margin="12,0,0,0">
                             <Grid.Visibility>
                                 <Binding Path="IsInkNoteImageShown" Converter="{StaticResource BooleanToVisibilityConverter}" />
                             </Grid.Visibility>
@@ -96,8 +96,8 @@
                             </Grid.Children>
                         </Grid>
                         <TextBlock
-                            Row="1"
-                            Column="1"
+                            Grid.Row="1"
+                            Grid.Column="1"
                             Opacity="0.6"
                             Style="{StaticResource BodyTextBlockStyle}"
                             TextWrapping="Wrap"
@@ -109,8 +109,8 @@
                             </TextBlock.Text>
                         </TextBlock>
                         <TextBlock
-                            Row="2"
-                            Column="1"
+                            Grid.Row="2"
+                            Grid.Column="1"
                             Style="{StaticResource BodyTextBlockStyle}"
                             TextWrapping="Wrap"
                             MaxLines="2"
@@ -149,17 +149,17 @@
                     </Grid.ColumnDefinitions>
                     <Grid.Children>
                         <FontIcon
-                            Row="0"
-                            RowSpan="3"
-                            Column="0"
+                            Grid.Row="0"
+                            Grid.RowSpan="3"
+                            Grid.Column="0"
                             Margin="0,4,0,0"
                             FontSize="32"
                             FontFamily="{StaticResource SymbolFontFamily}"
                             VerticalAlignment="Center"
                             Glyph="" />
                         <TextBlock
-                            Row="0"
-                            Column="1"
+                            Grid.Row="0"
+                            Grid.Column="1"
                             Style="{StaticResource BodyTextBlockStyle}"
                             TextWrapping="Wrap"
                             MaxLines="3"
@@ -186,7 +186,7 @@
                                 </Run>
                             </TextBlock.Inlines>
                         </TextBlock>
-                        <Grid x:Name="InkNoteImageContainer" Row="0" Column="1" Background="#FFEBEBEB" Margin="12,0,0,0">
+                        <Grid x:Name="InkNoteImageContainer" Grid.Row="0" Grid.Column="1" Background="#FFEBEBEB" Margin="12,0,0,0">
                             <Grid.Visibility>
                                 <Binding Path="IsInkNoteImageShown" Converter="{StaticResource BooleanToVisibilityConverter}" />
                             </Grid.Visibility>
@@ -199,8 +199,8 @@
                             </Grid.Children>
                         </Grid>
                         <TextBlock
-                            Row="1"
-                            Column="1"
+                            Grid.Row="1"
+                            Grid.Column="1"
                             Opacity="0.6"
                             Style="{StaticResource BodyTextBlockStyle}"
                             TextWrapping="Wrap"
@@ -211,8 +211,8 @@
                             </TextBlock.Text>
                         </TextBlock>
                         <TextBlock
-                            Row="2"
-                            Column="1"
+                            Grid.Row="2"
+                            Grid.Column="1"
                             Style="{StaticResource BodyTextBlockStyle}"
                             TextWrapping="Wrap"
                             MaxLines="2"
@@ -252,9 +252,9 @@
                     <Grid.Children>
                         <ContentControl
                             Style="{StaticResource PersonPictureContentStyle}"
-                            Row="0"
-                            RowSpan="3"
-                            Column="0"
+                            Grid.Row="0"
+                            Grid.RowSpan="3"
+                            Grid.Column="0"
                             Width="32"
                             Height="32"
                             Margin="0,4,0,0"
@@ -264,8 +264,8 @@
                             </ContentControl.Visibility>
                         </ContentControl>
                         <TextBlock
-                            Row="0"
-                            Column="1"
+                            Grid.Row="0"
+                            Grid.Column="1"
                             Style="{StaticResource BodyTextBlockStyle}"
                             TextWrapping="Wrap"
                             MaxLines="3"
@@ -292,7 +292,7 @@
                                 </Run>
                             </TextBlock.Inlines>
                         </TextBlock>
-                        <Grid x:Name="InkNoteImageContainer" Row="0" Column="1" Background="#FFEBEBEB" Margin="12,0,0,0">
+                        <Grid x:Name="InkNoteImageContainer" Grid.Row="0" Grid.Column="1" Background="#FFEBEBEB" Margin="12,0,0,0">
                             <Grid.Visibility>
                                 <Binding Path="IsInkNoteImageShown" Converter="{StaticResource BooleanToVisibilityConverter}" />
                             </Grid.Visibility>
@@ -305,8 +305,8 @@
                             </Grid.Children>
                         </Grid>
                         <TextBlock
-                            Row="1"
-                            Column="1"
+                            Grid.Row="1"
+                            Grid.Column="1"
                             Opacity="0.6"
                             Style="{StaticResource BodyTextBlockStyle}"
                             TextWrapping="NoWrap"
@@ -318,8 +318,8 @@
                             </TextBlock.Text>
                         </TextBlock>
                         <TextBlock
-                            Row="2"
-                            Column="1"
+                            Grid.Row="2"
+                            Grid.Column="1"
                             Style="{StaticResource BodyTextBlockStyle}"
                             TextWrapping="Wrap"
                             MaxLines="2"
@@ -352,18 +352,18 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <Grid.Children>
-                <ProgressBar x:Name="ProgressBar" IsIndeterminate="True" IsTabStop="False" Row="0">
+                <ProgressBar x:Name="ProgressBar" IsIndeterminate="True" IsTabStop="False" Grid.Row="0">
                     <ProgressBar.Visibility>
                         <Binding Path="IsLoadingReminders" Converter="{StaticResource BooleanToVisibilityConverter}" />
                     </ProgressBar.Visibility>
                 </ProgressBar>
                 <TextBlock x:Uid="/RemindersUIResources/RemindersHistory_Title"
                     Text="$History"
-                    Row="1"
+                    Grid.Row="1"
                     Style="{StaticResource BodyTextBlockStyle}"
                     TextWrapping="NoWrap"
                     Margin="12,10,0,11" />
-                <Grid Row="2">
+                <Grid Grid.Row="2">
                     <Grid.Children>
                         <ListView x:Name="completedRemindersListView"
                             Padding="0"
@@ -385,7 +385,7 @@
                         </TextBlock>
                     </Grid.Children>
                 </Grid>
-                <CommandBar Row="3">
+                <CommandBar Grid.Row="3">
                     <CommandBar.Visibility>
                         <Binding Path="IsMultiSelectionMode" Converter="{StaticResource BooleanToVisibilityConverter}" />
                     </CommandBar.Visibility>
@@ -402,7 +402,7 @@
                         </AppBarButton>
                     </CommandBar.PrimaryCommands>
                 </CommandBar>
-                <CommandBar Row="3">
+                <CommandBar Grid.Row="3">
                     <CommandBar.Visibility>
                         <Binding Path="IsMultiSelectionMode" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
                     </CommandBar.Visibility>
