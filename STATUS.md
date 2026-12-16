@@ -86,3 +86,9 @@
 - 也就是说：**已证明的**是「微软自己的 XAML 编译器接受这 53 份重建 XAML，未报任何行/列错误」
   （等价于类型/属性/附加属性/枚举写法都合法）；语义树对比得另想办法（v1 reader，或走 phone xaml reader 反编译）
 - 待办：③ phone `Windows.UI.Xaml.dll` 里 XBF v2 reader 反编译核对（一直没做）
+
+## 01:52 — 收尾
+- ③ 手机 Windows.UI.Xaml.dll 的 XBF v2 reader 反编译：Ghidra 两次都失败（provider_timeout → cleanup_incomplete，~12 分钟），
+  且确认 EnforceXbfV2Stream/XbfHash 是 UTF-16 属性名表（不是 reader 标记），0x00464258 magic 全文件 0 命中 → 记为未完成
+- 最终结论已写进 /Users/apple/Downloads/Mi4-W10M-10586/CORTANA-INTERCEPT.md §13
+- 结果：53/53 重建 XAML 被 Windows.UI.Xaml.Markup.XamlBinaryWriter 接受（error info 全 0）；产出 XBF 为 v1.0
