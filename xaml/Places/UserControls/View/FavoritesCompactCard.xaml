@@ -1,0 +1,111 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Cortana.UI.Views"
+    xmlns:common="using:Cortana.UI.Common"
+    xmlns:customControls="using:Cortana.UI.Places.CustomControls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Cortana.UI.Places.Views.FavoritesCompactCard">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <common:StringToVisibilityConverter x:Key="StringToVisibilityConverter" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.Children>
+                <FontIcon
+                    Margin="0,7,12,0"
+                    VerticalAlignment="Top"
+                    FontFamily="{StaticResource CortanaFontFamily}"
+                    FontSize="16"
+                    AutomationId="FavoritesGlyph"
+                    Foreground="{ThemeResource SystemBaseHighBrush}">
+                    <FontIcon.Glyph>
+                        <Binding Path="FavoritesGlyph" />
+                    </FontIcon.Glyph>
+                </FontIcon>
+                <TextBlock
+                    Column="1"
+                    Style="{StaticResource SubtitleTextBlockStyle}"
+                    TextWrapping="WrapWholeWords"
+                    AutomationId="Name"
+                    Foreground="{ThemeResource SystemBaseHighBrush}">
+                    <TextBlock.Text>
+                        <Binding Path="Name" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <StackPanel Row="1" Column="1">
+                    <StackPanel.Children>
+                        <TextBlock Style="{StaticResource BodyTextBlockStyle}" TextWrapping="WrapWholeWords" AutomationId="CreatedTimeString" Foreground="{ThemeResource SystemBaseMediumHighBrush}">
+                            <TextBlock.Visibility>
+                                <Binding Path="CreatedTimeString" Converter="{StaticResource StringToVisibilityConverter}" Mode="OneTime" />
+                            </TextBlock.Visibility>
+                            <TextBlock.Text>
+                                <Binding Path="CreatedTimeString" Mode="OneTime" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource BodyTextBlockStyle}" TextWrapping="WrapWholeWords" AutomationId="BusinessName" Foreground="{ThemeResource SystemBaseMediumHighBrush}">
+                            <TextBlock.Visibility>
+                                <Binding Path="BusinessName" Converter="{StaticResource StringToVisibilityConverter}" Mode="OneTime" />
+                            </TextBlock.Visibility>
+                            <TextBlock.Text>
+                                <Binding Path="BusinessName" Mode="OneTime" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource BodyTextBlockStyle}" TextWrapping="WrapWholeWords" AutomationId="Address" Foreground="{ThemeResource SystemBaseMediumHighBrush}">
+                            <TextBlock.Visibility>
+                                <Binding Path="SingleLineAddress" Converter="{StaticResource StringToVisibilityConverter}" Mode="OneTime" />
+                            </TextBlock.Visibility>
+                            <TextBlock.Text>
+                                <Binding Path="SingleLineAddress" Mode="OneTime" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel.Children>
+                </StackPanel>
+                <customControls:WrapPanel Orientation="Horizontal" Row="2" Column="1">
+                    <customControls:WrapPanel.Children>
+                        <HyperlinkButton FontSize="15" FontWeight="Normal" Margin="-1,0,0,0" BorderThickness="0">
+                            <HyperlinkButton.Background>
+                                <NullExtension />
+                            </HyperlinkButton.Background>
+                            <HyperlinkButton.Content>
+                                <TextBlock x:Uid="DirectionsButton" TextWrapping="Wrap" />
+                            </HyperlinkButton.Content>
+                        </HyperlinkButton>
+                        <TextBlock Margin="4,5,4,0" Style="{StaticResource BodyTextBlockStyle}" Text="⋅" AccessibilityView="Raw">
+                            <TextBlock.Visibility>
+                                <Binding Path="PhoneNumber" Converter="{StaticResource StringToVisibilityConverter}" Mode="OneTime" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <HyperlinkButton FontSize="15" FontWeight="Normal" BorderThickness="0">
+                            <HyperlinkButton.Visibility>
+                                <Binding Path="PhoneNumber" Converter="{StaticResource StringToVisibilityConverter}" Mode="OneTime" />
+                            </HyperlinkButton.Visibility>
+                            <HyperlinkButton.Background>
+                                <NullExtension />
+                            </HyperlinkButton.Background>
+                            <HyperlinkButton.Content>
+                                <TextBlock TextWrapping="Wrap">
+                                    <TextBlock.Text>
+                                        <Binding Path="PhoneNumber" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </HyperlinkButton.Content>
+                        </HyperlinkButton>
+                    </customControls:WrapPanel.Children>
+                </customControls:WrapPanel>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

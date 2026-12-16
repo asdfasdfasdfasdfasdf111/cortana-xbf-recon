@@ -1,0 +1,25 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Cortana.UI.Views"
+    x:Class="Cortana.UI.Views.CortanaWindow"
+    TabNavigation="Cycle"
+    IsTabStop="False">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Chrome.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+    <Page.Content>
+        <Grid>
+            <Grid.Opacity>
+                <Binding Path="ContentOpacity" />
+            </Grid.Opacity>
+            <Grid.Children>
+                <local:Chrome x:Name="ChromeHost" />
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

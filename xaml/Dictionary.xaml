@@ -1,0 +1,1001 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:Cortana.UI.Common"
+    xmlns:local="using:Cortana.UI.Views"
+    xmlns:peopleControls="using:Microsoft.People.Controls">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="SecondaryForegroundBrush" Color="{StaticResource SystemBaseMediumColor}" />
+            <SolidColorBrush x:Key="SystemBaseMediumBrush" Color="{StaticResource SystemBaseMediumColor}" />
+            <SolidColorBrush x:Key="PrimaryForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="ChromeBackgroundBrush" Color="{StaticResource SystemChromeLowColor}" />
+            <SolidColorBrush x:Key="ChromeParentBorderBrush" Color="{StaticResource SystemAltHighColor}" />
+            <SolidColorBrush x:Key="ChromeWhiteBackgroundBrush" Color="#FFFFFFFF" />
+            <Thickness x:Key="CortanaHighContrastBorderThickness" Value="0" />
+            <Color x:Key="ColorPrevalenceDisabledGutterColor" Value="#FF999999" />
+            <SolidColorBrush x:Key="CortanaPickerButtonHoverBrush" Color="{StaticResource SystemChromeHighColor}" />
+            <SolidColorBrush x:Key="ChromeHeaderTextBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="SystemBaseLowBrush" Color="{StaticResource SystemBaseLowColor}" />
+            <SolidColorBrush x:Key="SystemAltHighBrush" Color="{StaticResource SystemAltHighColor}" />
+            <Color x:Key="XboxClr-VideoSafeWhiteColor" Value="#FFEBEBEB" />
+            <SolidColorBrush x:Key="SystemAltMediumBrush" Color="{StaticResource SystemAltMediumColor}" />
+            <Double x:Key="Xbox-FocusInnerStrokeOpacity" Value="0.15" />
+            <SolidColorBrush x:Key="SystemBaseMediumHighBrush" Color="{StaticResource SystemBaseMediumHighColor}" />
+            <SolidColorBrush x:Key="SystemBaseHighBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="AccentDark1Brush">
+                <SolidColorBrush.Color>
+                    <Binding Path="ColorPrevalenceEnabledAccentDark1Color" Source="{StaticResource ColorHelpers}" />
+                </SolidColorBrush.Color>
+            </SolidColorBrush>
+            <SolidColorBrush x:Key="StatusBarForegroundBrush" Color="#FF666666" />
+            <SolidColorBrush x:Key="AccentDark2Brush">
+                <SolidColorBrush.Color>
+                    <Binding Path="ColorPrevalenceEnabledAccentDark2Color" Source="{StaticResource ColorHelpers}" />
+                </SolidColorBrush.Color>
+            </SolidColorBrush>
+            <SolidColorBrush x:Key="AccentTextBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="AccentDisabledBrush" Color="{ThemeResource SystemAccentColor}" Opacity="0.5" />
+            <SolidColorBrush x:Key="CortanaButtonAccentBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="HomeburgerMenuBackgroundColorBrush">
+                <SolidColorBrush.Color>
+                    <Binding Path="HomeburgerMenuBackgroundColor" Source="{StaticResource ColorHelpers}" />
+                </SolidColorBrush.Color>
+            </SolidColorBrush>
+            <SolidColorBrush x:Key="TaskBarSearchBoxBackgroundColorBrush">
+                <SolidColorBrush.Color>
+                    <Binding Path="TaskBarSearchBoxBackgroundColor" Source="{StaticResource ColorHelpers}" />
+                </SolidColorBrush.Color>
+            </SolidColorBrush>
+            <SolidColorBrush x:Key="TaskBarSearchBoxForegroundColorBrush">
+                <SolidColorBrush.Color>
+                    <Binding Path="TaskBarSearchBoxForegroundColor" Source="{StaticResource ColorHelpers}" />
+                </SolidColorBrush.Color>
+            </SolidColorBrush>
+            <SolidColorBrush x:Key="TaskbarTidbitForegroundColorBrush">
+                <SolidColorBrush.Color>
+                    <Binding Path="TaskbarTidbitForegroundColor" Source="{StaticResource ColorHelpers}" />
+                </SolidColorBrush.Color>
+            </SolidColorBrush>
+            <SolidColorBrush x:Key="StatusBarBackgroundBrush" Color="{StaticResource SystemChromeLowColor}" />
+            <SolidColorBrush x:Key="CortanaButtonForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="CortanaPickerDisabledTextBrush" Color="{StaticResource SystemAltMediumColor}" />
+            <SolidColorBrush x:Key="CortanaPickerButtonBorderBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="IMECandidateWindowPlaceholderBackgroundBrush" Color="{StaticResource SystemAltHighColor}" />
+            <SolidColorBrush x:Key="IMECandidateWindowPlaceholderBrush" Color="{StaticResource SystemBaseLowColor}" />
+            <Thickness x:Key="TurnTipBorderThemeThickness" Value="0" />
+            <Thickness x:Key="TurnTipTriangleThemeMargin" Value="0,0,8,0" />
+            <Color x:Key="XboxClr-VideoSafeBlackColor" Value="#FF101010" />
+            <SolidColorBrush x:Key="XboxClr-VideoSafeBlackBrush" Color="{StaticResource XboxClr-VideoSafeBlackColor}" />
+            <SolidColorBrush x:Key="XboxClr-VideoSafeWhiteBrush" Color="{StaticResource XboxClr-VideoSafeWhiteColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="SecondaryForegroundBrush" Color="{StaticResource SystemBaseMediumColor}" />
+            <SolidColorBrush x:Key="SystemBaseMediumBrush" Color="{StaticResource SystemBaseMediumColor}" />
+            <SolidColorBrush x:Key="PrimaryForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="ChromeBackgroundBrush" Color="{StaticResource SystemChromeLowColor}" />
+            <SolidColorBrush x:Key="ChromeParentBorderBrush" Color="{StaticResource SystemChromeLowColor}" />
+            <SolidColorBrush x:Key="ChromeWhiteBackgroundBrush" Color="#FFFFFFFF" />
+            <Thickness x:Key="CortanaHighContrastBorderThickness" Value="0" />
+            <Color x:Key="ColorPrevalenceDisabledGutterColor" Value="#FF101010" />
+            <SolidColorBrush x:Key="CortanaPickerButtonHoverBrush" Color="{StaticResource SystemChromeHighColor}" />
+            <SolidColorBrush x:Key="ChromeHeaderTextBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="SystemBaseLowBrush" Color="{StaticResource SystemBaseLowColor}" />
+            <SolidColorBrush x:Key="SystemAltHighBrush" Color="{StaticResource SystemAltHighColor}" />
+            <Color x:Key="XboxClr-VideoSafeWhiteColor" Value="#FFEBEBEB" />
+            <SolidColorBrush x:Key="SystemAltMediumBrush" Color="{StaticResource SystemAltMediumColor}" />
+            <Double x:Key="Xbox-FocusInnerStrokeOpacity" Value="0.15" />
+            <SolidColorBrush x:Key="SystemBaseMediumHighBrush" Color="{StaticResource SystemBaseMediumHighColor}" />
+            <SolidColorBrush x:Key="SystemBaseHighBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="AccentDark1Brush">
+                <SolidColorBrush.Color>
+                    <Binding Path="ColorPrevalenceEnabledAccentDark1Color" Source="{StaticResource ColorHelpers}" />
+                </SolidColorBrush.Color>
+            </SolidColorBrush>
+            <SolidColorBrush x:Key="StatusBarForegroundBrush" Color="#FFEDEDED" />
+            <SolidColorBrush x:Key="AccentDark2Brush">
+                <SolidColorBrush.Color>
+                    <Binding Path="ColorPrevalenceEnabledAccentDark2Color" Source="{StaticResource ColorHelpers}" />
+                </SolidColorBrush.Color>
+            </SolidColorBrush>
+            <SolidColorBrush x:Key="AccentTextBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="AccentDisabledBrush" Color="{ThemeResource SystemAccentColor}" Opacity="0.5" />
+            <SolidColorBrush x:Key="CortanaButtonAccentBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="HomeburgerMenuBackgroundColorBrush">
+                <SolidColorBrush.Color>
+                    <Binding Path="HomeburgerMenuBackgroundColor" Source="{StaticResource ColorHelpers}" />
+                </SolidColorBrush.Color>
+            </SolidColorBrush>
+            <SolidColorBrush x:Key="TaskBarSearchBoxBackgroundColorBrush">
+                <SolidColorBrush.Color>
+                    <Binding Path="TaskBarSearchBoxBackgroundColor" Source="{StaticResource ColorHelpers}" />
+                </SolidColorBrush.Color>
+            </SolidColorBrush>
+            <SolidColorBrush x:Key="TaskBarSearchBoxForegroundColorBrush">
+                <SolidColorBrush.Color>
+                    <Binding Path="TaskBarSearchBoxForegroundColor" Source="{StaticResource ColorHelpers}" />
+                </SolidColorBrush.Color>
+            </SolidColorBrush>
+            <SolidColorBrush x:Key="TaskbarTidbitForegroundColorBrush">
+                <SolidColorBrush.Color>
+                    <Binding Path="TaskbarTidbitForegroundColor" Source="{StaticResource ColorHelpers}" />
+                </SolidColorBrush.Color>
+            </SolidColorBrush>
+            <SolidColorBrush x:Key="StatusBarBackgroundBrush" Color="{StaticResource SystemChromeLowColor}" />
+            <SolidColorBrush x:Key="CortanaButtonForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <SolidColorBrush x:Key="CortanaPickerDisabledTextBrush" Color="{StaticResource SystemAltMediumColor}" />
+            <SolidColorBrush x:Key="CortanaPickerButtonBorderBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="IMECandidateWindowPlaceholderBackgroundBrush" Color="{StaticResource SystemAltHighColor}" />
+            <SolidColorBrush x:Key="IMECandidateWindowPlaceholderBrush" Color="{StaticResource SystemBaseLowColor}" />
+            <Thickness x:Key="TurnTipBorderThemeThickness" Value="0" />
+            <Thickness x:Key="TurnTipTriangleThemeMargin" Value="0,0,8,0" />
+            <Color x:Key="XboxClr-VideoSafeBlackColor" Value="#FF101010" />
+            <SolidColorBrush x:Key="XboxClr-VideoSafeBlackBrush" Color="{StaticResource XboxClr-VideoSafeBlackColor}" />
+            <SolidColorBrush x:Key="XboxClr-VideoSafeWhiteBrush" Color="{StaticResource XboxClr-VideoSafeWhiteColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="SecondaryForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SystemBaseMediumBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="PrimaryForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="ChromeBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="ChromeParentBorderBrush" Color="{StaticResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="ChromeWhiteBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <Thickness x:Key="CortanaHighContrastBorderThickness" Value="1" />
+            <Color x:Key="ColorPrevalenceDisabledGutterColor" Value="#FF1F1F1F" />
+            <SolidColorBrush x:Key="CortanaPickerButtonHoverBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="ChromeHeaderTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SystemBaseLowBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="SystemAltHighBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <Color x:Key="XboxClr-VideoSafeWhiteColor" Value="#FFEBEBEB" />
+            <SolidColorBrush x:Key="SystemAltMediumBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <Double x:Key="Xbox-FocusInnerStrokeOpacity" Value="0.15" />
+            <SolidColorBrush x:Key="SystemBaseMediumHighBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="SystemBaseHighBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="AccentDark1Brush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="StatusBarForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="AccentDark2Brush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AccentTextBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="AccentDisabledBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="CortanaButtonAccentBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="HomeburgerMenuBackgroundColorBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="TaskBarSearchBoxBackgroundColorBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="TaskBarSearchBoxForegroundColorBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="TaskbarTidbitForegroundColorBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="StatusBarBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="CortanaButtonForegroundBrush" Color="{StaticResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="CortanaPickerDisabledTextBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="CortanaPickerButtonBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="IMECandidateWindowPlaceholderBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="IMECandidateWindowPlaceholderBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <Thickness x:Key="TurnTipBorderThemeThickness" Value="2" />
+            <Thickness x:Key="TurnTipTriangleThemeMargin" Value="0,-1,8,0" />
+            <Color x:Key="XboxClr-VideoSafeBlackColor" Value="#FF101010" />
+            <SolidColorBrush x:Key="XboxClr-VideoSafeBlackBrush" Color="{StaticResource XboxClr-VideoSafeBlackColor}" />
+            <SolidColorBrush x:Key="XboxClr-VideoSafeWhiteBrush" Color="{StaticResource XboxClr-VideoSafeWhiteColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <FontFamily x:Key="BrowserFontFamily" Value="/Assets/Fonts/BroMDL2.ttf#Browser MDL2 Assets" />
+    <Style x:Key="Xbox-FocusedButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="{StaticResource Xbox-BaseHighBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource Xbox-BaseHighBrush}" />
+        <Setter Property="FontSize" Value="{StaticResource Xbox-TextFontSize}" />
+        <Setter Property="FontFamily" Value="{StaticResource ContentControlThemeFontFamily}" />
+        <Setter Property="Height" Value="68" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="36,0" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="UseSystemFocusVisuals" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <ControlTemplate.Template>
+                        <Grid Background="{TemplateBinding Background}">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver" />
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="ButtonPressRectangle.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="ButtonBorder.Opacity" Value="0.25" />
+                                                <Setter Target="ContentPresenter.Opacity" Value="0.25" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Focused">
+                                            <VisualState.Setters>
+                                                <Setter Target="ButtonHighlight.Visibility" Value="Visible" />
+                                                <Setter Target="ButtonFocusControl.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Unfocused" />
+                                        <VisualState x:Name="PointerFocused" />
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Rectangle x:Name="ButtonBorder" Opacity="0.6" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="{TemplateBinding BorderThickness}" />
+                                <DeferredElement>
+                                    <Rectangle x:Name="ButtonHighlight" Visibility="Collapsed" Fill="{StaticResource Xbox-PersonalColorBrush}" />
+                                </DeferredElement>
+                                <ContentPresenter x:Name="ContentPresenter"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTransitions="{TemplateBinding ContentTransitions}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    AccessibilityView="Raw" />
+                                <DeferredElement>
+                                    <Rectangle x:Name="ButtonPressRectangle" Visibility="Collapsed" StrokeThickness="4" Stroke="{StaticResource Xbox-AltMediumBrush}" />
+                                </DeferredElement>
+                                <DeferredElement>
+                                    <ContentControl x:Name="ButtonFocusControl" Visibility="Collapsed" Style="{StaticResource Xbox-FocusedContentControlStyle}" />
+                                </DeferredElement>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <common:ColorHelpers x:Key="ColorHelpers" />
+    <Style x:Key="GridButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{ThemeResource ButtonBackgroundThemeBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <ControlTemplate.Template>
+                        <Grid>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver" />
+                                        <VisualState x:Name="Pressed" />
+                                        <VisualState x:Name="Disabled" />
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Focused" />
+                                        <VisualState x:Name="Unfocused" />
+                                        <VisualState x:Name="PointerFocused" />
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Grid Background="{TemplateBinding Background}">
+                                    <Grid.Children>
+                                        <ContentPresenter x:Name="ContentPresenter"
+                                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                                            ContentTransitions="{TemplateBinding ContentTransitions}"
+                                            Content="{TemplateBinding Content}"
+                                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Double x:Key="Xbox-TextFontSize" Value="15" />
+    <SolidColorBrush x:Key="AccentHighBrush" Color="{ThemeResource SystemAccentColor}" />
+    <FontFamily x:Key="SteeringWheelFontFamily" Value="/Assets/Fonts/StrgMDL2.ttf#Steering Wheel MDL2 Assets" />
+    <FontFamily x:Key="ThemeFontFamily" Value="Segoe UI Symbol" />
+    <Style x:Key="ActionButtonStyle" BasedOn="{StaticResource GlyphButtonStyle}" TargetType="Button">
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="RootGrid" Background="#00FFFFFF">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Foreground" TargetName="Content">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AppBarItemPointerOverForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Background" TargetName="RootGrid">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AppBarItemPointerOverBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Foreground" TargetName="Content">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AppBarItemPressedForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Background" TargetName="RootGrid">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AppBarItemForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Focused">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="FocusVisualWhite" />
+                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="FocusVisualBlack" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Unfocused" />
+                                        <VisualState x:Name="PointerFocused" />
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Grid Margin="3" Height="32" Width="32">
+                                    <Grid.Children>
+                                        <ContentPresenter x:Name="Content" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid.Children>
+                                </Grid>
+                                <Rectangle x:Name="FocusVisualWhite"
+                                    IsHitTestVisible="False"
+                                    Opacity="0"
+                                    StrokeDashOffset="1.5"
+                                    StrokeEndLineCap="Square"
+                                    Stroke="{ThemeResource FocusVisualWhiteStrokeThemeBrush}"
+                                    StrokeDashArray="1,1" />
+                                <Rectangle x:Name="FocusVisualBlack"
+                                    IsHitTestVisible="False"
+                                    Opacity="0"
+                                    StrokeDashOffset="0.5"
+                                    StrokeEndLineCap="Square"
+                                    Stroke="{ThemeResource FocusVisualBlackStrokeThemeBrush}"
+                                    StrokeDashArray="1,1" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="GlyphButtonStyle" TargetType="Button">
+        <Setter Property="Foreground" Value="{ThemeResource AppBarItemForegroundThemeBrush}" />
+        <Setter Property="MinWidth" Value="48" />
+        <Setter Property="MinHeight" Value="48" />
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="RootGrid" Background="#00FFFFFF">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Foreground" TargetName="Content">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AppBarItemPointerOverForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Background" TargetName="RootGrid">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AppBarItemPointerOverBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Foreground" TargetName="Content">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AppBarItemPressedForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Background" TargetName="RootGrid">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource AppBarItemForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Focused">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="FocusVisualWhite" />
+                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="FocusVisualBlack" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Unfocused" />
+                                        <VisualState x:Name="PointerFocused" />
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Grid Margin="5" Height="30" Width="30">
+                                    <Grid.Children>
+                                        <ContentPresenter x:Name="Content" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid.Children>
+                                </Grid>
+                                <Rectangle x:Name="FocusVisualWhite"
+                                    IsHitTestVisible="False"
+                                    Opacity="0"
+                                    StrokeDashOffset="1.5"
+                                    StrokeEndLineCap="Square"
+                                    Stroke="{ThemeResource FocusVisualWhiteStrokeThemeBrush}"
+                                    StrokeDashArray="1,1" />
+                                <Rectangle x:Name="FocusVisualBlack"
+                                    IsHitTestVisible="False"
+                                    Opacity="0"
+                                    StrokeDashOffset="0.5"
+                                    StrokeEndLineCap="Square"
+                                    Stroke="{ThemeResource FocusVisualBlackStrokeThemeBrush}"
+                                    StrokeDashArray="1,1" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="Xbox-MenuIconButtonStyle" TargetType="Button">
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="{StaticResource Xbox-BaseHighBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource Xbox-BaseHighBrush}" />
+        <Setter Property="FontSize" Value="{StaticResource Xbox-TextFontSize}" />
+        <Setter Property="Height" Value="45" />
+        <Setter Property="Width" Value="45" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="UseSystemFocusVisuals" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <ControlTemplate.Template>
+                        <Grid Background="{TemplateBinding Background}">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver" />
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="ButtonPressRectangle.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="ContentPresenter.Opacity" Value="0.25" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Focused">
+                                            <VisualState.Setters>
+                                                <Setter Target="ButtonHighlight.Visibility" Value="Visible" />
+                                                <Setter Target="ButtonFocusControl.Visibility" Value="Visible" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Unfocused" />
+                                        <VisualState x:Name="PointerFocused" />
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <DeferredElement>
+                                    <Rectangle x:Name="ButtonHighlight" Visibility="Collapsed" Fill="{StaticResource Xbox-PersonalColorBrush}" />
+                                </DeferredElement>
+                                <ContentPresenter x:Name="ContentPresenter"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTransitions="{TemplateBinding ContentTransitions}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    AccessibilityView="Raw" />
+                                <DeferredElement>
+                                    <Rectangle x:Name="ButtonPressRectangle" Visibility="Collapsed" StrokeThickness="4" Stroke="{StaticResource Xbox-AltMediumBrush}" />
+                                </DeferredElement>
+                                <DeferredElement>
+                                    <ContentControl x:Name="ButtonFocusControl" Visibility="Collapsed" Style="{StaticResource Xbox-FocusedContentControlStyle}" />
+                                </DeferredElement>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="HistoryAppBarButtonStyle" TargetType="ButtonBase" BasedOn="{StaticResource AppBarButtonStyle}">
+        <Setter Property="AutomationId" Value="HistoryAppBarButton" />
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+        <Setter Property="Content" Value="" />
+    </Style>
+    <Thickness x:Key="ButtonThemePadding" Value="0,0,-2,0" />
+    <Thickness x:Key="Xbox-DefaultTileBorderThickness" Value="2.6" />
+    <FontFamily x:Key="CortanaFontFamily" Value="/Assets/Fonts/CortMDL2.ttf#Cortana MDL2 Assets" />
+    <Style x:Key="BasicTextStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource ApplicationForegroundThemeBrush}" />
+        <Setter Property="FontSize" Value="{StaticResource ControlContentThemeFontSize}" />
+        <Setter Property="FontFamily" Value="{StaticResource ContentControlThemeFontFamily}" />
+        <Setter Property="TextTrimming" Value="WordEllipsis" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="StylisticSet20" Value="True" />
+        <Setter Property="DiscretionaryLigatures" Value="True" />
+        <Setter Property="CaseSensitiveForms" Value="True" />
+    </Style>
+    <Style x:Key="CaptionAltTextStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{ThemeResource SecondaryForegroundBrush}" />
+    </Style>
+    <Style x:Key="AppBarButtonStyle" TargetType="ButtonBase">
+        <Setter Property="Foreground" Value="{StaticResource AppBarItemForegroundThemeBrush}" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="FontFamily" Value="Segoe UI Symbol" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="ItemType" Value="App Bar Button" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonBase">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="RootGrid" Width="50" Background="#00FFFFFF">
+                            <Grid.Children>
+                                <StackPanel VerticalAlignment="Top" Margin="0,5">
+                                    <StackPanel.Children>
+                                        <Grid Width="40" Height="40" HorizontalAlignment="Center">
+                                            <Grid.Children>
+                                                <ContentPresenter x:Name="Content" HorizontalAlignment="Center" Margin="-1,-1,0,0" VerticalAlignment="Center" />
+                                            </Grid.Children>
+                                        </Grid>
+                                        <TextBlock x:Name="TextLabel"
+                                            Text="{TemplateBinding Name}"
+                                            Foreground="{StaticResource AppBarItemForegroundThemeBrush}"
+                                            FontSize="12"
+                                            TextAlignment="Center"
+                                            MaxHeight="32"
+                                            TextTrimming="WordEllipsis"
+                                            Style="{StaticResource BasicTextStyle}" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <Rectangle x:Name="FocusVisualWhite"
+                                    IsHitTestVisible="False"
+                                    Stroke="{StaticResource FocusVisualWhiteStrokeThemeBrush}"
+                                    StrokeEndLineCap="Square"
+                                    StrokeDashArray="1,1"
+                                    Opacity="0"
+                                    StrokeDashOffset="1.5" />
+                                <Rectangle x:Name="FocusVisualBlack"
+                                    IsHitTestVisible="False"
+                                    Stroke="{StaticResource FocusVisualBlackStrokeThemeBrush}"
+                                    StrokeEndLineCap="Square"
+                                    StrokeDashArray="1,1"
+                                    Opacity="0"
+                                    StrokeDashOffset="0.5" />
+                            </Grid.Children>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemPointerOverBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="Content" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemPointerOverForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="Content" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemPressedForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="TextLabel" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemPressedForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="Content" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemDisabledForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="TextLabel" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemDisabledForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Focused">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="FocusVisualWhite" TargetProperty="Opacity" To="1" Duration="0" />
+                                                        <DoubleAnimation TargetName="FocusVisualBlack" TargetProperty="Opacity" To="1" Duration="0" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Unfocused" />
+                                        <VisualState x:Name="PointerFocused" />
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="CheckStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Checked">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="Content" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource AppBarItemPressedForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Unchecked" />
+                                        <VisualState x:Name="Indeterminate" />
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Thickness x:Key="Xbox-HomeburgerIconMargin" Value="8,10,0,0" />
+    <Style x:Key="MenuIconButtonStyle" TargetType="Button">
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="MinWidth" Value="48" />
+        <Setter Property="MinHeight" Value="48" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="LayoutRoot" Background="{TemplateBinding Background}">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPlaceholder" TargetProperty="(TextBlock.Foreground)">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="LayoutRoot" TargetProperty="(Grid.Background)">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightListMediumBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPlaceholder" TargetProperty="(TextBlock.Foreground)">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledBaseMediumLowBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPlaceholder" TargetProperty="(TextBlock.Foreground)">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="LayoutRoot" TargetProperty="(Grid.Background)">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightListLowBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <ContentPresenter x:Name="ContentPlaceholder" Content="{TemplateBinding Content}" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="AddAppBarButtonStyle" TargetType="ButtonBase" BasedOn="{StaticResource AppBarButtonStyle}">
+        <Setter Property="AutomationId" Value="AddAppBarButton" />
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+        <Setter Property="Content" Value="" />
+    </Style>
+    <SolidColorBrush x:Key="Xbox-FocusedContentControlStyleStaticBorderBrush" Color="{ThemeResource XboxClr-VideoSafeWhiteColor}" />
+    <Style x:Key="SaveAppBarButtonStyle" TargetType="ButtonBase" BasedOn="{StaticResource AppBarButtonStyle}">
+        <Setter Property="AutomationId" Value="SaveAppBarButton" />
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+        <Setter Property="Content" Value="" />
+    </Style>
+    <Style x:Key="DeleteAppBarButtonStyle" TargetType="ButtonBase" BasedOn="{StaticResource AppBarButtonStyle}">
+        <Setter Property="AutomationId" Value="DeleteAppBarButton" />
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+        <Setter Property="Content" Value="" />
+    </Style>
+    <Double x:Key="TitleSafeRight" Value="48" />
+    <Double x:Key="TitleSafeTop" Value="22" />
+    <Style x:Key="CompleteAppBarButtonStyle" TargetType="ButtonBase" BasedOn="{StaticResource AppBarButtonStyle}">
+        <Setter Property="AutomationId" Value="CompleteAppBarButton" />
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+        <Setter Property="Content" Value="" />
+    </Style>
+    <Thickness x:Key="TitleSafeSidesOnlyMargin" Value="24,0,48,0" />
+    <common:StringToVisibilityConverter x:Key="StringToVisibilityConverter" />
+    <common:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    <Style x:Key="Xbox-FocusedContentControlStyle" TargetType="ContentControl">
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <ControlTemplate.Template>
+                        <Border x:Name="HilightGrid" BorderBrush="{ThemeResource Xbox-FocusedContentControlStyleStaticBorderBrush}" BorderThickness="{StaticResource Xbox-DefaultTileBorderThickness}" Margin="-4" UseLayoutRounding="True">
+                            <Border.Child>
+                                <Border x:Name="InnerHighlightBorder"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{ThemeResource Xbox-FocusedContentControlStyleStaticBackgroundBrush}"
+                                    BorderThickness="{StaticResource Xbox-DefaultTileInnerBorderThickness}"
+                                    UseLayoutRounding="True"
+                                    Opacity="{ThemeResource Xbox-FocusInnerStrokeOpacity}" />
+                            </Border.Child>
+                        </Border>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Double x:Key="TitleSafeLeft" Value="24" />
+    <common:VisibilityToBooleanConverter x:Key="VisibilityToBooleanConverter" />
+    <Style x:Key="PersonPictureContentStyle" TargetType="ContentControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <ControlTemplate.Template>
+                        <peopleControls:PersonPicture Width="32" Height="32">
+                            <peopleControls:PersonPicture.TargetContact>
+                                <Binding Path="ContactSource" />
+                            </peopleControls:PersonPicture.TargetContact>
+                        </peopleControls:PersonPicture>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <StaticResource x:Key="Xbox-PersonalColorBrush" ResourceKey="SystemControlBackgroundAccentBrush" />
+    <Style x:Key="TurnTipStyle" TargetType="ContentControl">
+        <Setter Property="Margin" Value="12,0" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Background" Value="{ThemeResource ChromeBackgroundBrush}" />
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <DataTemplate.Template>
+                        <Grid MinWidth="32" Margin="0,8,0,4" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                            <Grid.RowDefinitions>
+                                <RowDefinition />
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <Border Row="0" Background="{ThemeResource SystemControlBackgroundAccentBrush}" BorderBrush="{ThemeResource SystemAltHighBrush}" BorderThickness="{ThemeResource TurnTipBorderThemeThickness}">
+                                    <Border.Child>
+                                        <TextBlock
+                                            Margin="4"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            TextWrapping="Wrap"
+                                            MaxLines="2"
+                                            Foreground="{ThemeResource SystemControlForegroundChromeWhiteBrush}"
+                                            Style="{StaticResource BodyTextBlockStyle}">
+                                            <TextBlock.Text>
+                                                <Binding />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Border.Child>
+                                </Border>
+                                <Polygon
+                                    Row="1"
+                                    Margin="{ThemeResource TurnTipTriangleThemeMargin}"
+                                    HorizontalAlignment="Right"
+                                    Fill="{ThemeResource SystemControlBackgroundAccentBrush}"
+                                    Points="0,0 8,8, 16,0"
+                                    RenderTransformOrigin="0.5,0.5"
+                                    Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" />
+                                <Line
+                                    Row="1"
+                                    Margin="{ThemeResource TurnTipTriangleThemeMargin}"
+                                    HorizontalAlignment="Right"
+                                    X1="0"
+                                    Y1="0"
+                                    X2="16"
+                                    Y2="0"
+                                    RenderTransformOrigin="0.5,0.5"
+                                    StrokeThickness="{ThemeResource TurnTipBorderThemeThickness}"
+                                    Stroke="{ThemeResource SystemControlBackgroundAccentBrush}" />
+                                <Polyline
+                                    Row="1"
+                                    Margin="{ThemeResource TurnTipTriangleThemeMargin}"
+                                    HorizontalAlignment="Right"
+                                    Points="0,0 8,8, 16,0"
+                                    RenderTransformOrigin="0.5,0.5"
+                                    StrokeThickness="{ThemeResource TurnTipBorderThemeThickness}"
+                                    Stroke="{ThemeResource SystemAltHighBrush}" />
+                            </Grid.Children>
+                        </Grid>
+                    </DataTemplate.Template>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Double x:Key="TitleSafeBottom" Value="66" />
+    <Thickness x:Key="TitleSafeMargin" Value="24,22,48,72" />
+    <Thickness x:Key="Xbox-DefaultTileInnerBorderThickness" Value="1.3" />
+    <SolidColorBrush x:Key="Xbox-BaseHighBrush" Color="{ThemeResource XboxClr-VideoSafeWhiteColor}" />
+    <SolidColorBrush x:Key="Xbox-AltMediumBrush" Color="{ThemeResource XboxClr-VideoSafeBlackColor}" Opacity="0.6" />
+    <SolidColorBrush x:Key="Xbox-FocusedContentControlStyleStaticBackgroundBrush" Color="{ThemeResource XboxClr-VideoSafeBlackColor}" />
+</ResourceDictionary>

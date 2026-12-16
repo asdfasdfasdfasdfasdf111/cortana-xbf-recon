@@ -1,0 +1,629 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:RemindersUI.Common"
+    xmlns:local="using:RemindersUI.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="RemindersUI.Views.ReminderItemPage">
+    <Page.DataContext>
+        <Binding Source="{StaticResource ViewModelLocator}" Path="ReminderItemPage" />
+    </Page.DataContext>
+    <Page.State>
+        <Binding Path="VisualState" />
+    </Page.State>
+    <Page.Resources>
+        <common:NullToVisibilityConverter x:Key="NullToCollapsedConverter" />
+        <DataTemplate x:Key="TimeTriggerEditorTemplate">
+            <DataTemplate.Template>
+                <StackPanel>
+                    <StackPanel.Children>
+                        <Button x:Name="DateButton"
+                            Margin="0,0,0,8"
+                            HorizontalAlignment="Left"
+                            BorderThickness="1"
+                            BorderBrush="{ThemeResource AccentDisabledBrush}"
+                            Background="#00FFFFFF">
+                            <Button.Name>
+                                <Binding Path="TriggerDate" />
+                            </Button.Name>
+                            <Button.Visibility>
+                                <Binding Path="IsDateFieldVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </Button.Visibility>
+                            <Button.Content>
+                                <Grid>
+                                    <Grid.Children>
+                                        <TextBlock Style="{StaticResource TitleTextBlockStyle}" TextWrapping="NoWrap">
+                                            <TextBlock.Text>
+                                                <Binding Path="TriggerDate" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Grid.Children>
+                                </Grid>
+                            </Button.Content>
+                        </Button>
+                        <Button x:Name="TimeButton"
+                            Margin="0,0,0,8"
+                            HorizontalAlignment="Left"
+                            BorderThickness="1"
+                            BorderBrush="{ThemeResource AccentDisabledBrush}"
+                            Background="#00FFFFFF">
+                            <Button.Name>
+                                <Binding Path="TriggerTime" />
+                            </Button.Name>
+                            <Button.Content>
+                                <Grid>
+                                    <Grid.Children>
+                                        <TextBlock Style="{StaticResource TitleTextBlockStyle}" TextWrapping="NoWrap">
+                                            <TextBlock.Text>
+                                                <Binding Path="TriggerTime" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Grid.Children>
+                                </Grid>
+                            </Button.Content>
+                        </Button>
+                        <ComboBox x:Name="RecurrenceComboBox"
+                            Margin="0,0,0,8"
+                            BorderBrush="{ThemeResource AccentDisabledBrush}"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource CortanaPickerComboBoxStyle}"
+                            DisplayMemberPath="DisplayName">
+                            <ComboBox.ItemsSource>
+                                <Binding Path="RecurrenceItems" />
+                            </ComboBox.ItemsSource>
+                            <ComboBox.SelectedIndex>
+                                <Binding Path="SelectedRecurrence" Mode="TwoWay" />
+                            </ComboBox.SelectedIndex>
+                            <ComboBox.Name>
+                                <Binding Path="RecurrenceAccessibleName" />
+                            </ComboBox.Name>
+                        </ComboBox>
+                    </StackPanel.Children>
+                </StackPanel>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="LinkAttachmentItemTemplate">
+            <DataTemplate.Template>
+                <HyperlinkButton>
+                    <HyperlinkButton.NavigateUri>
+                        <Binding Path="Uri" />
+                    </HyperlinkButton.NavigateUri>
+                    <HyperlinkButton.Content>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="30" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <TextBlock Column="0" Text="" FontFamily="Segoe MDL2 Assets" FontSize="18" />
+                                <TextBlock Column="1" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                    <TextBlock.Text>
+                                        <Binding Path="Title" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </Grid.Children>
+                        </Grid>
+                    </HyperlinkButton.Content>
+                </HyperlinkButton>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="EmptyAttachmentItemTemplate" />
+        <DataTemplate x:Key="FileAttachmentItemTemplate">
+            <DataTemplate.Template>
+                <Button Background="#00FFFFFF">
+                    <Button.Command>
+                        <Binding Path="OpenFileCommand" />
+                    </Button.Command>
+                    <Button.Content>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="30" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <TextBlock Column="0" Text="" FontFamily="Segoe MDL2 Assets" FontSize="18" />
+                                <TextBlock Column="1" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                    <TextBlock.Text>
+                                        <Binding Path="Title" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </Grid.Children>
+                        </Grid>
+                    </Button.Content>
+                </Button>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="InkNoteAttachmentItemTemplate">
+            <DataTemplate.Template>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <ProgressRing x:Name="ProgressRing" Row="0" HorizontalAlignment="Center" Margin="0,0,0,12">
+                            <ProgressRing.IsActive>
+                                <Binding Path="IsLoadingAttachment" />
+                            </ProgressRing.IsActive>
+                            <ProgressRing.Width>
+                                <Binding Path="PageWidth" />
+                            </ProgressRing.Width>
+                            <ProgressRing.Visibility>
+                                <Binding Path="IsLoadingAttachment" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </ProgressRing.Visibility>
+                        </ProgressRing>
+                        <Grid x:Name="inkItemGrid" Row="1" Width="500" HorizontalAlignment="Stretch">
+                            <Grid.Visibility>
+                                <Binding Path="IsLoadingAttachment" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                            </Grid.Visibility>
+                            <Grid.Resources>
+                                <ResourceDictionary>
+                                    <ResourceDictionary.ThemeDictionaries>
+                                        <ResourceDictionary x:Key="Default">
+                                            <SolidColorBrush x:Key="InkCanvasBackgroundBrush" Color="#FFEBEBEB" />
+                                        </ResourceDictionary>
+                                        <ResourceDictionary x:Key="Light">
+                                            <SolidColorBrush x:Key="InkCanvasBackgroundBrush" Color="#FFEBEBEB" />
+                                        </ResourceDictionary>
+                                        <ResourceDictionary x:Key="HighContrast">
+                                            <SolidColorBrush x:Key="InkCanvasBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                                        </ResourceDictionary>
+                                    </ResourceDictionary.ThemeDictionaries>
+                                </ResourceDictionary>
+                            </Grid.Resources>
+                            <Grid.Children>
+                                <Grid x:Name="InkCanvasContainer" Background="{ThemeResource InkCanvasBackgroundBrush}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                                    <Grid.Visibility>
+                                        <Binding Path="IsAttachmentValid" Converter="{StaticResource BooleanToVisibilityConverter}" FallbackValue="Collapsed" />
+                                    </Grid.Visibility>
+                                    <Grid.Children>
+                                        <InkCanvas x:Name="InkCanvas" HorizontalAlignment="Stretch" />
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                        <ListView x:Name="EntityList"
+                            Row="2"
+                            Background="#00FFFFFF"
+                            Padding="0"
+                            Margin="12,12,0,0"
+                            AllowDrop="False"
+                            IsDoubleTapEnabled="False"
+                            IsHoldingEnabled="False"
+                            IsActiveView="False"
+                            IsRightTapEnabled="False"
+                            IsSwipeEnabled="False"
+                            IsItemClickEnabled="False"
+                            VerticalScrollMode="Disabled"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Stretch"
+                            SelectionMode="None">
+                            <ListView.ItemsSource>
+                                <Binding Path="InkNoteEntities" />
+                            </ListView.ItemsSource>
+                            <ListView.Visibility>
+                                <Binding Path="IsLoadingAttachment" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                            </ListView.Visibility>
+                            <ListView.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Setter Property="Padding" Value="0" />
+                                    <Setter Property="Margin" Value="0,0,0,12" />
+                                    <Setter Property="Background" Value="#00FFFFFF" />
+                                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <DataTemplate.Template>
+                                        <Grid Background="#00FFFFFF" IsHitTestVisible="True">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <TextBox x:Name="EntityContent"
+                                                    VerticalAlignment="Center"
+                                                    HorizontalAlignment="Stretch"
+                                                    TextWrapping="Wrap"
+                                                    Foreground="{ThemeResource PrimaryForegroundBrush}"
+                                                    Style="{StaticResource CortanaTextBoxStyle}">
+                                                    <TextBox.InputScope>
+                                                        <Binding Path="EntityInputScope" />
+                                                    </TextBox.InputScope>
+                                                    <TextBox.Text>
+                                                        <Binding Path="EntityContent" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" />
+                                                    </TextBox.Text>
+                                                </TextBox>
+                                                <Button
+                                                    Column="1"
+                                                    Margin="0"
+                                                    Padding="0"
+                                                    BorderThickness="0"
+                                                    VerticalAlignment="Bottom"
+                                                    Width="48"
+                                                    Height="48"
+                                                    Background="#00FFFFFF">
+                                                    <Button.Command>
+                                                        <Binding Path="ActionCommand" />
+                                                    </Button.Command>
+                                                    <Button.Content>
+                                                        <TextBlock
+                                                            FontFamily="Segoe MDL2 Assets"
+                                                            Foreground="{ThemeResource PrimaryForegroundBrush}"
+                                                            FontSize="18"
+                                                            TextAlignment="Center"
+                                                            VerticalAlignment="Center"
+                                                            HorizontalAlignment="Center">
+                                                            <TextBlock.Text>
+                                                                <Binding Path="EntityActionIcon" />
+                                                            </TextBlock.Text>
+                                                        </TextBlock>
+                                                    </Button.Content>
+                                                </Button>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </DataTemplate.Template>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Grid.Children>
+                </Grid>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="EmptyTriggerEditorTemplate" />
+        <DataTemplate x:Key="LocationTriggerEditorTemplate">
+            <DataTemplate.Template>
+                <StackPanel>
+                    <StackPanel.Children>
+                        <Button x:Name="LocationButton"
+                            Margin="0,0,0,8"
+                            HorizontalAlignment="Left"
+                            BorderThickness="1"
+                            BorderBrush="{ThemeResource AccentDisabledBrush}"
+                            Background="#00FFFFFF">
+                            <Button.Name>
+                                <Binding Path="LocationDisplayText" />
+                            </Button.Name>
+                            <Button.Content>
+                                <Grid>
+                                    <Grid.Children>
+                                        <TextBlock Style="{StaticResource TitleTextBlockStyle}" TextWrapping="Wrap">
+                                            <TextBlock.Text>
+                                                <Binding Path="LocationDisplayText" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Grid.Children>
+                                </Grid>
+                            </Button.Content>
+                        </Button>
+                        <ComboBox x:Name="LocationRecurrenceComboBox"
+                            Margin="0,0,0,8"
+                            HorizontalAlignment="Left"
+                            BorderThickness="1"
+                            BorderBrush="{ThemeResource AccentDisabledBrush}"
+                            DisplayMemberPath="DisplayName">
+                            <ComboBox.ItemsSource>
+                                <Binding Path="RecurrenceItems" />
+                            </ComboBox.ItemsSource>
+                            <ComboBox.SelectedIndex>
+                                <Binding Path="SelectedRecurrence" Mode="TwoWay" />
+                            </ComboBox.SelectedIndex>
+                            <ComboBox.Name>
+                                <Binding Path="RecurrenceAccessibleName" />
+                            </ComboBox.Name>
+                        </ComboBox>
+                    </StackPanel.Children>
+                </StackPanel>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="ContactTriggerEditorTemplate">
+            <DataTemplate.Template>
+                <StackPanel>
+                    <StackPanel.Children>
+                        <TextBlock x:Name="TriggerPromptTextBlock" x:Uid="/RemindersUIResources/ReminderEditor_ContactTrigger_PromptText"
+                            Margin="0,0,0,8"
+                            Padding="4"
+                            VerticalAlignment="Bottom"
+                            TextWrapping="Wrap"
+                            Foreground="{ThemeResource PrimaryForegroundBrush}"
+                            Style="{StaticResource TitleTextBlockStyle}" />
+                        <Button x:Name="ContactButton"
+                            Margin="0,0,0,8"
+                            HorizontalAlignment="Left"
+                            BorderThickness="1"
+                            BorderBrush="{ThemeResource AccentDisabledBrush}"
+                            Background="#00FFFFFF">
+                            <Button.Name>
+                                <Binding Path="ContactName" />
+                            </Button.Name>
+                            <Button.Content>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <ContentControl
+                                            Style="{StaticResource PersonPictureContentStyle}"
+                                            Column="0"
+                                            Width="32"
+                                            Height="32"
+                                            VerticalAlignment="Center" />
+                                        <TextBlock Column="1" Style="{StaticResource TitleTextBlockStyle}" Margin="12,0,0,0" TextWrapping="NoWrap">
+                                            <TextBlock.Text>
+                                                <Binding Path="ContactName" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Grid.Children>
+                                </Grid>
+                            </Button.Content>
+                        </Button>
+                    </StackPanel.Children>
+                </StackPanel>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <Style x:Key="EntityTextBoxStyle" TargetType="TextBox">
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="{ThemeResource AccentDisabledBrush}" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+        <local:ReminderTriggerEditorTemplateSelector x:Key="ReminderTriggerEditorTemplateSelector" TimeTemplate="{StaticResource TimeTriggerEditorTemplate}" LocationTemplate="{StaticResource LocationTriggerEditorTemplate}" ContactTemplate="{StaticResource ContactTriggerEditorTemplate}" />
+        <local:ReminderAttachmentTemplateSelector x:Key="ReminderAttachmentTemplateSelector" LinkAttachmentItemTemplate="{StaticResource LinkAttachmentItemTemplate}" FileAttachmentItemTemplate="{StaticResource FileAttachmentItemTemplate}" InkNoteAttachmentItemTemplate="{StaticResource InkNoteAttachmentItemTemplate}" />
+    </Page.Resources>
+    <Page.Content>
+        <Grid>
+            <Grid.Children>
+                <Grid x:Name="Default_Content">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <ProgressBar x:Name="ProgressBar" IsIndeterminate="True" IsTabStop="False" Row="0" VerticalAlignment="Top">
+                            <ProgressBar.Visibility>
+                                <Binding Path="IsSavingReminder" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </ProgressBar.Visibility>
+                        </ProgressBar>
+                        <ScrollViewer Row="0" VerticalScrollBarVisibility="Auto">
+                            <ScrollViewer.Content>
+                                <Grid Margin="0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <Grid Margin="12,0" Row="0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <Grid.Children>
+                                                <TextBlock x:Uid="/RemindersUIResources/RemindersItem_Title"
+                                                    Row="0"
+                                                    Foreground="{ThemeResource SecondaryForegroundBrush}"
+                                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                                    TextWrapping="NoWrap"
+                                                    FontFamily="Global User Interface"
+                                                    Margin="0,28,0,11" />
+                                            </Grid.Children>
+                                        </Grid>
+                                        <Grid Margin="0" Row="1">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <Grid.Children>
+                                                <Border x:Name="AttachmentPlaceholder" Row="0" Margin="0">
+                                                    <Border.Visibility>
+                                                        <Binding Path="HasAttachment" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                    </Border.Visibility>
+                                                    <Border.Child>
+                                                        <Grid>
+                                                            <Grid.Children>
+                                                                <ContentControl x:Name="ReminderAttachment" ContentTemplateSelector="{StaticResource ReminderAttachmentTemplateSelector}">
+                                                                    <ContentControl.Content>
+                                                                        <Binding Path="AttachmentViewModel" />
+                                                                    </ContentControl.Content>
+                                                                </ContentControl>
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                    </Border.Child>
+                                                </Border>
+                                            </Grid.Children>
+                                        </Grid>
+                                        <Grid Margin="12,0" Row="2">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="*" />
+                                            </Grid.RowDefinitions>
+                                            <Grid.Children>
+                                                <Grid x:Name="TitleRootElement">
+                                                    <Grid.Visibility>
+                                                        <Binding Path="HasInkAttachment" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                                                    </Grid.Visibility>
+                                                    <Grid.Children>
+                                                        <TextBlock x:Name="TitleTextBlock" VerticalAlignment="Bottom" TextWrapping="Wrap" Foreground="{ThemeResource PrimaryForegroundBrush}" Style="{StaticResource TitleTextBlockStyle}">
+                                                            <TextBlock.Visibility>
+                                                                <Binding Path="IsReminderEditingEnabled" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                                                            </TextBlock.Visibility>
+                                                            <TextBlock.Text>
+                                                                <Binding Path="Title" />
+                                                            </TextBlock.Text>
+                                                        </TextBlock>
+                                                        <TextBox x:Name="TitleTextBox"
+                                                            VerticalAlignment="Bottom"
+                                                            Margin="0,0,0,8"
+                                                            TextWrapping="Wrap"
+                                                            Style="{StaticResource CortanaTextBoxStyle}"
+                                                            BorderBrush="{ThemeResource AccentDisabledBrush}">
+                                                            <TextBox.Visibility>
+                                                                <Binding Path="IsReminderEditingEnabled" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                            </TextBox.Visibility>
+                                                            <TextBox.Text>
+                                                                <Binding Path="Title" Mode="TwoWay" />
+                                                            </TextBox.Text>
+                                                        </TextBox>
+                                                    </Grid.Children>
+                                                </Grid>
+                                                <Border
+                                                    Row="1"
+                                                    Margin="0,0,0,8"
+                                                    Padding="4"
+                                                    BorderThickness="1"
+                                                    HorizontalAlignment="Left"
+                                                    BorderBrush="{ThemeResource AccentDisabledBrush}">
+                                                    <Border.Visibility>
+                                                        <Binding Path="IsReminderEditingEnabled" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                                                    </Border.Visibility>
+                                                    <Border.Child>
+                                                        <TextBlock x:Name="TriggerTextBlock" VerticalAlignment="Bottom" TextWrapping="Wrap" Foreground="{ThemeResource PrimaryForegroundBrush}" Style="{StaticResource TitleTextBlockStyle}">
+                                                            <TextBlock.Text>
+                                                                <Binding Path="TriggerDisplayText" />
+                                                            </TextBlock.Text>
+                                                        </TextBlock>
+                                                    </Border.Child>
+                                                </Border>
+                                                <Grid Row="1" Margin="0,0,0,8" Padding="0,0,4,4" HorizontalAlignment="Left">
+                                                    <Grid.Visibility>
+                                                        <Binding Path="IsReminderEditingEnabled" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                    </Grid.Visibility>
+                                                    <Grid.Children>
+                                                        <ContentControl x:Name="TriggerEditor" ContentTemplateSelector="{StaticResource ReminderTriggerEditorTemplateSelector}">
+                                                            <ContentControl.Content>
+                                                                <Binding Path="TriggerEditorViewModel" />
+                                                            </ContentControl.Content>
+                                                        </ContentControl>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </Grid.Children>
+                                </Grid>
+                            </ScrollViewer.Content>
+                        </ScrollViewer>
+                        <TextBlock x:Name="ErrorMessageTextBlock"
+                            Row="1"
+                            VerticalAlignment="Bottom"
+                            TextWrapping="Wrap"
+                            Margin="12,28,12,0"
+                            Foreground="{ThemeResource AccentHighBrush}"
+                            Style="{StaticResource BodyTextBlockStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="ErrorDisplayText" />
+                            </TextBlock.Text>
+                            <TextBlock.Visibility>
+                                <Binding Path="ErrorDisplayText" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <CommandBar Row="2">
+                            <CommandBar.PrimaryCommands>
+                                <AppBarButton x:Name="DeleteButton" x:Uid="/RemindersUIResources/RemindersHome_AppBar_Delete" Icon="Delete" Label="$delete">
+                                    <AppBarButton.Command>
+                                        <Binding Path="DeleteCommand" />
+                                    </AppBarButton.Command>
+                                </AppBarButton>
+                                <AppBarButton x:Name="SaveButton" x:Uid="/RemindersUIResources/RemindersHome_AppBar_Save" Icon="Save" Label="$save">
+                                    <AppBarButton.Command>
+                                        <Binding Path="SaveCommand" />
+                                    </AppBarButton.Command>
+                                    <AppBarButton.Visibility>
+                                        <Binding Path="IsReminderEditingEnabled" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </AppBarButton.Visibility>
+                                </AppBarButton>
+                            </CommandBar.PrimaryCommands>
+                            <CommandBar.SecondaryCommands>
+                                <AppBarButton x:Name="CompleteButton" x:Uid="/RemindersUIResources/RemindersHome_AppBar_Complete" Icon="Accept" Label="$complete">
+                                    <AppBarButton.Command>
+                                        <Binding Path="CompleteCommand" />
+                                    </AppBarButton.Command>
+                                </AppBarButton>
+                                <AppBarButton Label="debug info">
+                                    <AppBarButton.Command>
+                                        <Binding Path="ShowDebugInfoCommand" />
+                                    </AppBarButton.Command>
+                                    <AppBarButton.Visibility>
+                                        <Binding Path="IsShowDebugInfoEnabled" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </AppBarButton.Visibility>
+                                </AppBarButton>
+                            </CommandBar.SecondaryCommands>
+                        </CommandBar>
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="FullPageEditor_Content" Visibility="Collapsed" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <Grid.Children>
+                        <ContentControl VerticalContentAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                            <ContentControl.Content>
+                                <Binding Path="TriggerEditorViewModel" />
+                            </ContentControl.Content>
+                            <ContentControl.ContentTemplateSelector>
+                                <local:ReminderTriggerEditorTemplateSelector>
+                                    <local:ReminderTriggerEditorTemplateSelector.LocationTemplate>
+                                        <DataTemplate>
+                                            <DataTemplate.Template>
+                                                <local:LocationTriggerEditor>
+                                                    <local:LocationTriggerEditor.DataContext>
+                                                        <Binding Path="LocationEditorViewModel" />
+                                                    </local:LocationTriggerEditor.DataContext>
+                                                </local:LocationTriggerEditor>
+                                            </DataTemplate.Template>
+                                        </DataTemplate>
+                                    </local:ReminderTriggerEditorTemplateSelector.LocationTemplate>
+                                </local:ReminderTriggerEditorTemplateSelector>
+                            </ContentControl.ContentTemplateSelector>
+                        </ContentControl>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Default">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="Default_Content">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="FullPageEditor_Content">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="FullPageEditor">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="Default_Content">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="FullPageEditor_Content">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+        </Grid>
+    </Page.Content>
+</Page>

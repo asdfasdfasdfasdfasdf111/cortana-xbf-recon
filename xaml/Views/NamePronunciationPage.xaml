@@ -1,0 +1,240 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Cortana.UI"
+    xmlns:common="using:Cortana.UI.Common"
+    xmlns:views="using:Cortana.UI.Views"
+    x:Class="Cortana.UI.Views.NamePronunciationPage">
+    <Page.Resources>
+        <common:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <common:BooleanToColorConverter x:Key="BooleanToColorConverter" TrueColorBrush="{ThemeResource AccentHighBrush}" FalseColorBrush="{ThemeResource ButtonForegroundThemeBrush}" />
+    </Page.Resources>
+    <Page.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <TextBlock
+                    Row="0"
+                    Style="{StaticResource BaseTextBlockStyle}"
+                    FontWeight="Normal"
+                    FontSize="20"
+                    Foreground="{ThemeResource AccentHighBrush}"
+                    TextWrapping="Wrap"
+                    Margin="12,0">
+                    <TextBlock.Text>
+                        <Binding Path="Message" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBox x:Name="InputTextBox" x:Uid="NamePronunciationControl_InputTextBox"
+                    Row="1"
+                    Margin="12,28,12,0"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Top"
+                    MaxLength="128"
+                    IsSpellCheckEnabled="False">
+                    <TextBox.Text>
+                        <Binding Path="InputText" Mode="TwoWay" />
+                    </TextBox.Text>
+                    <TextBox.Visibility>
+                        <Binding Path="HasInputTextBox" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBox.Visibility>
+                </TextBox>
+                <CheckBox x:Uid="/Resources/JpnNamePronunciation_CallMeWithSanCheckBox"
+                    Row="1"
+                    FontWeight="Normal"
+                    FontSize="20"
+                    Foreground="{ThemeResource AccentHighBrush}"
+                    Margin="12,80,12,0"
+                    VerticalAlignment="Top">
+                    <CheckBox.IsChecked>
+                        <Binding Path="ToggleSwitchChecked" Mode="TwoWay" />
+                    </CheckBox.IsChecked>
+                    <CheckBox.Visibility>
+                        <Binding Path="HasToggleSwitch" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </CheckBox.Visibility>
+                </CheckBox>
+                <StackPanel>
+                    <StackPanel.Children>
+                        <HyperlinkButton
+                            Row="1"
+                            Margin="12,48,12,0"
+                            Padding="0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            FontWeight="Normal"
+                            FontFamily="Segoe UI Symbol"
+                            FontSize="20">
+                            <HyperlinkButton.Command>
+                                <Binding Path="PronunciationAttempt1Command" />
+                            </HyperlinkButton.Command>
+                            <HyperlinkButton.Visibility>
+                                <Binding Path="HasPronunciationAttempt1" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </HyperlinkButton.Visibility>
+                            <HyperlinkButton.Content>
+                                <TextBlock TextWrapping="Wrap" Margin="0">
+                                    <TextBlock.Foreground>
+                                        <Binding Path="IsPronunciationAttempt1Selected" Converter="{StaticResource BooleanToColorConverter}" />
+                                    </TextBlock.Foreground>
+                                    <TextBlock.Inlines>
+                                        <Run>
+                                            <Run.Text>
+                                                <Binding Path="PronunciationAttempt1Text" />
+                                            </Run.Text>
+                                        </Run>
+                                    </TextBlock.Inlines>
+                                </TextBlock>
+                            </HyperlinkButton.Content>
+                        </HyperlinkButton>
+                        <HyperlinkButton
+                            Row="1"
+                            Margin="12,32,12,0"
+                            Padding="0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            FontWeight="Normal"
+                            FontFamily="Segoe UI Symbol"
+                            FontSize="20">
+                            <HyperlinkButton.Command>
+                                <Binding Path="PronunciationAttempt2Command" />
+                            </HyperlinkButton.Command>
+                            <HyperlinkButton.Visibility>
+                                <Binding Path="HasPronunciationAttempt2" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </HyperlinkButton.Visibility>
+                            <HyperlinkButton.Content>
+                                <TextBlock TextWrapping="Wrap" Margin="0">
+                                    <TextBlock.Foreground>
+                                        <Binding Path="IsPronunciationAttempt2Selected" Converter="{StaticResource BooleanToColorConverter}" />
+                                    </TextBlock.Foreground>
+                                    <TextBlock.Inlines>
+                                        <Run>
+                                            <Run.Text>
+                                                <Binding Path="PronunciationAttempt2Text" />
+                                            </Run.Text>
+                                        </Run>
+                                    </TextBlock.Inlines>
+                                </TextBlock>
+                            </HyperlinkButton.Content>
+                        </HyperlinkButton>
+                        <HyperlinkButton
+                            Row="1"
+                            Margin="12,32,12,0"
+                            Padding="0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            FontWeight="Normal"
+                            FontFamily="Segoe UI Symbol"
+                            FontSize="20">
+                            <HyperlinkButton.Command>
+                                <Binding Path="PronunciationAttempt3Command" />
+                            </HyperlinkButton.Command>
+                            <HyperlinkButton.Visibility>
+                                <Binding Path="HasPronunciationAttempt3" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </HyperlinkButton.Visibility>
+                            <HyperlinkButton.Content>
+                                <TextBlock TextWrapping="Wrap" Margin="0">
+                                    <TextBlock.Foreground>
+                                        <Binding Path="IsPronunciationAttempt3Selected" Converter="{StaticResource BooleanToColorConverter}" />
+                                    </TextBlock.Foreground>
+                                    <TextBlock.Inlines>
+                                        <Run>
+                                            <Run.Text>
+                                                <Binding Path="PronunciationAttempt3Text" />
+                                            </Run.Text>
+                                        </Run>
+                                    </TextBlock.Inlines>
+                                </TextBlock>
+                            </HyperlinkButton.Content>
+                        </HyperlinkButton>
+                    </StackPanel.Children>
+                </StackPanel>
+                <Grid Row="2" Margin="5,5,5,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <Button
+                            Column="0"
+                            Background="#33000000"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Bottom"
+                            Margin="2,0,2,4">
+                            <Button.Command>
+                                <Binding Path="SecondaryButtonCommand" />
+                            </Button.Command>
+                            <Button.Content>
+                                <Binding Path="SecondaryButtonText" />
+                            </Button.Content>
+                            <Button.Visibility>
+                                <Binding Path="HasSecondaryButton" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </Button.Visibility>
+                        </Button>
+                        <Button
+                            Column="1"
+                            Background="{ThemeResource SystemControlBackgroundAccentBrush}"
+                            Foreground="{ThemeResource SystemControlForegroundChromeWhiteBrush}"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Bottom"
+                            Margin="2,0,2,4">
+                            <Button.Command>
+                                <Binding Path="PrimaryButtonCommand" />
+                            </Button.Command>
+                            <Button.Content>
+                                <Binding Path="PrimaryButtonText" />
+                            </Button.Content>
+                            <Button.Visibility>
+                                <Binding Path="HasPrimaryButton" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </Button.Visibility>
+                            <Button.Opacity>
+                                <Binding Path="PrimaryButtonOpacity" />
+                            </Button.Opacity>
+                        </Button>
+                        <Grid
+                            Column="1"
+                            MinWidth="32"
+                            Margin="8"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom">
+                            <Grid.Visibility>
+                                <Binding Path="HasBubbleTip" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </Grid.Visibility>
+                            <Grid.RowDefinitions>
+                                <RowDefinition />
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <Grid Background="{ThemeResource SystemControlBackgroundAccentBrush}">
+                                    <Grid.Children>
+                                        <TextBlock
+                                            Margin="4"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Foreground="{ThemeResource SystemControlForegroundChromeWhiteBrush}"
+                                            Style="{StaticResource BodyTextBlockStyle}"
+                                            TextWrapping="Wrap">
+                                            <TextBlock.Text>
+                                                <Binding Path="BubbleTipText" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Grid.Children>
+                                </Grid>
+                                <Polygon
+                                    Row="1"
+                                    Margin="0,0,4,0"
+                                    HorizontalAlignment="Right"
+                                    Fill="{ThemeResource AccentHighBrush}"
+                                    Points="0,0 8,5 16,0"
+                                    RenderTransformOrigin="0.5,0.5"
+                                    Stroke="{ThemeResource AccentHighBrush}" />
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

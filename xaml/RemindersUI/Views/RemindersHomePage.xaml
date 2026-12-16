@@ -1,0 +1,735 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:RemindersUI.Views"
+    x:Class="RemindersUI.Views.RemindersHomePage"
+    IsTabStop="False">
+    <Page.DataContext>
+        <Binding Source="{StaticResource ViewModelLocator}" Path="RemindersHomePage" />
+    </Page.DataContext>
+    <Page.Resources>
+        <CollectionViewSource x:Name="RemindersViewSource" x:Key="RemindersViewSource">
+            <CollectionViewSource.Source>
+                <Binding Path="Reminders" />
+            </CollectionViewSource.Source>
+        </CollectionViewSource>
+        <CollectionViewSource x:Name="TimeBasedRemindersViewSource" x:Key="TimeBasedRemindersViewSource">
+            <CollectionViewSource.Source>
+                <Binding Path="TimeBasedReminders" />
+            </CollectionViewSource.Source>
+        </CollectionViewSource>
+        <ControlTemplate x:Key="AttachmentItemTemplate" TargetType="ContentControl">
+            <ControlTemplate.Template>
+                <StackPanel Margin="12,0,0,0" Opacity="0.6">
+                    <StackPanel.Children>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <FontIcon
+                                    Column="0"
+                                    Margin="0,5,0,0"
+                                    FontSize="12"
+                                    FontFamily="Segoe MDL2 Assets"
+                                    Glyph=""
+                                    VerticalAlignment="Top" />
+                                <TextBlock
+                                    Column="1"
+                                    Text="{TemplateBinding Content}"
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    MaxLines="3"
+                                    VerticalAlignment="Top"
+                                    Margin="8,0,0,0" />
+                            </Grid.Children>
+                        </Grid>
+                    </StackPanel.Children>
+                </StackPanel>
+            </ControlTemplate.Template>
+        </ControlTemplate>
+        <CollectionViewSource x:Name="LocationBasedRemindersViewSource" x:Key="LocationBasedRemindersViewSource">
+            <CollectionViewSource.Source>
+                <Binding Path="LocationBasedReminders" />
+            </CollectionViewSource.Source>
+        </CollectionViewSource>
+        <DataTemplate x:Key="LocationBasedReminderItemTemplate">
+            <DataTemplate.Template>
+                <Grid Height="NaN">
+                    <Grid.AttachedFlyout>
+                        <MenuFlyout>
+                            <MenuFlyout.Items>
+                                <MenuFlyoutItem x:Uid="/RemindersUIResources/ReminderContextMenu_Complete" Text="$complete" CommandParameter="1">
+                                    <MenuFlyoutItem.Command>
+                                        <Binding Path="CompleteCommand" />
+                                    </MenuFlyoutItem.Command>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Uid="/RemindersUIResources/ReminderContextMenu_Delete" Text="$delete" CommandParameter="1">
+                                    <MenuFlyoutItem.Command>
+                                        <Binding Path="DeleteCommand" />
+                                    </MenuFlyoutItem.Command>
+                                </MenuFlyoutItem>
+                            </MenuFlyout.Items>
+                        </MenuFlyout>
+                    </Grid.AttachedFlyout>
+                    <Grid.Children>
+                        <Grid x:Name="ReminderField">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <FontIcon
+                                    Row="0"
+                                    RowSpan="2"
+                                    Column="0"
+                                    Margin="0,4,0,0"
+                                    FontSize="32"
+                                    FontFamily="{StaticResource SymbolFontFamily}"
+                                    VerticalAlignment="Top"
+                                    Glyph="">
+                                    <FontIcon.Visibility>
+                                        <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </FontIcon.Visibility>
+                                </FontIcon>
+                                <Grid Row="0" RowSpan="2" Column="0" VerticalAlignment="Top">
+                                    <Grid.Visibility>
+                                        <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                                    </Grid.Visibility>
+                                    <Grid.Children>
+                                        <Ellipse Width="32" Height="32" Margin="0" Fill="{ThemeResource AccentHighBrush}" />
+                                        <TextBlock
+                                            FontFamily="{StaticResource SymbolFontFamily}"
+                                            Text=""
+                                            FontSize="18"
+                                            Foreground="#FFFFFFFF"
+                                            TextAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center" />
+                                    </Grid.Children>
+                                </Grid>
+                                <TextBlock
+                                    Row="0"
+                                    Column="1"
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    MaxLines="3"
+                                    VerticalAlignment="Top"
+                                    Margin="12,0,0,0">
+                                    <TextBlock.Text>
+                                        <Binding Path="Title" />
+                                    </TextBlock.Text>
+                                    <TextBlock.Visibility>
+                                        <Binding Path="IsInkNoteImageShown" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                                    </TextBlock.Visibility>
+                                </TextBlock>
+                                <Grid x:Name="InkNoteImageContainer" Row="0" Column="1" Background="#FFEBEBEB" Margin="12,0,0,0">
+                                    <Grid.Visibility>
+                                        <Binding Path="IsInkNoteImageShown" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </Grid.Visibility>
+                                    <Grid.Children>
+                                        <ContentControl Template="{StaticResource InkNoteAttachmentItemTemplate}">
+                                            <ContentControl.Content>
+                                                <Binding Path="InkNoteImage" />
+                                            </ContentControl.Content>
+                                        </ContentControl>
+                                    </Grid.Children>
+                                </Grid>
+                                <TextBlock
+                                    Row="1"
+                                    Column="1"
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    Foreground="{ThemeResource SystemBaseMediumBrush}"
+                                    TextWrapping="Wrap"
+                                    MaxLines="3"
+                                    Margin="12,0,0,0"
+                                    VerticalAlignment="Top">
+                                    <TextBlock.Text>
+                                        <Binding Path="TriggerDisplayText" />
+                                    </TextBlock.Text>
+                                    <TextBlock.Visibility>
+                                        <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </TextBlock.Visibility>
+                                </TextBlock>
+                                <TextBlock
+                                    Row="1"
+                                    Column="1"
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    Foreground="{ThemeResource SystemBaseMediumBrush}"
+                                    MaxLines="2"
+                                    Margin="12,0,0,0"
+                                    VerticalAlignment="Top">
+                                    <TextBlock.Visibility>
+                                        <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                                    </TextBlock.Visibility>
+                                    <TextBlock.Inlines>
+                                        <Run x:Uid="/RemindersUIResources/RemindersHome_Error_AttentionRequired" Foreground="{ThemeResource AccentHighBrush}" />
+                                        <Verbatim Value=" " />
+                                        <Run>
+                                            <Run.Text>
+                                                <Binding Path="TriggerDisplayText" />
+                                            </Run.Text>
+                                        </Run>
+                                    </TextBlock.Inlines>
+                                </TextBlock>
+                                <Grid Row="2" Column="1">
+                                    <Grid.Visibility>
+                                        <Binding Path="HasNonInkNoteAttachment" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </Grid.Visibility>
+                                    <Grid.Children>
+                                        <ContentControl Template="{StaticResource AttachmentItemTemplate}">
+                                            <ContentControl.Content>
+                                                <Binding Path="AttachmentTitle" />
+                                            </ContentControl.Content>
+                                        </ContentControl>
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <CollectionViewSource x:Name="PeopleBasedRemindersViewSource" x:Key="PeopleBasedRemindersViewSource">
+            <CollectionViewSource.Source>
+                <Binding Path="PeopleBasedReminders" />
+            </CollectionViewSource.Source>
+        </CollectionViewSource>
+        <ControlTemplate x:Key="InkNoteAttachmentItemTemplate" TargetType="ContentControl">
+            <ControlTemplate.Template>
+                <Grid Background="#00FFFFFF" Margin="10">
+                    <Grid.Children>
+                        <Image x:Name="InkNote" Source="{TemplateBinding Content}" Height="92" />
+                    </Grid.Children>
+                </Grid>
+            </ControlTemplate.Template>
+        </ControlTemplate>
+        <DataTemplate x:Key="TimeBasedReminderItemTemplate">
+            <DataTemplate.Template>
+                <Grid Height="NaN">
+                    <Grid.AttachedFlyout>
+                        <MenuFlyout>
+                            <MenuFlyout.Items>
+                                <MenuFlyoutItem x:Uid="/RemindersUIResources/ReminderContextMenu_Complete" Text="$complete" CommandParameter="1">
+                                    <MenuFlyoutItem.Command>
+                                        <Binding Path="CompleteCommand" />
+                                    </MenuFlyoutItem.Command>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Uid="/RemindersUIResources/ReminderContextMenu_Delete" Text="$delete" CommandParameter="1">
+                                    <MenuFlyoutItem.Command>
+                                        <Binding Path="DeleteCommand" />
+                                    </MenuFlyoutItem.Command>
+                                </MenuFlyoutItem>
+                            </MenuFlyout.Items>
+                        </MenuFlyout>
+                    </Grid.AttachedFlyout>
+                    <Grid.Children>
+                        <Grid x:Name="ReminderField">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <FontIcon
+                                    Row="0"
+                                    RowSpan="2"
+                                    Column="0"
+                                    Margin="0,4,0,0"
+                                    FontSize="32"
+                                    FontFamily="{StaticResource SymbolFontFamily}"
+                                    VerticalAlignment="Top"
+                                    Glyph="">
+                                    <FontIcon.Visibility>
+                                        <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </FontIcon.Visibility>
+                                </FontIcon>
+                                <Grid Row="0" RowSpan="2" Column="0" VerticalAlignment="Top">
+                                    <Grid.Visibility>
+                                        <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                                    </Grid.Visibility>
+                                    <Grid.Children>
+                                        <Ellipse Width="32" Height="32" Margin="0" Fill="{ThemeResource AccentHighBrush}" />
+                                        <TextBlock
+                                            FontFamily="{StaticResource SymbolFontFamily}"
+                                            Text=""
+                                            FontSize="18"
+                                            Foreground="#FFFFFFFF"
+                                            TextAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center" />
+                                    </Grid.Children>
+                                </Grid>
+                                <TextBlock
+                                    Row="0"
+                                    Column="1"
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    MaxLines="3"
+                                    VerticalAlignment="Top"
+                                    Margin="12,0,0,0">
+                                    <TextBlock.Text>
+                                        <Binding Path="Title" />
+                                    </TextBlock.Text>
+                                    <TextBlock.Visibility>
+                                        <Binding Path="IsInkNoteImageShown" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                                    </TextBlock.Visibility>
+                                </TextBlock>
+                                <Grid x:Name="InkNoteImageContainer" Row="0" Column="1" Background="#FFEBEBEB" Margin="12,0,0,0">
+                                    <Grid.Visibility>
+                                        <Binding Path="IsInkNoteImageShown" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </Grid.Visibility>
+                                    <Grid.Children>
+                                        <ContentControl Template="{StaticResource InkNoteAttachmentItemTemplate}">
+                                            <ContentControl.Content>
+                                                <Binding Path="InkNoteImage" />
+                                            </ContentControl.Content>
+                                        </ContentControl>
+                                    </Grid.Children>
+                                </Grid>
+                                <TextBlock
+                                    Row="1"
+                                    Column="1"
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    Foreground="{ThemeResource SystemBaseMediumBrush}"
+                                    MaxLines="3"
+                                    Margin="12,0,0,0"
+                                    VerticalAlignment="Top">
+                                    <TextBlock.Text>
+                                        <Binding Path="TriggerDisplayText" />
+                                    </TextBlock.Text>
+                                    <TextBlock.Visibility>
+                                        <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </TextBlock.Visibility>
+                                </TextBlock>
+                                <TextBlock
+                                    Row="1"
+                                    Column="1"
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    Foreground="{ThemeResource SystemBaseMediumBrush}"
+                                    MaxLines="2"
+                                    Margin="12,0,0,0"
+                                    VerticalAlignment="Top">
+                                    <TextBlock.Visibility>
+                                        <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                                    </TextBlock.Visibility>
+                                    <TextBlock.Inlines>
+                                        <Run x:Uid="/RemindersUIResources/RemindersHome_Error_AttentionRequired" Foreground="{ThemeResource AccentHighBrush}" />
+                                        <Verbatim Value=" " />
+                                        <Run>
+                                            <Run.Text>
+                                                <Binding Path="TriggerDisplayText" />
+                                            </Run.Text>
+                                        </Run>
+                                    </TextBlock.Inlines>
+                                </TextBlock>
+                                <Grid Row="2" Column="1">
+                                    <Grid.Visibility>
+                                        <Binding Path="HasNonInkNoteAttachment" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </Grid.Visibility>
+                                    <Grid.Children>
+                                        <ContentControl Template="{StaticResource AttachmentItemTemplate}">
+                                            <ContentControl.Content>
+                                                <Binding Path="AttachmentTitle" />
+                                            </ContentControl.Content>
+                                        </ContentControl>
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="PersonBasedReminderItemTemplate">
+            <DataTemplate.Template>
+                <Grid Height="NaN">
+                    <Grid.AttachedFlyout>
+                        <MenuFlyout>
+                            <MenuFlyout.Items>
+                                <MenuFlyoutItem x:Uid="/RemindersUIResources/ReminderContextMenu_Complete" Text="$complete" CommandParameter="1">
+                                    <MenuFlyoutItem.Command>
+                                        <Binding Path="CompleteCommand" />
+                                    </MenuFlyoutItem.Command>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Uid="/RemindersUIResources/ReminderContextMenu_Delete" Text="$delete" CommandParameter="1">
+                                    <MenuFlyoutItem.Command>
+                                        <Binding Path="DeleteCommand" />
+                                    </MenuFlyoutItem.Command>
+                                </MenuFlyoutItem>
+                            </MenuFlyout.Items>
+                        </MenuFlyout>
+                    </Grid.AttachedFlyout>
+                    <Grid.Children>
+                        <Grid x:Name="ReminderField">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <ContentControl
+                                    Style="{StaticResource PersonPictureContentStyle}"
+                                    Row="0"
+                                    RowSpan="2"
+                                    Column="0"
+                                    Width="32"
+                                    Height="32"
+                                    Margin="0,4,0,0"
+                                    VerticalAlignment="Top">
+                                    <ContentControl.Visibility>
+                                        <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </ContentControl.Visibility>
+                                </ContentControl>
+                                <Grid Row="0" RowSpan="2" Column="0" VerticalAlignment="Top">
+                                    <Grid.Visibility>
+                                        <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                                    </Grid.Visibility>
+                                    <Grid.Children>
+                                        <Ellipse Width="32" Height="32" Margin="0" Fill="{ThemeResource AccentHighBrush}" />
+                                        <TextBlock
+                                            FontFamily="{StaticResource SymbolFontFamily}"
+                                            Text=""
+                                            FontSize="18"
+                                            Foreground="#FFFFFFFF"
+                                            TextAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center" />
+                                    </Grid.Children>
+                                </Grid>
+                                <TextBlock
+                                    Row="0"
+                                    Column="1"
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    MaxLines="3"
+                                    VerticalAlignment="Top"
+                                    Margin="12,0,0,0">
+                                    <TextBlock.Text>
+                                        <Binding Path="Title" />
+                                    </TextBlock.Text>
+                                    <TextBlock.Visibility>
+                                        <Binding Path="IsInkNoteImageShown" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                                    </TextBlock.Visibility>
+                                </TextBlock>
+                                <Grid x:Name="InkNoteImageContainer" Row="0" Column="1" Background="#FFEBEBEB" Margin="12,0,0,0">
+                                    <Grid.Visibility>
+                                        <Binding Path="IsInkNoteImageShown" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </Grid.Visibility>
+                                    <Grid.Children>
+                                        <ContentControl Template="{StaticResource InkNoteAttachmentItemTemplate}">
+                                            <ContentControl.Content>
+                                                <Binding Path="InkNoteImage" />
+                                            </ContentControl.Content>
+                                        </ContentControl>
+                                    </Grid.Children>
+                                </Grid>
+                                <TextBlock
+                                    Row="1"
+                                    Column="1"
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    Foreground="{ThemeResource SystemBaseMediumBrush}"
+                                    MaxLines="3"
+                                    Margin="12,0,0,0"
+                                    VerticalAlignment="Top">
+                                    <TextBlock.Text>
+                                        <Binding Path="TriggerDisplayText" />
+                                    </TextBlock.Text>
+                                    <TextBlock.Visibility>
+                                        <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </TextBlock.Visibility>
+                                </TextBlock>
+                                <TextBlock
+                                    Row="1"
+                                    Column="1"
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap"
+                                    Foreground="{ThemeResource SystemBaseMediumBrush}"
+                                    MaxLines="2"
+                                    Margin="12,0,0,0"
+                                    VerticalAlignment="Top">
+                                    <TextBlock.Visibility>
+                                        <Binding Path="IsTriggerValid" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                                    </TextBlock.Visibility>
+                                    <TextBlock.Inlines>
+                                        <Run x:Uid="/RemindersUIResources/RemindersHome_Error_AttentionRequired" Foreground="{ThemeResource AccentHighBrush}" />
+                                        <Verbatim Value=" " />
+                                        <Run>
+                                            <Run.Text>
+                                                <Binding Path="TriggerDisplayText" />
+                                            </Run.Text>
+                                        </Run>
+                                    </TextBlock.Inlines>
+                                </TextBlock>
+                                <Grid Row="2" Column="1">
+                                    <Grid.Visibility>
+                                        <Binding Path="HasNonInkNoteAttachment" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </Grid.Visibility>
+                                    <Grid.Children>
+                                        <ContentControl Template="{StaticResource AttachmentItemTemplate}">
+                                            <ContentControl.Content>
+                                                <Binding Path="AttachmentTitle" />
+                                            </ContentControl.Content>
+                                        </ContentControl>
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <local:ReminderItemTemplateSelector x:Key="ReminderItemTemplateSelector" LocationBasedReminderItemTemplate="{StaticResource LocationBasedReminderItemTemplate}" TimeBasedReminderItemTemplate="{StaticResource TimeBasedReminderItemTemplate}" PersonBasedReminderItemTemplate="{StaticResource PersonBasedReminderItemTemplate}" />
+        <Style x:Key="RemindersListItemStyle" TargetType="ListViewItem">
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Padding" Value="12,11,12,13" />
+            <Setter Property="AutomationId" Value="ReminderItem" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style x:Key="RemindersListStyle" TargetType="ListView">
+            <Setter Property="ItemContainerStyle" Value="{StaticResource RemindersListItemStyle}" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+        <Style x:Key="RemindersPivotItemStyle" TargetType="PivotItem">
+            <Setter Property="Margin" Value="0" />
+        </Style>
+        <Style x:Key="RemindersPivotStyle" TargetType="Pivot">
+            <Setter Property="ItemContainerStyle" Value="{StaticResource RemindersPivotItemStyle}" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+        </Style>
+    </Page.Resources>
+    <Page.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <ProgressBar x:Name="ProgressBar" IsIndeterminate="True" IsTabStop="False" Row="0" VerticalAlignment="Top">
+                    <ProgressBar.Visibility>
+                        <Binding Path="IsLoadingReminders" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </ProgressBar.Visibility>
+                </ProgressBar>
+                <Pivot x:Name="pivotReminders" x:Uid="/RemindersUIResources/RemindersHome_HomePivot" Row="0" Style="{StaticResource RemindersPivotStyle}" AutomationId="RemindersHomePivot">
+                    <Pivot.Items>
+                        <PivotItem x:Name="PivotAll" x:Uid="/RemindersUIResources/RemindersHome_Pivot_All" Margin="0">
+                            <PivotItem.Content>
+                                <Grid>
+                                    <Grid.Children>
+                                        <ListView x:Name="AllRemindersList"
+                                            ItemTemplateSelector="{StaticResource ReminderItemTemplateSelector}"
+                                            Style="{StaticResource RemindersListStyle}"
+                                            Name="All Reminders List"
+                                            AutomationId="AllRemindersList"
+                                            IsItemClickEnabled="True">
+                                            <ListView.ItemsSource>
+                                                <Binding Source="{StaticResource RemindersViewSource}" />
+                                            </ListView.ItemsSource>
+                                            <ListView.SelectionMode>
+                                                <Binding Path="IsMultiSelectionMode" Converter="{StaticResource BooleanToSelectionModeConverter}" />
+                                            </ListView.SelectionMode>
+                                        </ListView>
+                                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" Margin="12,11,12,0">
+                                            <TextBlock.Text>
+                                                <Binding Path="EmptyListText" />
+                                            </TextBlock.Text>
+                                            <TextBlock.Visibility>
+                                                <Binding Path="IsRemindersListEmpty" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                            </TextBlock.Visibility>
+                                        </TextBlock>
+                                    </Grid.Children>
+                                </Grid>
+                            </PivotItem.Content>
+                        </PivotItem>
+                        <PivotItem x:Name="PivotTime" x:Uid="/RemindersUIResources/RemindersHome_Pivot_Time">
+                            <PivotItem.Content>
+                                <Grid>
+                                    <Grid.Children>
+                                        <ListView x:Name="TimeRemindersList"
+                                            ItemTemplateSelector="{StaticResource ReminderItemTemplateSelector}"
+                                            Style="{StaticResource RemindersListStyle}"
+                                            Name="Time Reminders List"
+                                            AutomationId="TimeRemindersList"
+                                            IsItemClickEnabled="True">
+                                            <ListView.ItemsSource>
+                                                <Binding Source="{StaticResource TimeBasedRemindersViewSource}" />
+                                            </ListView.ItemsSource>
+                                            <ListView.SelectionMode>
+                                                <Binding Path="IsMultiSelectionMode" Converter="{StaticResource BooleanToSelectionModeConverter}" />
+                                            </ListView.SelectionMode>
+                                            <ListView.ItemContainerTransitions>
+                                                <TransitionCollection>
+                                                    <AddDeleteThemeTransition />
+                                                    <ContentThemeTransition />
+                                                    <ReorderThemeTransition />
+                                                </TransitionCollection>
+                                            </ListView.ItemContainerTransitions>
+                                        </ListView>
+                                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Foreground="{ThemeResource PrimaryForegroundBrush}" TextWrapping="Wrap" Margin="12,11,12,0">
+                                            <TextBlock.Text>
+                                                <Binding Path="EmptyListText" />
+                                            </TextBlock.Text>
+                                            <TextBlock.Visibility>
+                                                <Binding Path="IsTimeBasedRemindersListEmpty" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                            </TextBlock.Visibility>
+                                        </TextBlock>
+                                    </Grid.Children>
+                                </Grid>
+                            </PivotItem.Content>
+                        </PivotItem>
+                        <PivotItem x:Name="PivotPlace" x:Uid="/RemindersUIResources/RemindersHome_Pivot_Place">
+                            <PivotItem.Content>
+                                <Grid>
+                                    <Grid.Children>
+                                        <ListView x:Name="LocationRemindersList"
+                                            ItemTemplateSelector="{StaticResource ReminderItemTemplateSelector}"
+                                            Style="{StaticResource RemindersListStyle}"
+                                            Name="Place Reminders List"
+                                            AutomationId="PlaceRemindersList"
+                                            IsItemClickEnabled="True">
+                                            <ListView.ItemsSource>
+                                                <Binding Source="{StaticResource LocationBasedRemindersViewSource}" />
+                                            </ListView.ItemsSource>
+                                            <ListView.SelectionMode>
+                                                <Binding Path="IsMultiSelectionMode" Converter="{StaticResource BooleanToSelectionModeConverter}" />
+                                            </ListView.SelectionMode>
+                                            <ListView.ItemContainerTransitions>
+                                                <TransitionCollection>
+                                                    <AddDeleteThemeTransition />
+                                                    <ContentThemeTransition />
+                                                    <ReorderThemeTransition />
+                                                </TransitionCollection>
+                                            </ListView.ItemContainerTransitions>
+                                        </ListView>
+                                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Foreground="{ThemeResource PrimaryForegroundBrush}" TextWrapping="Wrap" Margin="12,11,12,0">
+                                            <TextBlock.Text>
+                                                <Binding Path="EmptyListText" />
+                                            </TextBlock.Text>
+                                            <TextBlock.Visibility>
+                                                <Binding Path="IsLocationBasedRemindersListEmpty" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                            </TextBlock.Visibility>
+                                        </TextBlock>
+                                    </Grid.Children>
+                                </Grid>
+                            </PivotItem.Content>
+                        </PivotItem>
+                        <PivotItem x:Name="PivotPeople" x:Uid="/RemindersUIResources/RemindersHome_Pivot_Person">
+                            <PivotItem.Content>
+                                <Grid>
+                                    <Grid.Children>
+                                        <ListView x:Name="PeopleRemindersList"
+                                            ItemTemplateSelector="{StaticResource ReminderItemTemplateSelector}"
+                                            Style="{StaticResource RemindersListStyle}"
+                                            Name="People Reminders List"
+                                            AutomationId="PeopleRemindersList"
+                                            IsItemClickEnabled="True">
+                                            <ListView.ItemsSource>
+                                                <Binding Source="{StaticResource PeopleBasedRemindersViewSource}" />
+                                            </ListView.ItemsSource>
+                                            <ListView.SelectionMode>
+                                                <Binding Path="IsMultiSelectionMode" Converter="{StaticResource BooleanToSelectionModeConverter}" />
+                                            </ListView.SelectionMode>
+                                            <ListView.ItemContainerTransitions>
+                                                <TransitionCollection>
+                                                    <AddDeleteThemeTransition />
+                                                    <ContentThemeTransition />
+                                                    <ReorderThemeTransition />
+                                                </TransitionCollection>
+                                            </ListView.ItemContainerTransitions>
+                                        </ListView>
+                                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Foreground="{ThemeResource PrimaryForegroundBrush}" TextWrapping="Wrap" Margin="12,11,12,0">
+                                            <TextBlock.Text>
+                                                <Binding Path="EmptyListText" />
+                                            </TextBlock.Text>
+                                            <TextBlock.Visibility>
+                                                <Binding Path="IsPeopleBasedRemindersListEmpty" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                            </TextBlock.Visibility>
+                                        </TextBlock>
+                                    </Grid.Children>
+                                </Grid>
+                            </PivotItem.Content>
+                        </PivotItem>
+                    </Pivot.Items>
+                </Pivot>
+                <CommandBar Row="1">
+                    <CommandBar.Visibility>
+                        <Binding Path="IsMultiSelectionMode" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </CommandBar.Visibility>
+                    <CommandBar.PrimaryCommands>
+                        <AppBarButton x:Uid="/RemindersUIResources/RemindersHome_AppBar_ClearSelection" Icon="ClearSelection" Label="$cancel">
+                            <AppBarButton.Command>
+                                <Binding Path="MultiSelectOffCommand" />
+                            </AppBarButton.Command>
+                        </AppBarButton>
+                        <AppBarButton x:Uid="/RemindersUIResources/RemindersHome_AppBar_Complete" Icon="Accept" Label="$complete">
+                            <AppBarButton.Command>
+                                <Binding Path="CompleteCommand" />
+                            </AppBarButton.Command>
+                        </AppBarButton>
+                        <AppBarButton x:Uid="/RemindersUIResources/RemindersHome_AppBar_Delete" Icon="Delete" Label="$delete">
+                            <AppBarButton.Command>
+                                <Binding Path="DeleteCommand" />
+                            </AppBarButton.Command>
+                        </AppBarButton>
+                    </CommandBar.PrimaryCommands>
+                </CommandBar>
+                <CommandBar Row="1">
+                    <CommandBar.Visibility>
+                        <Binding Path="IsMultiSelectionMode" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                    </CommandBar.Visibility>
+                    <CommandBar.PrimaryCommands>
+                        <AppBarButton x:Uid="/RemindersUIResources/RemindersHome_AppBar_Select" Icon="AllApps" Label="$select">
+                            <AppBarButton.Command>
+                                <Binding Path="MultiSelectOnCommand" />
+                            </AppBarButton.Command>
+                        </AppBarButton>
+                        <AppBarButton x:Uid="/RemindersUIResources/RemindersHome_AppBar_AddInk">
+                            <AppBarButton.Command>
+                                <Binding Path="AddInkReminderCommand" />
+                            </AppBarButton.Command>
+                            <AppBarButton.Visibility>
+                                <Binding Path="IsInkReminderEnabled" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </AppBarButton.Visibility>
+                            <AppBarButton.Content>
+                                <FontIcon Glyph="" FontFamily="Segoe MDL2 Assets" FontSize="24" />
+                            </AppBarButton.Content>
+                        </AppBarButton>
+                        <AppBarButton x:Uid="/RemindersUIResources/RemindersHome_AppBar_Add" Icon="Add" Label="$add">
+                            <AppBarButton.Command>
+                                <Binding Path="AddReminderCommand" />
+                            </AppBarButton.Command>
+                        </AppBarButton>
+                    </CommandBar.PrimaryCommands>
+                    <CommandBar.SecondaryCommands>
+                        <AppBarButton x:Uid="/RemindersUIResources/RemindersHome_AppBar_History" Label="$history">
+                            <AppBarButton.Command>
+                                <Binding Path="ShowHistoryCommand" />
+                            </AppBarButton.Command>
+                        </AppBarButton>
+                    </CommandBar.SecondaryCommands>
+                </CommandBar>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

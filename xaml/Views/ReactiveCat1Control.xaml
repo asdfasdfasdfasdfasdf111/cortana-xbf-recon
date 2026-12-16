@@ -1,0 +1,1381 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:Cortana.UI.Common"
+    xmlns:local="using:Cortana.UI.Views"
+    xmlns:peopleControls="using:Microsoft.People.Controls"
+    xmlns:placesControls="using:Cortana.UI.Places.CustomControls"
+    x:Class="Cortana.UI.Views.ReactiveCat1Control"
+    IsTabStop="False">
+    <UserControl.State>
+        <Binding Path="VisualState" />
+    </UserControl.State>
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ReactiveCat1/GuiFormTimePickerFlyout.xaml" />
+                <ResourceDictionary Source="ReactiveCat1/GuiFormDatePickerFlyout.xaml" />
+                <ResourceDictionary Source="../PersonPicture/Themes/Generic.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <common:BooleanToColorConverter x:Key="BooleanToContactPickerBorderConverter" TrueColorBrush="#00FFFFFF" FalseColorBrush="{ThemeResource CortanaPickerButtonBorderBrush}" />
+            <local:ButtonOnClickEnabledToIsEnabledConverter x:Key="ButtonOnClickEnabledToIsEnabledConverter" />
+            <common:UndefinedToVisibilityConverter x:Key="UndefinedToCollapsedConverter" />
+            <common:NullToVisibilityConverter x:Key="NullToCollapsedConverter" />
+            <DataTemplate x:Key="ListInlineImageTextSubtextItemTemplate">
+                <DataTemplate.Template>
+                    <Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Template="{StaticResource EmptyButtonTemplate}">
+                        <Button.DataContext>
+                            <Binding />
+                        </Button.DataContext>
+                        <Button.Name>
+                            <Binding Path="AccessibleName" />
+                        </Button.Name>
+                        <Button.Content>
+                            <Grid MinHeight="160" Margin="0,12" HorizontalAlignment="Stretch">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.Children>
+                                    <TextBlock Row="0" Foreground="{ThemeResource PrimaryForegroundBrush}" Style="{ThemeResource TitleTextBlockStyle}">
+                                        <TextBlock.Text>
+                                            <Binding Path="Text.Content" />
+                                        </TextBlock.Text>
+                                        <TextBlock.Visibility>
+                                            <Binding Path="Text.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                    <Rectangle x:Name="LoadedImage" Row="1" Margin="0,12" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                        <Rectangle.Width>
+                                            <Binding Path="Image.ImageAspect" Converter="{StaticResource ImageAspectEnumToDimensionsConverter}" ConverterParameter="Width" />
+                                        </Rectangle.Width>
+                                        <Rectangle.Height>
+                                            <Binding Path="Image.ImageAspect" Converter="{StaticResource ImageAspectEnumToDimensionsConverter}" ConverterParameter="Height" />
+                                        </Rectangle.Height>
+                                        <Rectangle.Fill>
+                                            <ImageBrush>
+                                                <ImageBrush.ImageSource>
+                                                    <Binding Path="Image.ImageUri" />
+                                                </ImageBrush.ImageSource>
+                                            </ImageBrush>
+                                        </Rectangle.Fill>
+                                    </Rectangle>
+                                    <peopleControls:PersonPicture x:Name="PersonPicture"
+                                        Row="1"
+                                        Width="32"
+                                        Height="32"
+                                        Margin="0,12"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Top"
+                                        Visibility="Collapsed" />
+                                    <TextBlock Row="2" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                        <TextBlock.Text>
+                                            <Binding Path="Subtext.Content" />
+                                        </TextBlock.Text>
+                                        <TextBlock.Visibility>
+                                            <Binding Path="Subtext.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                    <TextBlock Row="3" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                        <TextBlock.Text>
+                                            <Binding Path="SubtextLine2.Content" />
+                                        </TextBlock.Text>
+                                        <TextBlock.Visibility>
+                                            <Binding Path="SubtextLine2.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                    <TextBlock Row="4" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                        <TextBlock.Text>
+                                            <Binding Path="SubtextLine3.Content" />
+                                        </TextBlock.Text>
+                                        <TextBlock.Visibility>
+                                            <Binding Path="SubtextLine3.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                </Grid.Children>
+                            </Grid>
+                        </Button.Content>
+                    </Button>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <common:BooleanToTextWrappingConverter x:Key="BooleanToTextWrappingConverter" />
+            <common:TextSizeNameToTextSizeValueConverter x:Key="TextSizeNameToTextSizeValueConverter" />
+            <local:ImageAspectEnumToDimensionsConverter x:Key="ImageAspectEnumToDimensionsConverter" />
+            <common:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+            <DataTemplate x:Key="DatePickerFlyoutItemTemplate">
+                <DataTemplate.Template>
+                    <local:GuiFormDatePickerFlyout />
+                </DataTemplate.Template>
+            </DataTemplate>
+            <local:ImageTypeToGlyphConverter x:Key="ImageTypeToGlyphConverter" />
+            <local:CheckBoxOnClickToIsEnabledConverter x:Key="CheckBoxOnClickToIsEnabledConverter" />
+            <local:ReactiveCat1ItemTemplateSelector x:Key="PanelIconItemTemplateSelector" LabelTemplate="{StaticResource LabelItemTemplate_VAStyled}" />
+            <DataTemplate x:Key="SpacerItemTemplate_VAStyled">
+                <DataTemplate.Template>
+                    <Border Height="4" />
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="LabelItemTemplate_WithStroke">
+                <DataTemplate.Template>
+                    <Grid x:Name="Container" HorizontalAlignment="Stretch" VerticalAlignment="Bottom">
+                        <Grid.DataContext>
+                            <Binding />
+                        </Grid.DataContext>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="4" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <TextBlock Column="0" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource CaptionTextBlockStyle}">
+                                <TextBlock.Text>
+                                    <Binding Path="Text.Content" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                            <Button Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Template="{StaticResource EmptyButtonTemplate}">
+                                <Button.Name>
+                                    <Binding Path="Text.Content" />
+                                </Button.Name>
+                                <Button.Visibility>
+                                    <Binding Path="Text.OnClick" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                </Button.Visibility>
+                            </Button>
+                            <Rectangle
+                                Column="2"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Center"
+                                Fill="{ThemeResource SecondaryForegroundBrush}"
+                                Height="1" />
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <local:SpacerConverter x:Key="SpacerConverter" />
+            <local:ContactPickerOrientationConverter x:Key="ContactPickerOrientationConverter" />
+            <DataTemplate x:Key="PanelIconItemTemplate">
+                <DataTemplate.Template>
+                    <ItemsControl ItemTemplateSelector="{StaticResource PanelIconItemTemplateSelector}">
+                        <ItemsControl.ItemsSource>
+                            <Binding Path="NearSide" />
+                        </ItemsControl.ItemsSource>
+                    </ItemsControl>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <local:ImageTypeToFontFamilyConverter x:Key="ImageTypeToFontFamilyConverter" />
+            <DataTemplate x:Key="ListTextItemTemplate">
+                <DataTemplate.Template>
+                    <Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Template="{StaticResource EmptyButtonTemplate}">
+                        <Button.DataContext>
+                            <Binding />
+                        </Button.DataContext>
+                        <Button.Name>
+                            <Binding Path="AccessibleName" />
+                        </Button.Name>
+                        <Button.Content>
+                            <Grid MinHeight="32" Margin="0,6" HorizontalAlignment="Stretch">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition />
+                                </Grid.RowDefinitions>
+                                <Grid.Children>
+                                    <TextBlock Row="0" Foreground="{ThemeResource PrimaryForegroundBrush}" Style="{StaticResource TitleTextBlockStyle}">
+                                        <TextBlock.Text>
+                                            <Binding Path="Text.Content" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </Grid.Children>
+                            </Grid>
+                        </Button.Content>
+                    </Button>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <local:PropertySetVectorConverter x:Key="PropertySetVectorConverter" />
+            <ControlTemplate x:Key="EmptyButtonTemplate" TargetType="Button">
+                <ControlTemplate.Template>
+                    <Grid Background="#00FFFFFF">
+                        <Grid.Children>
+                            <ContentPresenter />
+                        </Grid.Children>
+                    </Grid>
+                </ControlTemplate.Template>
+            </ControlTemplate>
+            <DataTemplate x:Key="CheckBoxItemTemplate">
+                <DataTemplate.Template>
+                    <Grid HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Grid.DataContext>
+                            <Binding />
+                        </Grid.DataContext>
+                        <Grid.Children>
+                            <CheckBox>
+                                <CheckBox.Content>
+                                    <Binding Path="Label" />
+                                </CheckBox.Content>
+                                <CheckBox.IsChecked>
+                                    <Binding Path="Checked" />
+                                </CheckBox.IsChecked>
+                                <CheckBox.IsEnabled>
+                                    <Binding Path="OnClick" Converter="{StaticResource CheckBoxOnClickToIsEnabledConverter}" FallbackValue="False" />
+                                </CheckBox.IsEnabled>
+                            </CheckBox>
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="ContactPickerItemTemplate">
+                <DataTemplate.Template>
+                    <Button Style="{ThemeResource CortanaPickerButtonStyle}">
+                        <Button.DataContext>
+                            <Binding />
+                        </Button.DataContext>
+                        <Button.BorderBrush>
+                            <Binding Path="ShowAddContactButton" Converter="{StaticResource BooleanToContactPickerBorderConverter}" />
+                        </Button.BorderBrush>
+                        <Button.Name>
+                            <Binding Path="AccessibleName" />
+                        </Button.Name>
+                        <Button.Content>
+                            <placesControls:WrapPanel VerticalContentAlignment="Top">
+                                <placesControls:WrapPanel.Orientation>
+                                    <Binding Path="PickerOrientation" Converter="{StaticResource ContactPickerOrientationConverter}" FallbackValue="Vertical" />
+                                </placesControls:WrapPanel.Orientation>
+                                <placesControls:WrapPanel.Children>
+                                    <TextBlock
+                                        Foreground="{ThemeResource PrimaryForegroundBrush}"
+                                        Style="{StaticResource BodyTextBlockStyle}"
+                                        TextWrapping="NoWrap"
+                                        VerticalAlignment="Top"
+                                        Margin="0,6,12,8">
+                                        <TextBlock.Text>
+                                            <Binding Path="Label" />
+                                        </TextBlock.Text>
+                                        <TextBlock.Visibility>
+                                            <Binding Path="Label" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                        </TextBlock.Visibility>
+                                    </TextBlock>
+                                    <ItemsControl x:Name="ContactPickerItemsControl" Row="1" HorizontalAlignment="Left" IsTabStop="False">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <ItemsPanelTemplate.Template>
+                                                    <StackPanel>
+                                                        <StackPanel.Orientation>
+                                                            <Binding Path="PickerOrientation" Converter="{StaticResource ContactPickerOrientationConverter}" FallbackValue="Vertical" />
+                                                        </StackPanel.Orientation>
+                                                    </StackPanel>
+                                                </ItemsPanelTemplate.Template>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <DataTemplate.Template>
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.Children>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <StackPanel.Children>
+                                                                    <peopleControls:PersonPicture x:Name="PersonPicture"
+                                                                        Column="0"
+                                                                        Width="32"
+                                                                        Height="32"
+                                                                        Margin="0,0,12,0"
+                                                                        Padding="0,20,0,0"
+                                                                        VerticalAlignment="Top"
+                                                                        HorizontalAlignment="Left">
+                                                                        <peopleControls:PersonPicture.Visibility>
+                                                                            <Binding Path="ContactId" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                                        </peopleControls:PersonPicture.Visibility>
+                                                                    </peopleControls:PersonPicture>
+                                                                    <StackPanel Column="1" Margin="0" VerticalAlignment="Top">
+                                                                        <StackPanel.Visibility>
+                                                                            <Binding Path="NameField.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                                        </StackPanel.Visibility>
+                                                                        <StackPanel.Children>
+                                                                            <TextBlock Foreground="{ThemeResource SystemBaseHighBrush}" Style="{StaticResource TitleTextBlockStyle}" TextWrapping="NoWrap">
+                                                                                <TextBlock.Text>
+                                                                                    <Binding Path="NameField.Content" />
+                                                                                </TextBlock.Text>
+                                                                            </TextBlock>
+                                                                            <TextBlock Foreground="{ThemeResource SystemBaseMediumBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap" Margin="0,0,0,12">
+                                                                                <TextBlock.Text>
+                                                                                    <Binding Path="SubtextField.Content" />
+                                                                                </TextBlock.Text>
+                                                                                <TextBlock.Visibility>
+                                                                                    <Binding Path="SubtextField.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                                                </TextBlock.Visibility>
+                                                                            </TextBlock>
+                                                                        </StackPanel.Children>
+                                                                    </StackPanel>
+                                                                </StackPanel.Children>
+                                                            </StackPanel>
+                                                        </Grid.Children>
+                                                    </Grid>
+                                                </DataTemplate.Template>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <Grid x:Name="MoreButtonGrid"
+                                        Width="32"
+                                        Height="32"
+                                        Margin="0,6,0,0"
+                                        VerticalAlignment="Top"
+                                        HorizontalAlignment="Left">
+                                        <Grid.Children>
+                                            <Ellipse
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Width="32"
+                                                Height="32"
+                                                Fill="{ThemeResource ReactiveComboBoxBackgroundBrush}" />
+                                            <FontIcon
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Glyph=""
+                                                FontFamily="Segoe MDL2 Assets"
+                                                Width="24"
+                                                Height="24" />
+                                        </Grid.Children>
+                                    </Grid>
+                                    <Grid Width="32" Height="32" VerticalAlignment="Top" HorizontalAlignment="Left">
+                                        <Grid.Visibility>
+                                            <Binding Path="ShowAddContactButton" Converter="{StaticResource BooleanToVisibilityConverter}" FallbackValue="Collapsed" />
+                                        </Grid.Visibility>
+                                        <Grid.Children>
+                                            <Ellipse
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Width="32"
+                                                Height="32"
+                                                Fill="{ThemeResource CortanaButtonAccentBrush}" />
+                                            <FontIcon
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Glyph=""
+                                                FontFamily="Segoe MDL2 Assets"
+                                                Width="24"
+                                                Height="24" />
+                                        </Grid.Children>
+                                    </Grid>
+                                </placesControls:WrapPanel.Children>
+                            </placesControls:WrapPanel>
+                        </Button.Content>
+                    </Button>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="EditBoxItemTemplate">
+                <DataTemplate.Template>
+                    <Grid HorizontalAlignment="Left" Margin="0,8,8,0">
+                        <Grid.DataContext>
+                            <Binding />
+                        </Grid.DataContext>
+                        <Grid.Children>
+                            <TextBox Margin="0" Style="{StaticResource CortanaTextBoxStyle}">
+                                <TextBox.Text>
+                                    <Binding Path="Content" />
+                                </TextBox.Text>
+                                <TextBox.Name>
+                                    <Binding Path="PlaceholderText" />
+                                </TextBox.Name>
+                                <TextBox.PlaceholderText>
+                                    <Binding Path="PlaceholderText" />
+                                </TextBox.PlaceholderText>
+                                <TextBox.TextWrapping>
+                                    <Binding Path="WordWrap" Converter="{StaticResource BooleanToTextWrappingConverter}" />
+                                </TextBox.TextWrapping>
+                                <TextBox.MaxLength>
+                                    <Binding Path="MaxLength" />
+                                </TextBox.MaxLength>
+                            </TextBox>
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="EmptyTemplate" />
+            <DataTemplate x:Key="ErrorInfoItemTemplate">
+                <DataTemplate.Template>
+                    <TextBlock HorizontalAlignment="Left" Style="{StaticResource TitleTextBlockStyle}" TextWrapping="Wrap">
+                        <TextBlock.Foreground>
+                            <Binding Path="CortanaAccentBrush" Source="{StaticResource ColorHelpers}" />
+                        </TextBlock.Foreground>
+                        <TextBlock.Text>
+                            <Binding Path="Message" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="RollupHeaderItemTemplate">
+                <DataTemplate.Template>
+                    <Button VerticalAlignment="Stretch" Style="{ThemeResource RollupHeaderItemTemplateButtonStyle}">
+                        <Button.DataContext>
+                            <Binding />
+                        </Button.DataContext>
+                        <Button.Name>
+                            <Binding Path="AccessibleName" />
+                        </Button.Name>
+                        <Button.Content>
+                            <Grid HorizontalAlignment="Stretch" MinHeight="52">
+                                <Grid.Children>
+                                    <StackPanel Orientation="Vertical">
+                                        <StackPanel.Children>
+                                            <TextBlock Margin="0,0,0,12" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource CaptionTextBlockStyle}">
+                                                <TextBlock.Text>
+                                                    <Binding Path="Header" />
+                                                </TextBlock.Text>
+                                                <TextBlock.Visibility>
+                                                    <Binding Path="Header" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                </TextBlock.Visibility>
+                                            </TextBlock>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.Children>
+                                                    <FontIcon
+                                                        Column="0"
+                                                        VerticalAlignment="Top"
+                                                        Width="32"
+                                                        Height="32"
+                                                        Margin="0,6,12,6"
+                                                        Foreground="{ThemeResource SystemBaseHighBrush}">
+                                                        <FontIcon.FontFamily>
+                                                            <Binding Path="ImageType" Converter="{StaticResource ImageTypeToFontFamilyConverter}" FallbackValue="{StaticResource CortanaFontFamily}" />
+                                                        </FontIcon.FontFamily>
+                                                        <FontIcon.Glyph>
+                                                            <Binding Path="ImageType" Converter="{StaticResource ImageTypeToGlyphConverter}" />
+                                                        </FontIcon.Glyph>
+                                                        <FontIcon.Visibility>
+                                                            <Binding Path="ImageType" Converter="{StaticResource UndefinedToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                        </FontIcon.Visibility>
+                                                    </FontIcon>
+                                                    <Grid Column="1" Margin="0,3,0,6" VerticalAlignment="Top">
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition />
+                                                            <RowDefinition />
+                                                            <RowDefinition />
+                                                        </Grid.RowDefinitions>
+                                                        <Grid.Children>
+                                                            <TextBlock
+                                                                Row="0"
+                                                                FontSize="24"
+                                                                FontWeight="SemiLight"
+                                                                Foreground="{ThemeResource SystemBaseHighBrush}"
+                                                                MaxLines="3"
+                                                                TextWrapping="Wrap">
+                                                                <TextBlock.Text>
+                                                                    <Binding Path="SubHeader" />
+                                                                </TextBlock.Text>
+                                                                <TextBlock.Visibility>
+                                                                    <Binding Path="SubHeader" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                                </TextBlock.Visibility>
+                                                            </TextBlock>
+                                                            <TextBlock
+                                                                Row="1"
+                                                                FontSize="24"
+                                                                FontWeight="SemiLight"
+                                                                Foreground="{ThemeResource SystemBaseHighBrush}"
+                                                                TextWrapping="Wrap">
+                                                                <TextBlock.Text>
+                                                                    <Binding Path="SubHeaderText" />
+                                                                </TextBlock.Text>
+                                                                <TextBlock.Visibility>
+                                                                    <Binding Path="SubHeaderText" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                                </TextBlock.Visibility>
+                                                            </TextBlock>
+                                                            <ItemsControl Row="2" IsTabStop="False">
+                                                                <ItemsControl.ItemsSource>
+                                                                    <Binding Path="SubHeaderList" />
+                                                                </ItemsControl.ItemsSource>
+                                                                <ItemsControl.ItemTemplate>
+                                                                    <DataTemplate>
+                                                                        <DataTemplate.Template>
+                                                                            <TextBlock Foreground="{ThemeResource SystemBaseMediumBrush}" MaxLines="3" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                                                                <TextBlock.Text>
+                                                                                    <Binding />
+                                                                                </TextBlock.Text>
+                                                                            </TextBlock>
+                                                                        </DataTemplate.Template>
+                                                                    </DataTemplate>
+                                                                </ItemsControl.ItemTemplate>
+                                                            </ItemsControl>
+                                                        </Grid.Children>
+                                                    </Grid>
+                                                </Grid.Children>
+                                            </Grid>
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                </Grid.Children>
+                            </Grid>
+                        </Button.Content>
+                    </Button>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="LabelItemTemplate">
+                <DataTemplate.Template>
+                    <Grid HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                        <Grid.DataContext>
+                            <Binding />
+                        </Grid.DataContext>
+                        <Grid.Children>
+                            <TextBlock Foreground="{ThemeResource PrimaryForegroundBrush}" Style="{StaticResource TitleTextBlockStyle}" Margin="0,13,8,0">
+                                <TextBlock.Text>
+                                    <Binding Path="Text.Content" />
+                                </TextBlock.Text>
+                                <TextBlock.FontSize>
+                                    <Binding Path="Text.Size" Converter="{StaticResource TextSizeNameToTextSizeValueConverter}" />
+                                </TextBlock.FontSize>
+                            </TextBlock>
+                            <Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Template="{StaticResource EmptyButtonTemplate}">
+                                <Button.Name>
+                                    <Binding Path="Text.Content" />
+                                </Button.Name>
+                                <Button.Visibility>
+                                    <Binding Path="Text.OnClick" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                </Button.Visibility>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="LabelItemTemplate_Light">
+                <DataTemplate.Template>
+                    <Grid HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                        <Grid.DataContext>
+                            <Binding />
+                        </Grid.DataContext>
+                        <Grid.Children>
+                            <TextBlock Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}">
+                                <TextBlock.Text>
+                                    <Binding Path="Text.Content" />
+                                </TextBlock.Text>
+                            </TextBlock>
+                            <Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Template="{StaticResource EmptyButtonTemplate}">
+                                <Button.Name>
+                                    <Binding Path="Text.Content" />
+                                </Button.Name>
+                                <Button.Visibility>
+                                    <Binding Path="Text.OnClick" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                </Button.Visibility>
+                            </Button>
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="LabelItemTemplate_VAStyled">
+                <DataTemplate.Template>
+                    <TextBlock
+                        Foreground="{ThemeResource PrimaryForegroundBrush}"
+                        FontFamily="Segoe UI"
+                        TextTrimming="None"
+                        TextWrapping="Wrap"
+                        LineStackingStrategy="MaxHeight"
+                        TextLineBounds="Full">
+                        <TextBlock.FontWeight>
+                            <Binding Path="Text.FontStyle" FallbackValue="Light" />
+                        </TextBlock.FontWeight>
+                        <TextBlock.FontSize>
+                            <Binding Path="Text.Size" Converter="{StaticResource TextSizeNameToTextSizeValueConverter}" FallbackValue="14" />
+                        </TextBlock.FontSize>
+                        <TextBlock.Text>
+                            <Binding Path="Text.Content" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="ListAppLaunchItemTemplate">
+                <DataTemplate.Template>
+                    <local:GuiFormListAppLaunch />
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="UnderlinedListPickerItemTemplate">
+                <DataTemplate.Template>
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel.Children>
+                            <TextBlock
+                                Foreground="{ThemeResource PrimaryForegroundBrush}"
+                                Style="{StaticResource BodyTextBlockStyle}"
+                                TextWrapping="NoWrap"
+                                VerticalAlignment="Center"
+                                Margin="0,7,12,0">
+                                <TextBlock.Text>
+                                    <Binding Path="Title" />
+                                </TextBlock.Text>
+                                <TextBlock.Visibility>
+                                    <Binding Path="Title" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                </TextBlock.Visibility>
+                            </TextBlock>
+                            <local:BucketComboBox DisplayMemberPath="Text" Style="{ThemeResource CortanaPickerComboBoxStyle}">
+                                <local:BucketComboBox.ItemsSource>
+                                    <Binding Path="Items" Converter="{StaticResource PropertySetVectorConverter}" />
+                                </local:BucketComboBox.ItemsSource>
+                                <local:BucketComboBox.SelectedIndex>
+                                    <Binding Path="SelectedIndex" />
+                                </local:BucketComboBox.SelectedIndex>
+                                <local:BucketComboBox.Name>
+                                    <Binding Path="AccessibleName" />
+                                </local:BucketComboBox.Name>
+                            </local:BucketComboBox>
+                        </StackPanel.Children>
+                    </StackPanel>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="ListImageTextSubtextItemTemplate">
+                <DataTemplate.Template>
+                    <Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Template="{StaticResource EmptyButtonTemplate}">
+                        <Button.DataContext>
+                            <Binding />
+                        </Button.DataContext>
+                        <Button.Name>
+                            <Binding Path="AccessibleName" />
+                        </Button.Name>
+                        <Button.Content>
+                            <Grid MinHeight="52" HorizontalAlignment="Stretch">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.Children>
+                                    <Rectangle x:Name="LoadedImage" Column="0" Margin="0,12,12,12" VerticalAlignment="Center">
+                                        <Rectangle.Width>
+                                            <Binding Path="Image.ImageAspect" Converter="{StaticResource ImageAspectEnumToDimensionsConverter}" ConverterParameter="Width" />
+                                        </Rectangle.Width>
+                                        <Rectangle.Height>
+                                            <Binding Path="Image.ImageAspect" Converter="{StaticResource ImageAspectEnumToDimensionsConverter}" ConverterParameter="Height" />
+                                        </Rectangle.Height>
+                                        <Rectangle.Fill>
+                                            <ImageBrush>
+                                                <ImageBrush.ImageSource>
+                                                    <Binding Path="Image.ImageUri" />
+                                                </ImageBrush.ImageSource>
+                                            </ImageBrush>
+                                        </Rectangle.Fill>
+                                    </Rectangle>
+                                    <peopleControls:PersonPicture x:Name="PersonPicture"
+                                        Column="0"
+                                        Width="32"
+                                        Height="32"
+                                        Margin="0,12,12,12"
+                                        VerticalAlignment="Center"
+                                        Visibility="Collapsed" />
+                                    <Grid Column="1" Margin="0,6" VerticalAlignment="Center">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.Children>
+                                            <TextBlock Row="0" Foreground="{ThemeResource PrimaryForegroundBrush}" Style="{StaticResource TitleTextBlockStyle}">
+                                                <TextBlock.Text>
+                                                    <Binding Path="Text.Content" />
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <TextBlock Row="1" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                                <TextBlock.Text>
+                                                    <Binding Path="Subtext.Content" />
+                                                </TextBlock.Text>
+                                                <TextBlock.Visibility>
+                                                    <Binding Path="Subtext.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                </TextBlock.Visibility>
+                                            </TextBlock>
+                                            <TextBlock Row="2" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                                <TextBlock.Text>
+                                                    <Binding Path="SubtextLine2.Content" />
+                                                </TextBlock.Text>
+                                                <TextBlock.Visibility>
+                                                    <Binding Path="SubtextLine2.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                </TextBlock.Visibility>
+                                            </TextBlock>
+                                            <TextBlock Row="3" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                                <TextBlock.Text>
+                                                    <Binding Path="SubtextLine3.Content" />
+                                                </TextBlock.Text>
+                                                <TextBlock.Visibility>
+                                                    <Binding Path="SubtextLine3.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                </TextBlock.Visibility>
+                                            </TextBlock>
+                                        </Grid.Children>
+                                    </Grid>
+                                </Grid.Children>
+                            </Grid>
+                        </Button.Content>
+                    </Button>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="ListTextSubtextItemTemplate">
+                <DataTemplate.Template>
+                    <Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Template="{StaticResource EmptyButtonTemplate}">
+                        <Button.DataContext>
+                            <Binding />
+                        </Button.DataContext>
+                        <Button.Name>
+                            <Binding Path="AccessibleName" />
+                        </Button.Name>
+                        <Button.Content>
+                            <Grid MinHeight="52" HorizontalAlignment="Stretch">
+                                <Grid.Children>
+                                    <Grid Margin="0,6" VerticalAlignment="Center">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition />
+                                            <RowDefinition />
+                                            <RowDefinition />
+                                            <RowDefinition />
+                                        </Grid.RowDefinitions>
+                                        <Grid.Children>
+                                            <TextBlock Row="0" Foreground="{ThemeResource PrimaryForegroundBrush}" Style="{StaticResource TitleTextBlockStyle}">
+                                                <TextBlock.Text>
+                                                    <Binding Path="Text.Content" />
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <TextBlock Row="1" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                                <TextBlock.Text>
+                                                    <Binding Path="Subtext.Content" />
+                                                </TextBlock.Text>
+                                                <TextBlock.Visibility>
+                                                    <Binding Path="Subtext.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                </TextBlock.Visibility>
+                                            </TextBlock>
+                                            <TextBlock Row="2" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                                <TextBlock.Text>
+                                                    <Binding Path="SubtextLine2.Content" />
+                                                </TextBlock.Text>
+                                                <TextBlock.Visibility>
+                                                    <Binding Path="SubtextLine2.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                </TextBlock.Visibility>
+                                            </TextBlock>
+                                            <TextBlock Row="3" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                                <TextBlock.Text>
+                                                    <Binding Path="SubtextLine3.Content" />
+                                                </TextBlock.Text>
+                                                <TextBlock.Visibility>
+                                                    <Binding Path="SubtextLine3.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                </TextBlock.Visibility>
+                                            </TextBlock>
+                                        </Grid.Children>
+                                    </Grid>
+                                </Grid.Children>
+                            </Grid>
+                        </Button.Content>
+                    </Button>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="LocationPickerItemTemplate">
+                <DataTemplate.Template>
+                    <Grid>
+                        <Grid.Children>
+                            <local:GuiFormLocationPicker>
+                                <local:GuiFormLocationPicker.DataContext>
+                                    <Binding />
+                                </local:GuiFormLocationPicker.DataContext>
+                            </local:GuiFormLocationPicker>
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="ProgressItemTemplate">
+                <DataTemplate.Template>
+                    <ProgressBar Margin="0,0,0,12" IsIndeterminate="True" IsTabStop="False" />
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="InkImageItemTemplate">
+                <DataTemplate.Template>
+                    <Grid Margin="-16,0">
+                        <Grid.Children>
+                            <local:GuiInkImage>
+                                <local:GuiInkImage.DataContext>
+                                    <Binding />
+                                </local:GuiInkImage.DataContext>
+                            </local:GuiInkImage>
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="ReminderEntityListViewItemTemplate">
+                <DataTemplate.Template>
+                    <Grid>
+                        <Grid.Children>
+                            <local:GuiReminderEntityListView>
+                                <local:GuiReminderEntityListView.DataContext>
+                                    <Binding />
+                                </local:GuiReminderEntityListView.DataContext>
+                            </local:GuiReminderEntityListView>
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="PickerBoxItemTemplate">
+                <DataTemplate.Template>
+                    <local:BucketComboBox Style="{ThemeResource CortanaPickerComboBoxStyle}">
+                        <local:BucketComboBox.ItemsSource>
+                            <Binding Path="Items" Converter="{StaticResource PropertySetVectorConverter}" />
+                        </local:BucketComboBox.ItemsSource>
+                        <local:BucketComboBox.SelectedIndex>
+                            <Binding Path="SelectedIndex" />
+                        </local:BucketComboBox.SelectedIndex>
+                        <local:BucketComboBox.Name>
+                            <Binding Path="AccessibleName" />
+                        </local:BucketComboBox.Name>
+                        <local:BucketComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <DataTemplate.Template>
+                                    <StackPanel Orientation="Horizontal">
+                                        <StackPanel.Children>
+                                            <TextBlock>
+                                                <TextBlock.Text>
+                                                    <Binding Path="Text" />
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <TextBlock Text=" - " />
+                                            <TextBlock>
+                                                <TextBlock.Text>
+                                                    <Binding Path="Subtext" />
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                </DataTemplate.Template>
+                            </DataTemplate>
+                        </local:BucketComboBox.ItemTemplate>
+                    </local:BucketComboBox>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="SpacerItemTemplate">
+                <DataTemplate.Template>
+                    <Border>
+                        <Border.Height>
+                            <Binding Path="Size" Converter="{StaticResource SpacerConverter}" />
+                        </Border.Height>
+                    </Border>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <local:ReactiveCat1ItemTemplateSelector x:Key="BucketItemTemplateSelector"
+                CheckBoxTemplate="{StaticResource CheckBoxItemTemplate}"
+                ClickPanelTemplate="{StaticResource ClickPanelItemTemplate}"
+                ContactPickerTemplate="{StaticResource ContactPickerItemTemplate}"
+                DatePickerFlyoutTemplate="{StaticResource DatePickerFlyoutItemTemplate}"
+                EditBoxTemplate="{StaticResource EditBoxItemTemplate}"
+                EmptyTemplate="{StaticResource EmptyTemplate}"
+                ErrorInfoTemplate="{StaticResource ErrorInfoItemTemplate}"
+                LabelTemplate="{StaticResource LabelItemTemplate}"
+                LabelLightTemplate="{StaticResource LabelItemTemplate_Light}"
+                LabelWithStrokeTemplate="{StaticResource LabelItemTemplate_WithStroke}"
+                ListAppLaunchTemplate="{StaticResource ListAppLaunchItemTemplate}"
+                ListImageTextSubtextTemplate="{StaticResource ListImageTextSubtextItemTemplate}"
+                ListInlineImageTextSubtextTemplate="{StaticResource ListInlineImageTextSubtextItemTemplate}"
+                ListTextTemplate="{StaticResource ListTextItemTemplate}"
+                ListTextSubtextTemplate="{StaticResource ListTextSubtextItemTemplate}"
+                LocationPickerTemplate="{StaticResource LocationPickerItemTemplate}"
+                InkImageTemplate="{StaticResource InkImageItemTemplate}"
+                ReminderEntityListViewItemTemplate="{StaticResource ReminderEntityListViewItemTemplate}"
+                PickerBoxTemplate="{StaticResource PickerBoxItemTemplate}"
+                ProgressTemplate="{StaticResource ProgressItemTemplate}"
+                RollupHeaderTemplate="{StaticResource RollupHeaderItemTemplate}"
+                SpacerTemplate="{StaticResource SpacerItemTemplate}"
+                SubPanelTemplate="{StaticResource SubPanelItemTemplate}"
+                TimePickerFlyoutTemplate="{StaticResource TimePickerFlyoutItemTemplate}"
+                UnderlinedListPickerTemplate="{StaticResource UnderlinedListPickerItemTemplate}" />
+            <DataTemplate x:Key="TimePickerFlyoutItemTemplate">
+                <DataTemplate.Template>
+                    <local:GuiFormTimePickerFlyout />
+                </DataTemplate.Template>
+            </DataTemplate>
+            <local:ReactiveCat1ItemTemplateSelector x:Key="ClickPanelItemTemplateSelector" LabelTemplate="{StaticResource LabelItemTemplate_VAStyled}" SpacerTemplate="{StaticResource SpacerItemTemplate_VAStyled}" PanelIconTemplate="{StaticResource PanelIconItemTemplate}" />
+            <DataTemplate x:Key="ClickPanelItemTemplate">
+                <DataTemplate.Template>
+                    <Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Template="{StaticResource EmptyButtonTemplate}">
+                        <Button.DataContext>
+                            <Binding />
+                        </Button.DataContext>
+                        <Button.Name>
+                            <Binding Path="AccessibleName" />
+                        </Button.Name>
+                        <Button.Content>
+                            <ItemsControl ItemTemplateSelector="{StaticResource ClickPanelItemTemplateSelector}">
+                                <ItemsControl.ItemsSource>
+                                    <Binding Path="Items" />
+                                </ItemsControl.ItemsSource>
+                            </ItemsControl>
+                        </Button.Content>
+                    </Button>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <local:ReactiveCat1ItemTemplateSelector x:Key="SubPanelBucketItemTemplateSelector"
+                CheckBoxTemplate="{StaticResource CheckBoxItemTemplate}"
+                ContactPickerTemplate="{StaticResource ContactPickerItemTemplate}"
+                DatePickerFlyoutTemplate="{StaticResource DatePickerFlyoutItemTemplate}"
+                EditBoxTemplate="{StaticResource EditBoxItemTemplate}"
+                EmptyTemplate="{StaticResource EmptyTemplate}"
+                ErrorInfoTemplate="{StaticResource ErrorInfoItemTemplate}"
+                LabelTemplate="{StaticResource LabelItemTemplate}"
+                ListAppLaunchTemplate="{StaticResource ListAppLaunchItemTemplate}"
+                ListImageTextSubtextTemplate="{StaticResource ListImageTextSubtextItemTemplate}"
+                ListInlineImageTextSubtextTemplate="{StaticResource ListInlineImageTextSubtextItemTemplate}"
+                ListTextTemplate="{StaticResource ListTextItemTemplate}"
+                ListTextSubtextTemplate="{StaticResource ListTextSubtextItemTemplate}"
+                LocationPickerTemplate="{StaticResource LocationPickerItemTemplate}"
+                InkImageTemplate="{StaticResource InkImageItemTemplate}"
+                ReminderEntityListViewItemTemplate="{StaticResource ReminderEntityListViewItemTemplate}"
+                PickerBoxTemplate="{StaticResource PickerBoxItemTemplate}"
+                ProgressTemplate="{StaticResource ProgressItemTemplate}"
+                RollupHeaderTemplate="{StaticResource RollupHeaderItemTemplate}"
+                SpacerTemplate="{StaticResource SpacerItemTemplate}"
+                TimePickerFlyoutTemplate="{StaticResource TimePickerFlyoutItemTemplate}"
+                UnderlinedListPickerTemplate="{StaticResource UnderlinedListPickerItemTemplate}" />
+            <DataTemplate x:Key="SubPanelItemTemplate">
+                <DataTemplate.Template>
+                    <ItemsControl ItemTemplateSelector="{StaticResource SubPanelBucketItemTemplateSelector}" IsTabStop="False">
+                        <ItemsControl.ItemsSource>
+                            <Binding Path="Items" />
+                        </ItemsControl.ItemsSource>
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <ItemsPanelTemplate.Template>
+                                    <placesControls:WrapPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                                </ItemsPanelTemplate.Template>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemContainerStyle>
+                            <Style TargetType="ContentPresenter">
+                                <Setter Property="VerticalAlignment" Value="Center" />
+                            </Style>
+                        </ItemsControl.ItemContainerStyle>
+                    </ItemsControl>
+                </DataTemplate.Template>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid x:Name="ReactiveRoot">
+            <Grid.Resources>
+                <Storyboard x:Key="TurnChangeStoryboard">
+                    <Storyboard.Children>
+                        <DoubleAnimationUsingKeyFrames TargetName="ReactiveContent" TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)">
+                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                <DiscreteDoubleKeyFrame KeyTime="0.2" Value="28" />
+                                <SplineDoubleKeyFrame KeySpline="0.1, 0.9, 0.2, 1" KeyTime="0.8" Value="0" />
+                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                        </DoubleAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames TargetName="ReactiveContent" TargetProperty="Opacity">
+                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                <DiscreteDoubleKeyFrame KeyTime="0.2" Value="0" />
+                                <SplineDoubleKeyFrame KeySpline="0.1, 0.9, 0.2, 1" KeyTime="0.8" Value="1" />
+                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                        </DoubleAnimationUsingKeyFrames>
+                    </Storyboard.Children>
+                </Storyboard>
+            </Grid.Resources>
+            <Grid.Children>
+                <Grid x:Name="ReactiveContent">
+                    <Grid.RenderTransform>
+                        <TranslateTransform />
+                    </Grid.RenderTransform>
+                    <Grid.Children>
+                        <ScrollViewer x:Name="ReactiveScrollViewer" VerticalScrollMode="Auto" VerticalScrollBarVisibility="Auto">
+                            <ScrollViewer.Content>
+                                <StackPanel x:Name="ReactiveStackPanel" Margin="16,0">
+                                    <StackPanel.Children>
+                                        <ItemsControl ItemTemplateSelector="{StaticResource BucketItemTemplateSelector}" IsTabStop="False">
+                                            <ItemsControl.ItemsSource>
+                                                <Binding Path="FormHeaderBucket" />
+                                            </ItemsControl.ItemsSource>
+                                        </ItemsControl>
+                                        <TextBlock Margin="0,0,0,12" HorizontalAlignment="Left" Style="{StaticResource TitleTextBlockStyle}" TextAlignment="Left">
+                                            <TextBlock.Foreground>
+                                                <Binding Path="CortanaAccentBrush" Source="{StaticResource ColorHelpers}" />
+                                            </TextBlock.Foreground>
+                                            <TextBlock.Text>
+                                                <Binding Path="WeSaid" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                        <TextBlock Margin="0,0,0,3" Foreground="{ThemeResource SecondaryForegroundBrush}" Style="{StaticResource CaptionTextBlockStyle}">
+                                            <TextBlock.Text>
+                                                <Binding Path="Title.Content" />
+                                            </TextBlock.Text>
+                                            <TextBlock.Visibility>
+                                                <Binding Path="Title.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                            </TextBlock.Visibility>
+                                        </TextBlock>
+                                        <Grid HorizontalAlignment="Stretch">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition />
+                                                <RowDefinition />
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="44" />
+                                                <ColumnDefinition />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <TextBlock
+                                                    Row="0"
+                                                    Column="0"
+                                                    ColumnSpan="2"
+                                                    Margin="0,0,0,12"
+                                                    Foreground="{ThemeResource SecondaryForegroundBrush}"
+                                                    Style="{StaticResource CaptionTextBlockStyle}">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="Header.Title" />
+                                                    </TextBlock.Text>
+                                                    <TextBlock.Visibility>
+                                                        <Binding Path="Header.Title" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                    </TextBlock.Visibility>
+                                                </TextBlock>
+                                                <FontIcon
+                                                    Row="1"
+                                                    Column="0"
+                                                    VerticalAlignment="Top"
+                                                    Width="32"
+                                                    Height="32"
+                                                    Margin="0,0,12,12"
+                                                    Foreground="{ThemeResource PrimaryForegroundBrush}">
+                                                    <FontIcon.FontFamily>
+                                                        <Binding Path="ImageType" Converter="{StaticResource ImageTypeToFontFamilyConverter}" FallbackValue="{StaticResource CortanaFontFamily}" />
+                                                    </FontIcon.FontFamily>
+                                                    <FontIcon.Glyph>
+                                                        <Binding Path="Header.ImageType" Converter="{StaticResource ImageTypeToGlyphConverter}" />
+                                                    </FontIcon.Glyph>
+                                                    <FontIcon.Visibility>
+                                                        <Binding Path="Header.ImageType" Converter="{StaticResource UndefinedToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                    </FontIcon.Visibility>
+                                                </FontIcon>
+                                                <Grid Row="1" Column="1" MinHeight="0" VerticalAlignment="Center">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition />
+                                                        <RowDefinition />
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.Children>
+                                                        <TextBlock
+                                                            Row="0"
+                                                            Foreground="{ThemeResource PrimaryForegroundBrush}"
+                                                            MaxLines="3"
+                                                            Style="{StaticResource BodyTextBlockStyle}"
+                                                            TextWrapping="Wrap">
+                                                            <TextBlock.Text>
+                                                                <Binding Path="Header.Content" />
+                                                            </TextBlock.Text>
+                                                            <TextBlock.Visibility>
+                                                                <Binding Path="Header.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                            </TextBlock.Visibility>
+                                                        </TextBlock>
+                                                        <TextBlock
+                                                            Row="1"
+                                                            Foreground="{ThemeResource PrimaryForegroundBrush}"
+                                                            MaxLines="3"
+                                                            Style="{StaticResource BodyTextBlockStyle}"
+                                                            TextWrapping="Wrap">
+                                                            <TextBlock.Text>
+                                                                <Binding Path="Header.SubContent" />
+                                                            </TextBlock.Text>
+                                                            <TextBlock.Visibility>
+                                                                <Binding Path="Header.SubContent" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                            </TextBlock.Visibility>
+                                                        </TextBlock>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </Grid.Children>
+                                        </Grid>
+                                        <ItemsControl ItemTemplateSelector="{StaticResource BucketItemTemplateSelector}" IsTabStop="False">
+                                            <ItemsControl.ItemsSource>
+                                                <Binding Path="Bucket" />
+                                            </ItemsControl.ItemsSource>
+                                        </ItemsControl>
+                                        <Grid Margin="0,12,0,0" HorizontalAlignment="Stretch">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="4" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <Button x:Name="NearSideButton"
+                                                    Column="0"
+                                                    Background="{ThemeResource CortanaButtonAccentBrush}"
+                                                    HorizontalAlignment="Stretch"
+                                                    VerticalAlignment="Top"
+                                                    Style="{StaticResource CortanaButtonStyle}">
+                                                    <Button.Content>
+                                                        <Binding Path="Label" />
+                                                    </Button.Content>
+                                                    <Button.DataContext>
+                                                        <Binding Path="Buttons.NearSide" />
+                                                    </Button.DataContext>
+                                                    <Button.IsEnabled>
+                                                        <Binding Path="OnClick.Enabled" Converter="{StaticResource ButtonOnClickEnabledToIsEnabledConverter}" FallbackValue="True" />
+                                                    </Button.IsEnabled>
+                                                    <Button.Visibility>
+                                                        <Binding Path="Label" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                    </Button.Visibility>
+                                                </Button>
+                                                <Button x:Name="FarSideButton"
+                                                    Column="2"
+                                                    Background="{ThemeResource CortanaButtonAccentBrush}"
+                                                    HorizontalAlignment="Stretch"
+                                                    VerticalAlignment="Top"
+                                                    Style="{StaticResource CortanaButtonStyle}"
+                                                    MinWidth="120"
+                                                    MinHeight="32">
+                                                    <Button.Content>
+                                                        <Binding Path="Label" />
+                                                    </Button.Content>
+                                                    <Button.DataContext>
+                                                        <Binding Path="Buttons.FarSide" />
+                                                    </Button.DataContext>
+                                                    <Button.IsEnabled>
+                                                        <Binding Path="OnClick.Enabled" Converter="{StaticResource ButtonOnClickEnabledToIsEnabledConverter}" FallbackValue="True" />
+                                                    </Button.IsEnabled>
+                                                    <Button.Visibility>
+                                                        <Binding Path="Label" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                    </Button.Visibility>
+                                                </Button>
+                                            </Grid.Children>
+                                        </Grid>
+                                        <Button x:Name="EscapeHatchLinkButton" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Template="{StaticResource EmptyButtonTemplate}">
+                                            <Button.DataContext>
+                                                <Binding Path="EscapeHatchLink" />
+                                            </Button.DataContext>
+                                            <Button.Name>
+                                                <Binding Path="Text.Content" />
+                                            </Button.Name>
+                                            <Button.Visibility>
+                                                <Binding Path="Text.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                            </Button.Visibility>
+                                            <Button.Content>
+                                                <Grid Margin="0,12,0,0" HorizontalAlignment="Left">
+                                                    <Grid.Visibility>
+                                                        <Binding Path="Text.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                    </Grid.Visibility>
+                                                    <Grid.Children>
+                                                        <Grid Margin="0,6" VerticalAlignment="Center">
+                                                            <Grid.RowDefinitions>
+                                                                <RowDefinition Height="Auto" />
+                                                                <RowDefinition Height="Auto" />
+                                                            </Grid.RowDefinitions>
+                                                            <Grid.Children>
+                                                                <TextBlock Foreground="{ThemeResource CortanaPickerButtonBorderBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                                                    <TextBlock.Inlines>
+                                                                        <Run>
+                                                                            <Run.Text>
+                                                                                <Binding Path="Text.Content" />
+                                                                            </Run.Text>
+                                                                        </Run>
+                                                                    </TextBlock.Inlines>
+                                                                </TextBlock>
+                                                                <TextBlock Row="1" Foreground="{ThemeResource ReactiveEscapeHatchTextSecondaryForegroundThemeBrush}" Style="{StaticResource CaptionTextBlockStyle}">
+                                                                    <TextBlock.Text>
+                                                                        <Binding Path="Subtext.Content" />
+                                                                    </TextBlock.Text>
+                                                                    <TextBlock.Visibility>
+                                                                        <Binding Path="Subtext.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                                    </TextBlock.Visibility>
+                                                                </TextBlock>
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </Button.Content>
+                                        </Button>
+                                        <Button x:Name="SearchLinkButton" Margin="0,12,0,11" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Template="{StaticResource EmptyButtonTemplate}">
+                                            <Button.DataContext>
+                                                <Binding Path="SearchLink" />
+                                            </Button.DataContext>
+                                            <Button.Name>
+                                                <Binding Path="Text.Content" />
+                                            </Button.Name>
+                                            <Button.Visibility>
+                                                <Binding Path="Text.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                            </Button.Visibility>
+                                            <Button.Content>
+                                                <Grid HorizontalAlignment="Left">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.Children>
+                                                        <Ellipse
+                                                            Column="0"
+                                                            Width="32"
+                                                            Height="32"
+                                                            Margin="0,12,12,12"
+                                                            VerticalAlignment="Top">
+                                                            <Ellipse.Visibility>
+                                                                <Binding Path="Image.ImageUri" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                            </Ellipse.Visibility>
+                                                            <Ellipse.Fill>
+                                                                <ImageBrush>
+                                                                    <ImageBrush.ImageSource>
+                                                                        <Binding Path="Image.ImageUri" />
+                                                                    </ImageBrush.ImageSource>
+                                                                </ImageBrush>
+                                                            </Ellipse.Fill>
+                                                        </Ellipse>
+                                                        <Grid Column="1" Margin="0,6" VerticalAlignment="Center">
+                                                            <Grid.RowDefinitions>
+                                                                <RowDefinition Height="Auto" />
+                                                                <RowDefinition Height="Auto" />
+                                                            </Grid.RowDefinitions>
+                                                            <Grid.Children>
+                                                                <TextBlock Row="0" Foreground="{ThemeResource CortanaPickerButtonBorderBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                                                                    <TextBlock.Inlines>
+                                                                        <Run>
+                                                                            <Run.Text>
+                                                                                <Binding Path="Text.Content" />
+                                                                            </Run.Text>
+                                                                        </Run>
+                                                                    </TextBlock.Inlines>
+                                                                </TextBlock>
+                                                                <TextBlock Row="1" Foreground="{ThemeResource ReactiveEscapeHatchTextSecondaryForegroundThemeBrush}" Style="{StaticResource CaptionTextBlockStyle}">
+                                                                    <TextBlock.Text>
+                                                                        <Binding Path="Subtext.Content" />
+                                                                    </TextBlock.Text>
+                                                                    <TextBlock.Visibility>
+                                                                        <Binding Path="Subtext.Content" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                                    </TextBlock.Visibility>
+                                                                </TextBlock>
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </Button.Content>
+                                        </Button>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </ScrollViewer.Content>
+                        </ScrollViewer>
+                        <Grid>
+                            <Grid.Visibility>
+                                <Binding Path="HideSpeechTextInputControl" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" FallbackValue="Collapsed" />
+                            </Grid.Visibility>
+                            <Grid.Children>
+                                <ContentControl x:Name="TurnTipChromeGrid" Style="{StaticResource TurnTipStyle}">
+                                    <ContentControl.Content>
+                                        <Binding Path="TurnTip" />
+                                    </ContentControl.Content>
+                                    <ContentControl.Visibility>
+                                        <Binding Path="TurnTip" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                    </ContentControl.Visibility>
+                                    <ContentControl.RenderTransform>
+                                        <TranslateTransform Y="0" />
+                                    </ContentControl.RenderTransform>
+                                </ContentControl>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="LocationPickerContent" Visibility="Collapsed" />
+            </Grid.Children>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Default">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ReactiveContent">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="LocationPickerContent">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="LocationPicker">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ReactiveContent">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="LocationPickerContent">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="TurnTipStates">
+                    <VisualStateGroup.Transitions>
+                        <VisualTransition To="TurnTipVisible">
+                            <VisualTransition.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimation TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" TargetName="TurnTipChromeGrid" To="0" Duration="00:00:00.200">
+                                            <DoubleAnimation.EasingFunction>
+                                                <QuadraticEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="TurnTipChromeGrid">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <DoubleAnimation TargetProperty="Opacity" TargetName="TurnTipChromeGrid" To="1" Duration="00:00:00.100">
+                                            <DoubleAnimation.EasingFunction>
+                                                <QuadraticEase EasingMode="EaseOut" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                        <VisualTransition To="TurnTipHidden">
+                            <VisualTransition.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimation TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" TargetName="TurnTipChromeGrid" To="20" Duration="00:00:00.200">
+                                            <DoubleAnimation.EasingFunction>
+                                                <QuadraticEase EasingMode="EaseIn" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation TargetProperty="Opacity" TargetName="TurnTipChromeGrid" To="0" Duration="00:00:00.100">
+                                            <DoubleAnimation.EasingFunction>
+                                                <QuadraticEase EasingMode="EaseIn" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="TurnTipChromeGrid">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0.2" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                    </VisualStateGroup.Transitions>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="TurnTipVisible" />
+                        <VisualState x:Name="TurnTipHidden">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimation TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" TargetName="TurnTipChromeGrid" To="20" Duration="0" />
+                                        <DoubleAnimation TargetProperty="Opacity" TargetName="TurnTipChromeGrid" To="0" Duration="0" />
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="TurnTipChromeGrid">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

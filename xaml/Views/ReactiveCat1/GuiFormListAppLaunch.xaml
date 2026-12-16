@@ -1,0 +1,106 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:Cortana.UI.Common"
+    xmlns:local="using:Cortana.UI.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Cortana.UI.Views.GuiFormListAppLaunch">
+    <UserControl.Resources>
+        <ControlTemplate x:Key="EmptyButtonTemplate" TargetType="Button">
+            <ControlTemplate.Template>
+                <Grid Background="#00FFFFFF">
+                    <Grid.Children>
+                        <ContentPresenter />
+                    </Grid.Children>
+                </Grid>
+            </ControlTemplate.Template>
+        </ControlTemplate>
+        <common:UndefinedToVisibilityConverter x:Key="UndefinedToCollapsedConverter" />
+        <common:NullToVisibilityConverter x:Key="NullToCollapsedConverter" />
+        <local:ListAppColorConverter x:Key="ListAppColorConverter" />
+        <local:ImageTypeToGlyphConverter x:Key="ImageTypeToGlyphConverter" />
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid Background="#00FFFFFF">
+            <Grid.HorizontalAlignment>
+                <Binding Path="HorizontalAlignment" FallbackValue="Left" />
+            </Grid.HorizontalAlignment>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.Children>
+                <Button
+                    ZIndex="10"
+                    Column="0"
+                    ColumnSpan="2"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Template="{StaticResource EmptyButtonTemplate}">
+                    <Button.Visibility>
+                        <Binding Path="OnClick" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                    </Button.Visibility>
+                    <Button.Name>
+                        <Binding Path="Text.Content" />
+                    </Button.Name>
+                </Button>
+                <FontIcon
+                    Column="0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Margin="0,2"
+                    FontSize="48"
+                    FontFamily="{StaticResource CortanaFontFamily}">
+                    <FontIcon.Glyph>
+                        <Binding Path="Image.ImageType" Converter="{StaticResource ImageTypeToGlyphConverter}" />
+                    </FontIcon.Glyph>
+                    <FontIcon.Visibility>
+                        <Binding Path="Image.ImageType" Converter="{StaticResource UndefinedToCollapsedConverter}" FallbackValue="Collapsed" />
+                    </FontIcon.Visibility>
+                </FontIcon>
+                <Border x:Name="ImageBorder"
+                    Column="0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Margin="0,0,0,3"
+                    Width="48"
+                    Height="48">
+                    <Border.Background>
+                        <Binding Path="Image" Converter="{StaticResource ListAppColorConverter}" />
+                    </Border.Background>
+                    <Border.Child>
+                        <Image x:Name="AppIcon" Stretch="Fill" Width="48" Height="48" />
+                    </Border.Child>
+                </Border>
+                <Grid Column="1" Margin="15,2,2,2" VerticalAlignment="Center" HorizontalAlignment="Left">
+                    <Grid.Visibility>
+                        <Binding Path="Text" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                    </Grid.Visibility>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <TextBlock Row="0" FontSize="16" TextWrapping="Wrap">
+                            <TextBlock.Visibility>
+                                <Binding Path="Text" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                            </TextBlock.Visibility>
+                            <TextBlock.Text>
+                                <Binding Path="Text.Content" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <TextBlock Row="1" TextWrapping="Wrap" FontSize="12">
+                            <TextBlock.Visibility>
+                                <Binding Path="Subtext" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                            </TextBlock.Visibility>
+                            <TextBlock.Text>
+                                <Binding Path="Subtext.Content" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

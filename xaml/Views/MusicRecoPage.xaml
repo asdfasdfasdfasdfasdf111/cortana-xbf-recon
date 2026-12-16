@@ -1,0 +1,319 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:Cortana.UI.Common"
+    xmlns:local="using:Cortana.UI.Views"
+    x:Class="Cortana.UI.Views.MusicRecoPage">
+    <Page.Resources>
+        <ResourceDictionary>
+            <common:NullToVisibilityConverter x:Key="NullToCollapsedConverter" />
+            <common:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        </ResourceDictionary>
+    </Page.Resources>
+    <Page.Content>
+        <ScrollViewer>
+            <ScrollViewer.Content>
+                <StackPanel x:Name="musicSearchRoot">
+                    <StackPanel.Children>
+                        <TextBlock Margin="8,6" HorizontalAlignment="Center" Foreground="{ThemeResource AccentHighBrush}" Style="{StaticResource SubtitleTextBlockStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="StatusMessageDisplayed" />
+                            </TextBlock.Text>
+                            <TextBlock.Visibility>
+                                <Binding Path="StatusMessageDisplayed" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <HyperlinkButton>
+                            <HyperlinkButton.DataContext>
+                                <Binding Path="SongInfoDisplayed" />
+                            </HyperlinkButton.DataContext>
+                            <HyperlinkButton.Command>
+                                <Binding ElementName="musicSearchRoot" Path="DataContext.LaunchStoreCommand" />
+                            </HyperlinkButton.Command>
+                            <HyperlinkButton.CommandParameter>
+                                <Binding />
+                            </HyperlinkButton.CommandParameter>
+                            <HyperlinkButton.Visibility>
+                                <Binding Path="SongName" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                            </HyperlinkButton.Visibility>
+                            <HyperlinkButton.Content>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Resources>
+                                        <Storyboard x:Name="SongImageFadeInEffect" x:Key="SongImageFadeInEffect">
+                                            <Storyboard.Children>
+                                                <DoubleAnimation
+                                                    Duration="0:0:1"
+                                                    TargetName="SongImage"
+                                                    TargetProperty="Image.Opacity"
+                                                    From="0"
+                                                    To="1" />
+                                            </Storyboard.Children>
+                                        </Storyboard>
+                                    </Grid.Resources>
+                                    <Grid.Children>
+                                        <Image
+                                            Column="0"
+                                            Height="114"
+                                            Width="114"
+                                            VerticalAlignment="Top"
+                                            Source="/Assets/MusicRecoPlaceholder.png"
+                                            Margin="12,8,0,0" />
+                                        <Image x:Name="SongImage"
+                                            Column="0"
+                                            Height="114"
+                                            Width="114"
+                                            VerticalAlignment="Top"
+                                            Margin="12,8,0,0"
+                                            Opacity="0">
+                                            <Image.Source>
+                                                <Binding Path="SongImageUri" />
+                                            </Image.Source>
+                                            <Image.Visibility>
+                                                <Binding Path="SongImageUri" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                            </Image.Visibility>
+                                        </Image>
+                                        <Grid Column="1">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="*" />
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <TextBlock
+                                                    Column="0"
+                                                    ColumnSpan="2"
+                                                    Row="0"
+                                                    Style="{StaticResource TitleTextBlockStyle}"
+                                                    Foreground="{ThemeResource ReactiveHeaderForegroundThemeBrush}"
+                                                    Margin="8,0"
+                                                    MaxLines="2"
+                                                    TextTrimming="WordEllipsis"
+                                                    TextWrapping="Wrap">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="SongName" />
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                                <TextBlock x:Uid="/Resources/MusicRecoPage_OnAlbumKey"
+                                                    Column="0"
+                                                    Row="1"
+                                                    Style="{StaticResource BodyTextBlockStyle}"
+                                                    Foreground="{ThemeResource ReactiveDisabledForegroundThemeBrush}"
+                                                    Margin="8,2,0,0"
+                                                    TextWrapping="Wrap">
+                                                    <TextBlock.Visibility>
+                                                        <Binding Path="SongAlbum" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                    </TextBlock.Visibility>
+                                                </TextBlock>
+                                                <TextBlock
+                                                    Column="1"
+                                                    Row="1"
+                                                    Style="{StaticResource BodyTextBlockStyle}"
+                                                    Foreground="{ThemeResource ReactiveHeaderForegroundThemeBrush}"
+                                                    Margin="3,2,8,0"
+                                                    MaxLines="1"
+                                                    TextTrimming="WordEllipsis"
+                                                    TextWrapping="Wrap">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="SongAlbum" />
+                                                    </TextBlock.Text>
+                                                    <TextBlock.Visibility>
+                                                        <Binding Path="SongAlbum" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                    </TextBlock.Visibility>
+                                                </TextBlock>
+                                                <TextBlock x:Uid="/Resources/MusicRecoPage_ByArtistKey"
+                                                    Column="0"
+                                                    Row="2"
+                                                    Style="{StaticResource BodyTextBlockStyle}"
+                                                    Foreground="{ThemeResource ReactiveDisabledForegroundThemeBrush}"
+                                                    Margin="8,2,0,0"
+                                                    TextWrapping="Wrap">
+                                                    <TextBlock.Visibility>
+                                                        <Binding Path="SongArtist" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                    </TextBlock.Visibility>
+                                                </TextBlock>
+                                                <TextBlock
+                                                    Column="1"
+                                                    Row="2"
+                                                    Style="{StaticResource BodyTextBlockStyle}"
+                                                    Foreground="{ThemeResource ReactiveHeaderForegroundThemeBrush}"
+                                                    Margin="3,2,8,0"
+                                                    MaxLines="1"
+                                                    TextTrimming="WordEllipsis"
+                                                    TextWrapping="Wrap">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="SongArtist" />
+                                                    </TextBlock.Text>
+                                                    <TextBlock.Visibility>
+                                                        <Binding Path="SongArtist" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                    </TextBlock.Visibility>
+                                                </TextBlock>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </Grid.Children>
+                                </Grid>
+                            </HyperlinkButton.Content>
+                        </HyperlinkButton>
+                        <Button Margin="0,12,0,0" HorizontalAlignment="Center" Foreground="{ThemeResource AccentHighBrush}" Template="{StaticResource TransparentButtonTemplate}">
+                            <Button.Content>
+                                <Binding Path="CancelMessageDisplayed" />
+                            </Button.Content>
+                            <Button.Command>
+                                <Binding Path="CancelRecoCommand" />
+                            </Button.Command>
+                            <Button.Visibility>
+                                <Binding Path="CancelMessageDisplayed" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                            </Button.Visibility>
+                        </Button>
+                        <Button Margin="0,24,0,0" HorizontalAlignment="Center" Foreground="{ThemeResource AccentHighBrush}" Template="{StaticResource TransparentButtonTemplate}">
+                            <Button.Content>
+                                <Binding Path="RetryMessageDisplayed" />
+                            </Button.Content>
+                            <Button.Command>
+                                <Binding Path="StartRecoCommand" />
+                            </Button.Command>
+                            <Button.Visibility>
+                                <Binding Path="RetryMessageDisplayed" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                            </Button.Visibility>
+                        </Button>
+                        <TextBlock x:Uid="/Resources/MusicRecoHistoryPage_MusicSearches" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource ReactiveDisabledForegroundThemeBrush}" Margin="12,70,0,0">
+                            <TextBlock.Visibility>
+                                <Binding Path="SongSearchHistoryExists" Converter="{StaticResource BooleanToVisibilityConverter}" FallbackValue="Collapsed" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <ItemsControl HorizontalAlignment="Left">
+                            <ItemsControl.ItemsSource>
+                                <Binding Path="SongSearchHistory" />
+                            </ItemsControl.ItemsSource>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DataTemplate.Template>
+                                        <HyperlinkButton>
+                                            <HyperlinkButton.Command>
+                                                <Binding ElementName="musicSearchRoot" Path="DataContext.LaunchStoreCommand" />
+                                            </HyperlinkButton.Command>
+                                            <HyperlinkButton.CommandParameter>
+                                                <Binding />
+                                            </HyperlinkButton.CommandParameter>
+                                            <HyperlinkButton.Content>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.Children>
+                                                        <Image
+                                                            Column="0"
+                                                            Height="68"
+                                                            Width="68"
+                                                            VerticalAlignment="Bottom"
+                                                            Margin="12,3,0,0">
+                                                            <Image.Source>
+                                                                <Binding Path="SongImageUri" />
+                                                            </Image.Source>
+                                                            <Image.Visibility>
+                                                                <Binding Path="SongImageUri" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                            </Image.Visibility>
+                                                        </Image>
+                                                        <Grid Column="1">
+                                                            <Grid.RowDefinitions>
+                                                                <RowDefinition Height="Auto" />
+                                                                <RowDefinition Height="Auto" />
+                                                                <RowDefinition Height="*" />
+                                                            </Grid.RowDefinitions>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.Children>
+                                                                <TextBlock
+                                                                    Column="0"
+                                                                    ColumnSpan="2"
+                                                                    Row="0"
+                                                                    Style="{StaticResource BodyTextBlockStyle}"
+                                                                    Foreground="{ThemeResource ReactiveHeaderForegroundThemeBrush}"
+                                                                    Margin="8,0"
+                                                                    MaxLines="1"
+                                                                    TextTrimming="WordEllipsis"
+                                                                    TextWrapping="NoWrap">
+                                                                    <TextBlock.Text>
+                                                                        <Binding Path="SongName" />
+                                                                    </TextBlock.Text>
+                                                                </TextBlock>
+                                                                <TextBlock x:Uid="/Resources/MusicRecoPage_OnAlbumKey"
+                                                                    Column="0"
+                                                                    Row="1"
+                                                                    Style="{StaticResource BodyTextBlockStyle}"
+                                                                    Foreground="{ThemeResource ReactiveDisabledForegroundThemeBrush}"
+                                                                    Margin="8,2,0,0"
+                                                                    TextWrapping="NoWrap">
+                                                                    <TextBlock.Visibility>
+                                                                        <Binding Path="SongAlbum" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                                    </TextBlock.Visibility>
+                                                                </TextBlock>
+                                                                <TextBlock
+                                                                    Column="1"
+                                                                    Row="1"
+                                                                    Style="{StaticResource BodyTextBlockStyle}"
+                                                                    Foreground="{ThemeResource ReactiveHeaderForegroundThemeBrush}"
+                                                                    Margin="3,2,8,0"
+                                                                    MaxLines="1"
+                                                                    TextTrimming="WordEllipsis"
+                                                                    TextWrapping="NoWrap">
+                                                                    <TextBlock.Text>
+                                                                        <Binding Path="SongAlbum" />
+                                                                    </TextBlock.Text>
+                                                                    <TextBlock.Visibility>
+                                                                        <Binding Path="SongAlbum" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                                    </TextBlock.Visibility>
+                                                                </TextBlock>
+                                                                <TextBlock x:Uid="/Resources/MusicRecoPage_ByArtistKey"
+                                                                    Column="0"
+                                                                    Row="2"
+                                                                    Style="{StaticResource BodyTextBlockStyle}"
+                                                                    Foreground="{ThemeResource ReactiveDisabledForegroundThemeBrush}"
+                                                                    Margin="8,2,0,0"
+                                                                    TextWrapping="NoWrap">
+                                                                    <TextBlock.Visibility>
+                                                                        <Binding Path="SongArtist" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                                    </TextBlock.Visibility>
+                                                                </TextBlock>
+                                                                <TextBlock
+                                                                    Column="1"
+                                                                    Row="2"
+                                                                    Style="{StaticResource BodyTextBlockStyle}"
+                                                                    Foreground="{ThemeResource ReactiveHeaderForegroundThemeBrush}"
+                                                                    Margin="3,2,8,0"
+                                                                    MaxLines="1"
+                                                                    TextTrimming="WordEllipsis"
+                                                                    TextWrapping="NoWrap">
+                                                                    <TextBlock.Text>
+                                                                        <Binding Path="SongArtist" />
+                                                                    </TextBlock.Text>
+                                                                    <TextBlock.Visibility>
+                                                                        <Binding Path="SongArtist" Converter="{StaticResource NullToCollapsedConverter}" FallbackValue="Collapsed" />
+                                                                    </TextBlock.Visibility>
+                                                                </TextBlock>
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </HyperlinkButton.Content>
+                                        </HyperlinkButton>
+                                    </DataTemplate.Template>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel.Children>
+                </StackPanel>
+            </ScrollViewer.Content>
+        </ScrollViewer>
+    </Page.Content>
+</Page>

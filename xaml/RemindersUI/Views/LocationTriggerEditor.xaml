@@ -1,0 +1,334 @@
+<UserControl x:Name="Root"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:RemindersUI.Common"
+    xmlns:local="using:RemindersUI.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="RemindersUI.Views.LocationTriggerEditor">
+    <UserControl.State>
+        <Binding Path="VisualState" />
+    </UserControl.State>
+    <UserControl.Resources>
+        <common:IntToBooleanConverter x:Key="IntToBooleanConverter" />
+        <CollectionViewSource x:Name="LocationsViewSource" x:Key="LocationsViewSource">
+            <CollectionViewSource.Source>
+                <Binding Path="LocationDisambiguationItems" />
+            </CollectionViewSource.Source>
+        </CollectionViewSource>
+        <DataTemplate x:Key="PlaceAutoSuggestItemDataTemplate">
+            <DataTemplate.Template>
+                <Grid HorizontalAlignment="Left" Margin="0,4,16,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="32" />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <FontIcon
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            Margin="0,2,0,0"
+                            FontFamily="Segoe MDL2 Assets"
+                            FontSize="18">
+                            <FontIcon.Glyph>
+                                <Binding Path="Glyph" />
+                            </FontIcon.Glyph>
+                        </FontIcon>
+                        <TextBlock Row="0" Column="1" FontWeight="SemiBold" Style="{StaticResource BodyTextBlockStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="Title" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <TextBlock Row="1" Column="1" Style="{StaticResource BodyTextBlockStyle}" TextTrimming="CharacterEllipsis">
+                            <TextBlock.Visibility>
+                                <Binding Path="SubtitleVisibility" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </TextBlock.Visibility>
+                            <TextBlock.Text>
+                                <Binding Path="Subtitle" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <TextBlock Row="2" Column="1" Style="{StaticResource BodyTextBlockStyle}" TextTrimming="CharacterEllipsis">
+                            <TextBlock.Text>
+                                <Binding Path="Description" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </Grid.Children>
+                </Grid>
+            </DataTemplate.Template>
+        </DataTemplate>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid>
+            <Grid.Children>
+                <Grid x:Name="Default_Content">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <Grid>
+                            <Grid.Children>
+                                <StackPanel Margin="12,0">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Uid="/RemindersUIResources/LocationTriggerEditor_Title" Style="{StaticResource TitleTextBlockStyle}" Margin="0,12" />
+                                        <TextBlock x:Uid="/RemindersUIResources/LocationTriggerEditor_Instruction1" Style="{StaticResource BodyTextBlockStyle}" Margin="0,0,0,8" />
+                                        <AutoSuggestBox x:Name="LocationBox" x:Uid="/RemindersUIResources/LocationTriggerEditor_LocationBox"
+                                            UpdateTextOnSelect="False"
+                                            Style="{StaticResource CortanaAutoSuggestBoxStyle}"
+                                            Name="LocationBox"
+                                            AutomationId="LocationBox"
+                                            Margin="0,0,0,8"
+                                            ItemTemplate="{StaticResource PlaceAutoSuggestItemDataTemplate}">
+                                            <AutoSuggestBox.Text>
+                                                <Binding Path="LocationText" Mode="TwoWay" />
+                                            </AutoSuggestBox.Text>
+                                        </AutoSuggestBox>
+                                        <TextBlock x:Uid="/RemindersUIResources/LocationTriggerEditor_Instruction2" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" Margin="0,0,0,20" />
+                                        <TextBlock x:Uid="/RemindersUIResources/LocationTriggerEditor_Direction_Header" Style="{StaticResource BodyTextBlockStyle}" Margin="0,0,0,8" />
+                                        <RadioButton x:Uid="/RemindersUIResources/LocationTriggerEditor_Direction_Arrive" AutomationId="DirectionArrive" GroupName="Direction" Margin="0,0,0,12">
+                                            <RadioButton.IsChecked>
+                                                <Binding Path="SelectedGeofenceState" Mode="TwoWay" Converter="{StaticResource IntToBooleanConverter}" ConverterParameter="0" />
+                                            </RadioButton.IsChecked>
+                                        </RadioButton>
+                                        <RadioButton x:Uid="/RemindersUIResources/LocationTriggerEditor_Direction_Depart" AutomationId="DirectionDepart" GroupName="Direction" Margin="0,0,0,12">
+                                            <RadioButton.IsChecked>
+                                                <Binding Path="SelectedGeofenceState" Mode="TwoWay" Converter="{StaticResource IntToBooleanConverter}" ConverterParameter="1" />
+                                            </RadioButton.IsChecked>
+                                        </RadioButton>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel VerticalAlignment="Top" HorizontalAlignment="Stretch">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="IsOperationInProgress" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <ProgressBar IsIndeterminate="True" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Grid.Children>
+                        </Grid>
+                        <TextBlock Row="1" Margin="12" Foreground="{ThemeResource AccentHighBrush}" TextWrapping="Wrap">
+                            <TextBlock.Text>
+                                <Binding Path="ErrorText" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <Grid Row="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Button x:Uid="/RemindersUIResources/LocationTriggerEditor_Done" Column="0" Style="{ThemeResource CortanaButtonStyle}" HorizontalAlignment="Stretch" Margin="12,12,4,12">
+                                    <Button.Command>
+                                        <Binding Path="SubmitCommand" />
+                                    </Button.Command>
+                                </Button>
+                                <Button x:Uid="/RemindersUIResources/LocationTriggerEditor_Cancel" Column="1" Style="{ThemeResource CortanaButtonStyle}" HorizontalAlignment="Stretch" Margin="0,12,12,12">
+                                    <Button.Command>
+                                        <Binding Path="CancelCommand" />
+                                    </Button.Command>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="PromptingForDisambiguation_Content" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <TextBlock x:Uid="/RemindersUIResources/LocationTriggerEditor_Disambiguation_Title" Style="{StaticResource SubtitleTextBlockStyle}" Margin="12,0,0,13" Row="0" />
+                        <ListView x:Name="LocationDisambiguationList" x:Uid="/RemindersUIResources/LocationTriggerEditor_LocationDisambiguationList" SelectionMode="None" IsItemClickEnabled="True" IsSwipeEnabled="False" Row="1">
+                            <ListView.ItemsSource>
+                                <Binding Source="{StaticResource LocationsViewSource}" />
+                            </ListView.ItemsSource>
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <DataTemplate.Template>
+                                        <Grid>
+                                            <Grid.Children>
+                                                <StackPanel Margin="0,0,0,15">
+                                                    <StackPanel.Children>
+                                                        <TextBlock TextTrimming="CharacterEllipsis" Style="{StaticResource TitleTextBlockStyle}">
+                                                            <TextBlock.Text>
+                                                                <Binding Path="Title" />
+                                                            </TextBlock.Text>
+                                                        </TextBlock>
+                                                        <TextBlock TextTrimming="CharacterEllipsis" Style="{StaticResource BodyTextBlockStyle}">
+                                                            <TextBlock.Text>
+                                                                <Binding Path="Address" />
+                                                            </TextBlock.Text>
+                                                            <TextBlock.Visibility>
+                                                                <Binding Path="Address" Converter="{StaticResource StringToVisibilityConverter}" />
+                                                            </TextBlock.Visibility>
+                                                        </TextBlock>
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </DataTemplate.Template>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="PromptingForCurrentLocationName_Content" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <StackPanel Margin="12,0">
+                            <StackPanel.Children>
+                                <TextBlock x:Uid="/RemindersUIResources/LocationTriggerEditor_Title" Style="{StaticResource TitleTextBlockStyle}" Margin="0,12" />
+                                <TextBlock x:Name="PromptingForCurrentLocationName_Instruction1_TextBlock" x:Uid="/RemindersUIResources/LocationTriggerEditor_NameCurrentLocation_Instruction1" Style="{StaticResource BodyTextBlockStyle}" Margin="0,0,0,8" />
+                                <TextBox x:Name="CurrentLocationName" Margin="0,0,0,8">
+                                    <TextBox.Text>
+                                        <Binding Path="CurrentLocationName" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" />
+                                    </TextBox.Text>
+                                </TextBox>
+                                <TextBlock x:Name="PromptingForCurrentLocationName_Instruction2_TextBlock" x:Uid="/RemindersUIResources/LocationTriggerEditor_NameCurrentLocation_Instruction2" Style="{StaticResource BodyTextBlockStyle}" />
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <Grid Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Button x:Uid="/RemindersUIResources/LocationTriggerEditor_NameCurrentLocation_Done" Column="0" Style="{ThemeResource CortanaButtonStyle}" HorizontalAlignment="Stretch" Margin="12,12,4,12">
+                                    <Button.Command>
+                                        <Binding Path="SubmitCurrentLocationNameCommand" />
+                                    </Button.Command>
+                                </Button>
+                                <Button x:Uid="/RemindersUIResources/LocationTriggerEditor_NameCurrentLocation_Cancel" Column="1" Style="{ThemeResource CortanaButtonStyle}" HorizontalAlignment="Stretch" Margin="0,12,12,12">
+                                    <Button.Command>
+                                        <Binding Path="CancelCommand" />
+                                    </Button.Command>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Default">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="Default_Content">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility Value="Visible" />
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="PromptingForDisambiguation_Content">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility Value="Collapsed" />
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="PromptingForCurrentLocationName_Content">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility Value="Collapsed" />
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="PromptingForDisambiguation">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="Default_Content">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility Value="Collapsed" />
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="PromptingForDisambiguation_Content">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility Value="Visible" />
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="PromptingForCurrentLocationName_Content">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility Value="Collapsed" />
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="PromptingForCurrentLocationName">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="Default_Content">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility Value="Collapsed" />
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="PromptingForDisambiguation_Content">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility Value="Collapsed" />
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="PromptingForCurrentLocationName_Content">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                    <DiscreteObjectKeyFrame.Value>
+                                                        <Visibility Value="Visible" />
+                                                    </DiscreteObjectKeyFrame.Value>
+                                                </DiscreteObjectKeyFrame>
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

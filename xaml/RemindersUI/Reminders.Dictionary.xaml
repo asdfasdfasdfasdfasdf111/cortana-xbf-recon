@@ -1,0 +1,13 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:RemindersUI"
+    xmlns:common="using:RemindersUI.Common"
+    xmlns:view="using:RemindersUI.Views">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="../../../PersonPicture/Themes/Generic.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+    <local:ViewModelLocator x:Key="ViewModelLocator" />
+    <FontFamily x:Key="SymbolFontFamily" Value="ms-appx:///Assets/Fonts/CortMDL2.ttf#Cortana MDL2 Assets" />
+    <common:BooleanToSelectionModeConverter x:Key="BooleanToSelectionModeConverter" />
+</ResourceDictionary>

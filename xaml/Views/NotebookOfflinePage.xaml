@@ -1,0 +1,97 @@
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Cortana.UI.Views" x:Class="Cortana.UI.Views.NotebookOfflinePage">
+    <Page.Resources>
+        <ResourceDictionary>
+            <DataTemplate x:Key="NotebookOfflineMenuItemTemplate">
+                <DataTemplate.Template>
+                    <Grid HorizontalAlignment="Stretch" Margin="12,0,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.Children>
+                            <FontIcon x:Name="Icon" Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Segoe MDL2 Assets">
+                                <FontIcon.FontSize>
+                                    <Binding Path="GlyphSize" />
+                                </FontIcon.FontSize>
+                                <FontIcon.Glyph>
+                                    <Binding Path="GlyphResourceID" />
+                                </FontIcon.Glyph>
+                            </FontIcon>
+                            <TextBlock x:Name="TextLabel"
+                                Column="1"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Margin="12,0,0,0"
+                                Style="{StaticResource BodyTextBlockStyle}"
+                                TextWrapping="NoWrap">
+                                <TextBlock.Text>
+                                    <Binding Path="Name" />
+                                </TextBlock.Text>
+                                <TextBlock.FontWeight>
+                                    <Binding Path="FontWeight" />
+                                </TextBlock.FontWeight>
+                                <TextBlock.CharacterSpacing>
+                                    <Binding Path="CharacterSpacing" />
+                                </TextBlock.CharacterSpacing>
+                            </TextBlock>
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <Style x:Key="CategoriesListStyle" TargetType="ListView">
+                <Setter Property="ItemContainerStyle" Value="{StaticResource CategoryItemStyle}" />
+                <Setter Property="SelectionMode" Value="None" />
+                <Setter Property="Padding" Value="0" />
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+    <Page.Content>
+        <Grid Background="{ThemeResource ChromeWhiteBackgroundBrush}" RequestedTheme="Light">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <ListView
+                    Row="0"
+                    SelectionMode="None"
+                    IsItemClickEnabled="True"
+                    ItemTemplate="{StaticResource NotebookOfflineMenuItemTemplate}"
+                    VerticalScrollBarVisibility="Hidden">
+                    <ListView.ItemsSource>
+                        <Binding Path="ListViewItems" />
+                    </ListView.ItemsSource>
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="Padding" Value="0" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                </ListView>
+                <Rectangle
+                    Row="1"
+                    HorizontalAlignment="Stretch"
+                    Height="1"
+                    Margin="12,4,12,0"
+                    Fill="{ThemeResource AccentDark1Brush}" />
+                <TextBlock x:Name="Message"
+                    Row="2"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Margin="12,12,0,0"
+                    Style="{StaticResource BodyTextBlockStyle}"
+                    TextWrapping="Wrap">
+                    <TextBlock.Text>
+                        <Binding Path="NoInternetMessage" />
+                    </TextBlock.Text>
+                    <TextBlock.FontWeight>
+                        <Binding Path="FontWeight" />
+                    </TextBlock.FontWeight>
+                    <TextBlock.CharacterSpacing>
+                        <Binding Path="CharacterSpacing" />
+                    </TextBlock.CharacterSpacing>
+                </TextBlock>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

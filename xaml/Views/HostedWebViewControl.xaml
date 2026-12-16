@@ -1,0 +1,44 @@
+<UserControl x:Name="HostedWebViewControlRootUserControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:Cortana.UI.Common"
+    xmlns:local="using:Cortana.UI.Views"
+    x:Class="Cortana.UI.Views.HostedWebViewControl"
+    IsTabStop="False">
+    <UserControl.Content>
+        <Grid x:Name="WebViewGrid">
+            <Grid.Background>
+                <Binding Path="Background" ElementName="HostedWebViewControlRootUserControl" />
+            </Grid.Background>
+            <Grid.RequestedTheme>
+                <Binding Path="RequestedTheme" ElementName="HostedWebViewControlRootUserControl" />
+            </Grid.RequestedTheme>
+            <Grid.ChildrenTransitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition />
+                </TransitionCollection>
+            </Grid.ChildrenTransitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <DeferredElement>
+                    <ProgressBar x:Name="ProgressBar" ZIndex="10" Visibility="Collapsed" IsTabStop="False" Row="0" />
+                </DeferredElement>
+                <DeferredElement>
+                    <TextBlock x:Name="ErrorTextBlock"
+                        Style="{StaticResource TitleTextBlockStyle}"
+                        FontWeight="Normal"
+                        Visibility="Collapsed"
+                        Margin="12,20,12,0"
+                        Row="0">
+                        <TextBlock.Text>
+                            <Binding Path="WebViewErrorText" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DeferredElement>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

@@ -1,0 +1,113 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Cortana.UI.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:peopleControls="using:Microsoft.People.Controls"
+    x:Class="Cortana.UI.Views.BreakThroughListPage">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../PersonPicture/Themes/Generic.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <CollectionViewSource x:Name="BreakThroughContactsViewSource" x:Key="BreakThroughContactsViewSource">
+                <CollectionViewSource.Source>
+                    <Binding Path="BreakThroughContactModels" />
+                </CollectionViewSource.Source>
+            </CollectionViewSource>
+        </ResourceDictionary>
+    </Page.Resources>
+    <Page.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <ScrollViewer>
+                    <ScrollViewer.Content>
+                        <StackPanel>
+                            <StackPanel.Children>
+                                <TextBlock x:Uid="/Resources/BreakThroughListPage_Header" FontSize="20" Text="$Breakthrough List" Margin="12,14,12,20" />
+                                <TextBlock x:Uid="/Resources/BreakThroughListPage_HeaderDescription" FontSize="16" TextWrapping="Wrap" Text="$Even when you're busy, there are folks you still want to hear from. Add them to your break through list so they can always reach you." Margin="12,0" />
+                                <ListView
+                                    SelectionMode="None"
+                                    IsSwipeEnabled="False"
+                                    IsItemClickEnabled="True"
+                                    Margin="0,10,0,0"
+                                    VerticalScrollMode="Disabled">
+                                    <ListView.ItemsSource>
+                                        <Binding Source="{StaticResource BreakThroughContactsViewSource}" />
+                                    </ListView.ItemsSource>
+                                    <ListView.ItemContainerStyle>
+                                        <Style TargetType="ListViewItem">
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                                        </Style>
+                                    </ListView.ItemContainerStyle>
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <DataTemplate.Template>
+                                                <Grid>
+                                                    <Grid.AttachedFlyout>
+                                                        <MenuFlyout>
+                                                            <MenuFlyout.Items>
+                                                                <MenuFlyoutItem x:Uid="/Resources/BreakThroughListPage_RemoveMenuFlyoutItem" Text="$remove">
+                                                                    <MenuFlyoutItem.Command>
+                                                                        <Binding Path="RemoveCommand" />
+                                                                    </MenuFlyoutItem.Command>
+                                                                    <MenuFlyoutItem.CommandParameter>
+                                                                        <Binding Path="ContactHandle" />
+                                                                    </MenuFlyoutItem.CommandParameter>
+                                                                </MenuFlyoutItem>
+                                                            </MenuFlyout.Items>
+                                                        </MenuFlyout>
+                                                    </Grid.AttachedFlyout>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.Children>
+                                                        <peopleControls:PersonPicture RowSpan="2" Width="50" Height="50" Margin="0,0,10,0">
+                                                            <peopleControls:PersonPicture.TargetContact>
+                                                                <Binding Path="ContactSource" />
+                                                            </peopleControls:PersonPicture.TargetContact>
+                                                        </peopleControls:PersonPicture>
+                                                        <TextBlock Row="0" Column="1" FontSize="30" FontWeight="Light">
+                                                            <TextBlock.Text>
+                                                                <Binding Path="Title" />
+                                                            </TextBlock.Text>
+                                                        </TextBlock>
+                                                        <TextBlock Row="1" Column="1" FontSize="16" Opacity="0.6">
+                                                            <TextBlock.Text>
+                                                                <Binding Path="Description" />
+                                                            </TextBlock.Text>
+                                                        </TextBlock>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </DataTemplate.Template>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </ScrollViewer.Content>
+                </ScrollViewer>
+                <CommandBar Row="1">
+                    <CommandBar.PrimaryCommands>
+                        <AppBarButton x:Uid="/Resources/BreakThroughListPage_AddAppBarButton" Icon="Add" Label="$add">
+                            <AppBarButton.Command>
+                                <Binding Path="AddCommand" />
+                            </AppBarButton.Command>
+                        </AppBarButton>
+                    </CommandBar.PrimaryCommands>
+                </CommandBar>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

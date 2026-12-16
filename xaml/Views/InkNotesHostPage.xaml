@@ -1,0 +1,21 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Cortana.UI.Views"
+    x:Class="Cortana.UI.Views.InkNotesHostPage"
+    IsTabStop="False">
+    <Page.Content>
+        <Grid x:Name="InkFrameHost">
+            <Grid.Width>
+                <Binding Path="InkNotesWidth" />
+            </Grid.Width>
+            <Grid.Children>
+                <Frame x:Name="InkFrame">
+                    <Frame.ContentTransitions>
+                        <NullExtension />
+                    </Frame.ContentTransitions>
+                </Frame>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

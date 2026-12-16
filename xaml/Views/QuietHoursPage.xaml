@@ -1,0 +1,167 @@
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Cortana.UI.Views" x:Class="Cortana.UI.Views.QuietHoursPage">
+    <Page.Resources>
+        <DataTemplate x:Key="TextBlockWrapDataTemplate">
+            <DataTemplate.Template>
+                <TextBlock TextWrapping="WrapWholeWords">
+                    <TextBlock.Text>
+                        <Binding />
+                    </TextBlock.Text>
+                </TextBlock>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <Style x:Key="DefaultFlyoutPresenterStyle" TargetType="FlyoutPresenter">
+            <Setter Property="MinWidth" Value="480" />
+        </Style>
+    </Page.Resources>
+    <Page.Content>
+        <ScrollViewer HorizontalScrollMode="Disabled">
+            <ScrollViewer.Content>
+                <StackPanel Margin="12,0,12,84">
+                    <StackPanel.Children>
+                        <ToggleSwitch x:Uid="/Resources/QuietHoursPage_RightNow" Header="$Right now">
+                            <ToggleSwitch.IsOn>
+                                <Binding Path="RightNowOn" Mode="TwoWay" />
+                            </ToggleSwitch.IsOn>
+                        </ToggleSwitch>
+                        <TextBlock x:Uid="/Resources/QuietHoursPage_RightNowDescription" TextWrapping="Wrap" Style="{StaticResource CaptionAltTextStyle}" Text="$During quiet hours, Cortana handles your calls and texts and turns off other notifications.">
+                            <TextBlock.Visibility>
+                                <Binding Path="IsRightNowDescriptionVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <TextBlock x:Uid="/Resources/QuietHoursPage_RightNowWithAutomaticRulesDescription" TextWrapping="Wrap" Style="{StaticResource CaptionAltTextStyle}" Text="$Quiet hours will turn on automatically at the times you've set, but you can still turn it on manually.">
+                            <TextBlock.Visibility>
+                                <Binding Path="IsRightNowWithAutomaticRulesDescriptionVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <ToggleSwitch x:Uid="/Resources/QuietHoursPage_AutomaticRules" Header="$Automatic rules" Margin="0,20,0,0">
+                            <ToggleSwitch.IsOn>
+                                <Binding Path="AutoRulesEnabled" Mode="TwoWay" />
+                            </ToggleSwitch.IsOn>
+                        </ToggleSwitch>
+                        <TextBlock x:Uid="/Resources/QuietHoursPage_AutomaticRulesDescription" TextWrapping="Wrap" Style="{StaticResource CaptionAltTextStyle}" Text="$Cortana will turn quiet hours on at the times you set here." />
+                        <StackPanel>
+                            <StackPanel.Visibility>
+                                <Binding Path="IsAutoRulesDetailsVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </StackPanel.Visibility>
+                            <StackPanel.Children>
+                                <TextBlock x:Uid="/Resources/QuietHoursPage_RepeatsButtonHeader" Text="$Repeats" Margin="0,20,0,0" Style="{StaticResource BodyTextBlockStyle}" />
+                                <Button Margin="0,14,0,0" MinHeight="32" MinWidth="120" Visibility="Visible">
+                                    <Button.Content>
+                                        <Binding Path="RepeatsButtonContent" />
+                                    </Button.Content>
+                                    <Button.Flyout>
+                                        <Flyout x:Name="DaysRepeatsFlyout" Placement="Top" FlyoutPresenterStyle="{StaticResource DefaultFlyoutPresenterStyle}">
+                                            <Flyout.Content>
+                                                <StackPanel>
+                                                    <StackPanel.Children>
+                                                        <TextBlock x:Uid="/Resources/QuietHoursPage_RepeatsButtonHeader" Text="$Repeats" Margin="0,0,0,8" Style="{StaticResource BodyTextBlockStyle}" />
+                                                        <CheckBox x:Uid="/Resources/QuietHoursPage_RepeatMondayCheckBox" Content="$Monday" Margin="0,0,0,12">
+                                                            <CheckBox.IsChecked>
+                                                                <Binding Path="IsRepeatMondayEnabled" Mode="TwoWay" />
+                                                            </CheckBox.IsChecked>
+                                                        </CheckBox>
+                                                        <CheckBox x:Uid="/Resources/QuietHoursPage_RepeatTuesdayCheckBox" Content="$Tuesday" Margin="0,0,0,12">
+                                                            <CheckBox.IsChecked>
+                                                                <Binding Path="IsRepeatTuesdayEnabled" Mode="TwoWay" />
+                                                            </CheckBox.IsChecked>
+                                                        </CheckBox>
+                                                        <CheckBox x:Uid="/Resources/QuietHoursPage_RepeatWednesdayCheckBox" Content="$Wednesday" Margin="0,0,0,12">
+                                                            <CheckBox.IsChecked>
+                                                                <Binding Path="IsRepeatWednesdayEnabled" Mode="TwoWay" />
+                                                            </CheckBox.IsChecked>
+                                                        </CheckBox>
+                                                        <CheckBox x:Uid="/Resources/QuietHoursPage_RepeatThursdayCheckBox" Content="$Thursday" Margin="0,0,0,12">
+                                                            <CheckBox.IsChecked>
+                                                                <Binding Path="IsRepeatThursdayEnabled" Mode="TwoWay" />
+                                                            </CheckBox.IsChecked>
+                                                        </CheckBox>
+                                                        <CheckBox x:Uid="/Resources/QuietHoursPage_RepeatFridayCheckBox" Content="$Friday" Margin="0,0,0,12">
+                                                            <CheckBox.IsChecked>
+                                                                <Binding Path="IsRepeatFridayEnabled" Mode="TwoWay" />
+                                                            </CheckBox.IsChecked>
+                                                        </CheckBox>
+                                                        <CheckBox x:Uid="/Resources/QuietHoursPage_RepeatSaturdayCheckBox" Content="$Saturday" Margin="0,0,0,12">
+                                                            <CheckBox.IsChecked>
+                                                                <Binding Path="IsRepeatSaturdayEnabled" Mode="TwoWay" />
+                                                            </CheckBox.IsChecked>
+                                                        </CheckBox>
+                                                        <CheckBox x:Uid="/Resources/QuietHoursPage_RepeatSundayCheckBox" Content="$Sunday" Margin="0,0,0,12">
+                                                            <CheckBox.IsChecked>
+                                                                <Binding Path="IsRepeatSundayEnabled" Mode="TwoWay" />
+                                                            </CheckBox.IsChecked>
+                                                        </CheckBox>
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                            </Flyout.Content>
+                                        </Flyout>
+                                    </Button.Flyout>
+                                </Button>
+                                <TimePicker x:Uid="/Resources/QuietHoursPage_StartTimePicker" Margin="0,20,0,0" Header="$Start">
+                                    <TimePicker.Time>
+                                        <Binding Path="DNDScheduleStartTime" Mode="TwoWay" />
+                                    </TimePicker.Time>
+                                </TimePicker>
+                                <TimePicker x:Uid="/Resources/QuietHoursPage_EndTimePicker" Margin="0,20,0,0" Header="$End" FontFamily="Global User Interface">
+                                    <TimePicker.Time>
+                                        <Binding Path="DNDScheduleEndTime" Mode="TwoWay" />
+                                    </TimePicker.Time>
+                                </TimePicker>
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <TextBlock x:Uid="/Resources/QuietHoursPage_BreakthroughRulesHeader"
+                            Text="$Breakthrough rules"
+                            Margin="0,44,0,0"
+                            Style="{StaticResource SubtitleTextBlockStyle}"
+                            TextWrapping="WrapWholeWords"
+                            OpticalMarginAlignment="TrimSideBearings" />
+                        <Button x:Uid="/Resources/QuietHoursPage_EditBreakthroughListButton" Content="$Breakthrough list" Margin="0,12,0,0">
+                            <Button.Command>
+                                <Binding Path="EditBreakThroughListCommand" />
+                            </Button.Command>
+                        </Button>
+                        <TextBlock x:Uid="/Resources/QuietHoursPage_CallsGroupHeader" Text="$Calls" Margin="0,20,0,6" Style="{StaticResource BodyTextBlockStyle}" />
+                        <CheckBox x:Uid="/Resources/QuietHoursPage_CallMultiTryCheckBox" ContentTemplate="{StaticResource TextBlockWrapDataTemplate}" Content="$Anyone breaks through if they call 2 times in 3 minutes" Margin="0,0,0,12">
+                            <CheckBox.IsChecked>
+                                <Binding Path="MultiTryEnabled" Mode="TwoWay" />
+                            </CheckBox.IsChecked>
+                        </CheckBox>
+                        <CheckBox x:Uid="/Resources/QuietHoursPage_CallBreakthroughCheckBox" ContentTemplate="{StaticResource TextBlockWrapDataTemplate}" Content="$Callers on the list break through" Margin="0,0,0,12">
+                            <CheckBox.IsChecked>
+                                <Binding Path="InnerCircleEnabled" Mode="TwoWay" />
+                            </CheckBox.IsChecked>
+                        </CheckBox>
+                        <TextBlock x:Uid="/Resources/QuietHoursPage_TextsGroupHeader" Text="$Texts" Margin="0,10,0,6" Style="{StaticResource BodyTextBlockStyle}" />
+                        <RadioButton x:Uid="/Resources/QuietHoursPage_TextBreakthroughRadioButton" GroupName="TextGroup" ContentTemplate="{StaticResource TextBlockWrapDataTemplate}" Content="$People on the list break through" Margin="0,0,0,12">
+                            <RadioButton.IsChecked>
+                                <Binding Path="IsTextBreakThroughAuto" Mode="TwoWay" />
+                            </RadioButton.IsChecked>
+                        </RadioButton>
+                        <RadioButton x:Uid="/Resources/QuietHoursPage_TextBreakthroughNoOneRadioButton" GroupName="TextGroup" ContentTemplate="{StaticResource TextBlockWrapDataTemplate}" Content="$No one can break through" Margin="0,0,0,12">
+                            <RadioButton.IsChecked>
+                                <Binding Path="IsTextBreakThroughNoOne" Mode="TwoWay" />
+                            </RadioButton.IsChecked>
+                        </RadioButton>
+                        <CheckBox x:Uid="/Resources/QuietHoursPage_TextAutoReplyCheckBox" ContentTemplate="{StaticResource TextBlockWrapDataTemplate}" Content="$Send a text to contacts who aren't allowed through saying that I'm busy right now" Margin="0,0,0,12">
+                            <CheckBox.IsChecked>
+                                <Binding Path="AutoReplyEnabled" Mode="TwoWay" />
+                            </CheckBox.IsChecked>
+                        </CheckBox>
+                        <TextBlock x:Uid="/Resources/QuietHoursPage_TextAutoReplyHeader" Text="$AutoReplyHeader" Margin="28,0,0,0" Style="{StaticResource BaseTextBlockStyle}">
+                            <TextBlock.Visibility>
+                                <Binding Path="IsAutoReplyTextVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <TextBlock Margin="28,8,0,0" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap">
+                            <TextBlock.Text>
+                                <Binding Path="AutoReplyText" />
+                            </TextBlock.Text>
+                            <TextBlock.Visibility>
+                                <Binding Path="IsAutoReplyTextVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                    </StackPanel.Children>
+                </StackPanel>
+            </ScrollViewer.Content>
+        </ScrollViewer>
+    </Page.Content>
+</Page>

@@ -1,0 +1,43 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:Cortana.UI.Common"
+    xmlns:local="using:Cortana.UI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Cortana.UI.Views.GuiFormLocationPicker"
+    IsTabStop="False">
+    <UserControl.Resources>
+        <common:StringToVisibilityConverter x:Key="StringToVisibilityConverter" />
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Button x:Name="Button" HorizontalAlignment="Left" VerticalAlignment="Top" Style="{StaticResource CortanaPickerButtonStyle}">
+            <Button.Name>
+                <Binding Path="AccessibleName" />
+            </Button.Name>
+            <Button.Content>
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <TextBlock Row="0" Margin="0" Foreground="{ThemeResource SystemBaseHighBrush}" Style="{StaticResource TitleTextBlockStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="NameField.Content" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <TextBlock Row="1" Margin="0" Foreground="{ThemeResource SystemBaseHighBrush}" Style="{StaticResource BodyTextBlockStyle}">
+                            <TextBlock.Text>
+                                <Binding Path="SubtextField.Content" />
+                            </TextBlock.Text>
+                            <TextBlock.Visibility>
+                                <Binding Path="SubtextField.Content" Converter="{StaticResource StringToVisibilityConverter}" FallbackValue="Collapsed" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                    </Grid.Children>
+                </Grid>
+            </Button.Content>
+        </Button>
+    </UserControl.Content>
+</UserControl>

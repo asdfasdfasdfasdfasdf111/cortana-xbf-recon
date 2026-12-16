@@ -1,0 +1,85 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:RemindersUI.Views"
+    x:Class="RemindersUI.Views.InkNotesItemPage"
+    IsTabStop="False">
+    <Page.DataContext>
+        <Binding Source="{StaticResource ViewModelLocator}" Path="InkNotesItemPage" />
+    </Page.DataContext>
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="InkCanvasBackgroundBrush" Color="#FFEBEBEB" />
+                    <SolidColorBrush x:Key="LocalCenterTextForegroundBrush" Color="#33000000" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="InkCanvasBackgroundBrush" Color="#FFEBEBEB" />
+                    <SolidColorBrush x:Key="LocalCenterTextForegroundBrush" Color="#33000000" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="InkCanvasBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="LocalCenterTextForegroundBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <Style x:Key="LocalCenterTextBlockStyle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="Foreground" Value="{ThemeResource LocalCenterTextForegroundBrush}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="FontWeight" Value="Light" />
+                <Setter Property="FontSize" Value="46" />
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+    <Page.Content>
+        <Grid x:Name="InkItemGrid">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <Grid Background="#FF000000" Visibility="Collapsed" />
+                <Canvas x:Name="InkingArea" Background="{ThemeResource InkCanvasBackgroundBrush}" HorizontalAlignment="Left" IsTapEnabled="False" Row="1">
+                    <Canvas.Width>
+                        <Binding Path="ActualWidth" ElementName="InkItemGrid" />
+                    </Canvas.Width>
+                </Canvas>
+                <InkCanvas x:Name="InkingCanvas" HorizontalAlignment="Left" Row="1">
+                    <InkCanvas.Width>
+                        <Binding Path="ActualWidth" ElementName="InkItemGrid" />
+                    </InkCanvas.Width>
+                </InkCanvas>
+                <Canvas x:Name="DrawCanvasAbove"
+                    Row="1"
+                    HorizontalAlignment="Left"
+                    Opacity="0.05"
+                    Background="#FF0000FF"
+                    IsTapEnabled="False">
+                    <Canvas.Width>
+                        <Binding Path="ActualWidth" ElementName="InkItemGrid" />
+                    </Canvas.Width>
+                    <Canvas.Visibility>
+                        <Binding Path="IsInkingDisabled" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </Canvas.Visibility>
+                </Canvas>
+                <ProgressRing x:Name="ProgressBar" Row="1" HorizontalAlignment="Center">
+                    <ProgressRing.Width>
+                        <Binding Path="ActualWidth" ElementName="inkItemGrid" />
+                    </ProgressRing.Width>
+                    <ProgressRing.IsActive>
+                        <Binding Path="IsInkingDisabled" />
+                    </ProgressRing.IsActive>
+                </ProgressRing>
+                <TextBlock x:Uid="/RemindersUIResources/InkNotesItemPage_DefaultPrompt" Row="1" Style="{StaticResource LocalCenterTextBlockStyle}">
+                    <TextBlock.Visibility>
+                        <Binding Path="IsNewNote" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

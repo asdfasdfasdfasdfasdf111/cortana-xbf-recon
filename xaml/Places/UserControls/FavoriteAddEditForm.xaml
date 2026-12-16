@@ -1,0 +1,111 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Cortana.UI"
+    xmlns:common="using:Cortana.UI.Common"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Cortana.UI.Places.UserControls.FavoriteAddEditForm">
+    <UserControl.Resources>
+        <common:StringToVisibilityConverter x:Key="StringToVisibilityConverter" />
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <StackPanel Margin="12,6,12,0">
+                    <StackPanel.Children>
+                        <Border Height="10">
+                            <Border.Child>
+                                <ProgressBar IsIndeterminate="True">
+                                    <ProgressBar.Visibility>
+                                        <Binding Path="Ready" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                                    </ProgressBar.Visibility>
+                                </ProgressBar>
+                            </Border.Child>
+                        </Border>
+                        <TextBlock Foreground="{ThemeResource SystemBaseHighBrush}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="WrapWholeWords">
+                            <TextBlock.Text>
+                                <Binding Path="Name" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <TextBlock Margin="0,3,0,0" Foreground="{ThemeResource SystemBaseMediumBrush}" Style="{StaticResource BodyTextBlockStyle}" TextWrapping="WrapWholeWords">
+                            <TextBlock.Text>
+                                <Binding Path="SingleLineAddress" />
+                            </TextBlock.Text>
+                            <TextBlock.Visibility>
+                                <Binding Path="SingleLineAddress" Converter="{StaticResource StringToVisibilityConverter}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <TextBlock x:Name="FavoritesAddEditFormNicknameLabel" Margin="0,24,0,0" Style="{StaticResource BodyTextBlockStyle}">
+                            <TextBlock.Inlines>
+                                <Run x:Uid="FavoritesAddEditForm_NicknameLabel" />
+                                <Verbatim Value=" " />
+                                <Run x:Uid="FavoritesAddEditForm_OptionalFieldLabel" FontSize="12" Foreground="{ThemeResource SystemBaseMediumBrush}" />
+                            </TextBlock.Inlines>
+                        </TextBlock>
+                        <TextBox x:Name="NicknameTextBox">
+                            <TextBox.LabeledBy>
+                                <Binding ElementName="FavoritesAddEditFormNicknameLabel" />
+                            </TextBox.LabeledBy>
+                            <TextBox.Text>
+                                <Binding Path="Nickname" Mode="TwoWay" />
+                            </TextBox.Text>
+                        </TextBox>
+                        <ToggleSwitch Margin="0,28,0,0">
+                            <ToggleSwitch.LabeledBy>
+                                <Binding ElementName="FavoritesAddEditFormHomeLabel" />
+                            </ToggleSwitch.LabeledBy>
+                            <ToggleSwitch.IsOn>
+                                <Binding Path="IsHome" Mode="TwoWay" />
+                            </ToggleSwitch.IsOn>
+                            <ToggleSwitch.Header>
+                                <TextBlock x:Name="FavoritesAddEditFormHomeLabel" x:Uid="FavoritesAddEditForm_HomeLabel" Style="{StaticResource BodyTextBlockStyle}" />
+                            </ToggleSwitch.Header>
+                        </ToggleSwitch>
+                        <TextBlock x:Name="HomeWarningLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" TextWrapping="WrapWholeWords" LiveSetting="Assertive">
+                            <TextBlock.Text>
+                                <Binding Path="HomeWarningLabel" />
+                            </TextBlock.Text>
+                            <TextBlock.Visibility>
+                                <Binding Path="HomeWarningLabel" Converter="{StaticResource StringToVisibilityConverter}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <ToggleSwitch Margin="0,18,0,0">
+                            <ToggleSwitch.LabeledBy>
+                                <Binding ElementName="FavoritesAddEditFormWorkLabel" />
+                            </ToggleSwitch.LabeledBy>
+                            <ToggleSwitch.IsOn>
+                                <Binding Path="IsWork" Mode="TwoWay" />
+                            </ToggleSwitch.IsOn>
+                            <ToggleSwitch.Header>
+                                <TextBlock x:Name="FavoritesAddEditFormWorkLabel" x:Uid="FavoritesAddEditForm_WorkLabel" Style="{StaticResource BodyTextBlockStyle}" />
+                            </ToggleSwitch.Header>
+                        </ToggleSwitch>
+                        <TextBlock x:Name="WorkWarningLabel" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" TextWrapping="WrapWholeWords" LiveSetting="Assertive">
+                            <TextBlock.Text>
+                                <Binding Path="WorkWarningLabel" />
+                            </TextBlock.Text>
+                            <TextBlock.Visibility>
+                                <Binding Path="WorkWarningLabel" Converter="{StaticResource StringToVisibilityConverter}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                    </StackPanel.Children>
+                </StackPanel>
+                <CommandBar x:Name="ButtonBar" Background="{StaticResource AppBarBackgroundThemeBrush}" Row="1">
+                    <CommandBar.PrimaryCommands>
+                        <AppBarButton x:Uid="DefaultAppBarButton_Delete" Icon="Delete">
+                            <AppBarButton.Visibility>
+                                <Binding Path="IsEditOperation" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </AppBarButton.Visibility>
+                        </AppBarButton>
+                        <AppBarButton x:Name="AppBarButton_Save" x:Uid="DefaultAppBarButton_Save" Icon="Save" />
+                    </CommandBar.PrimaryCommands>
+                </CommandBar>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

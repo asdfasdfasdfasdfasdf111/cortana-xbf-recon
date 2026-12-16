@@ -1,0 +1,48 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Cortana.UI"
+    xmlns:common="using:Cortana.UI.Common"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Cortana.UI.Places.Views.SearchResultCompactCard">
+    <UserControl.Resources>
+        <common:StringToVisibilityConverter x:Key="StringToVisibilityConverter" />
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Border Padding="12,0,12,23">
+            <Border.Child>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Foreground="{ThemeResource SystemBaseHighBrush}" AutomationId="Name" Padding="0,0,0,3">
+                            <TextBlock.Text>
+                                <Binding Path="Name" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <TextBlock Row="1" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" AutomationId="Address">
+                            <TextBlock.Visibility>
+                                <Binding Path="SingleLineAddress" Converter="{StaticResource StringToVisibilityConverter}" Mode="OneTime" />
+                            </TextBlock.Visibility>
+                            <TextBlock.Text>
+                                <Binding Path="SingleLineAddress" Mode="OneTime" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <TextBlock Row="2" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}" AutomationId="PriceRange">
+                            <TextBlock.Visibility>
+                                <Binding Path="PriceRange" Converter="{StaticResource StringToVisibilityConverter}" Mode="OneTime" />
+                            </TextBlock.Visibility>
+                            <TextBlock.Text>
+                                <Binding Path="PriceRange" Mode="OneWay" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </Grid.Children>
+                </Grid>
+            </Border.Child>
+        </Border>
+    </UserControl.Content>
+</UserControl>

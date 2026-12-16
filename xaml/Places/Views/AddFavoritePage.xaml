@@ -1,0 +1,139 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:userControls="using:Cortana.UI.Places.Views"
+    xmlns:customControls="using:Cortana.UI.Places.CustomControls"
+    xmlns:common="using:Cortana.UI.Common"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:Windows.UI.Xaml.Controls"
+    x:Class="Cortana.UI.Places.Views.AddFavoritePage">
+    <Page.Resources>
+        <DataTemplate x:Key="SearchResultDataTemplate">
+            <DataTemplate.Template>
+                <userControls:SearchResultCompactCard />
+            </DataTemplate.Template>
+        </DataTemplate>
+        <SolidColorBrush x:Key="DefaultTextForegroundBrush" Color="#FF000000" />
+        <SolidColorBrush x:Key="ErrorTextForegroundBrush" Color="#FFFFC0CB" />
+        <Double x:Key="SubtleTextOpacity" Value="0.7" />
+        <Style x:Key="SearchListViewBaseStyle" TargetType="ListView">
+            <Setter Property="CanDragItems" Value="False" />
+            <Setter Property="CanReorderItems" Value="False" />
+            <Setter Property="IsItemClickEnabled" Value="True" />
+            <Setter Property="SelectionMode" Value="None" />
+            <Setter Property="ItemContainerStyle" Value="{StaticResource ListViewItemStyle}" />
+            <Setter Property="ItemContainerTransitions">
+                <Setter.Value>
+                    <TransitionCollection />
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <common:StringToVisibilityConverter x:Key="StringToVisibilityConverter" />
+        <common:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <Style x:Key="ListViewItemStyle" TargetType="ListViewItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <DataTemplate x:Key="HighlightsItemDataTemplate">
+            <DataTemplate.Template>
+                <Grid HorizontalAlignment="Left" Margin="0,16,16,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="32" />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <FontIcon
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            Margin="0,2,0,0"
+                            FontFamily="{StaticResource CortanaFontFamily}"
+                            FontSize="16">
+                            <FontIcon.Glyph>
+                                <Binding Path="Glyph" />
+                            </FontIcon.Glyph>
+                        </FontIcon>
+                        <TextBlock Column="1" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseHighBrush}">
+                            <TextBlock.Text>
+                                <Binding Path="PrimaryText" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <TextBlock Row="1" Column="1" Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource SystemBaseMediumBrush}">
+                            <TextBlock.Visibility>
+                                <Binding Path="SecondaryText" Converter="{StaticResource StringToVisibilityConverter}" />
+                            </TextBlock.Visibility>
+                            <TextBlock.Text>
+                                <Binding Path="SecondaryText" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </Grid.Children>
+                </Grid>
+            </DataTemplate.Template>
+        </DataTemplate>
+    </Page.Resources>
+    <Page.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <TextBlock x:Uid="AddFavoritePage_Header" Style="{StaticResource BaseTextBlockStyle}" Margin="12,10" />
+                <Grid x:Name="SearchPanel" HorizontalAlignment="Stretch" Row="1" Margin="12,0,12,14">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <AutoSuggestBox x:Name="SearchQueryBox" x:Uid="AddFavoritePage_SearchQueryBox" QueryIcon="Find" Margin="0,0,0,4" />
+                        <ProgressBar Row="1" VerticalAlignment="Top" IsIndeterminate="True">
+                            <ProgressBar.Visibility>
+                                <Binding Path="IsSearching" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </ProgressBar.Visibility>
+                        </ProgressBar>
+                    </Grid.Children>
+                </Grid>
+                <TextBlock
+                    Row="2"
+                    Margin="12"
+                    TextWrapping="Wrap"
+                    AutomationId="ErrorText"
+                    Style="{StaticResource BodyTextBlockStyle}">
+                    <TextBlock.Visibility>
+                        <Binding Path="ErrorMessage" Converter="{StaticResource StringToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                    <TextBlock.Text>
+                        <Binding Path="ErrorMessage" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <customControls:AutosuggestListView x:Name="AutosuggestList" x:Uid="AutosuggestList"
+                    Row="2"
+                    IsTabStop="True"
+                    Style="{StaticResource SearchListViewBaseStyle}"
+                    ItemTemplate="{StaticResource HighlightsItemDataTemplate}"
+                    AutomationId="AutosuggestList"
+                    LiveSetting="Assertive">
+                    <customControls:AutosuggestListView.ItemsSource>
+                        <Binding Path="Suggestions" />
+                    </customControls:AutosuggestListView.ItemsSource>
+                    <customControls:AutosuggestListView.Visibility>
+                        <Binding Path="ShowSuggestions" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </customControls:AutosuggestListView.Visibility>
+                </customControls:AutosuggestListView>
+                <customControls:PlacesListView x:Name="SearchResultsListView" x:Uid="AddFavoritePage_SearchResultsListView" Row="2" Style="{StaticResource SearchListViewBaseStyle}" ItemTemplate="{StaticResource SearchResultDataTemplate}" AutomationId="SearchResultsListView">
+                    <customControls:PlacesListView.Visibility>
+                        <Binding Path="ShowSuggestions" Converter="{StaticResource BooleanToVisibilityConverter}" ConverterParameter="!" />
+                    </customControls:PlacesListView.Visibility>
+                    <customControls:PlacesListView.ItemsSource>
+                        <Binding Path="Results" />
+                    </customControls:PlacesListView.ItemsSource>
+                </customControls:PlacesListView>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

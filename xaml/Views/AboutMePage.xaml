@@ -1,0 +1,63 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Cortana.UI"
+    xmlns:common="using:Cortana.UI.Common"
+    xmlns:views="using:Cortana.UI.Views"
+    xmlns:peopleControls="using:Microsoft.People.Controls"
+    x:Class="Cortana.UI.Views.AboutMePage">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../PersonPicture/Themes/Generic.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+    <Page.Content>
+        <StackPanel Margin="12,0,0,0">
+            <StackPanel.Children>
+                <Button x:Uid="/Resources/AboutMe_ChangeMyNameButton" Margin="0,20,0,0">
+                    <Button.Command>
+                        <Binding Path="ChangeMyNameButtonCommand" />
+                    </Button.Command>
+                </Button>
+                <TextBlock x:Uid="/Resources/AboutMe_ChangeMyNameCaption" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{StaticResource SecondaryForegroundBrush}" Margin="0,8,0,0" />
+                <TextBlock x:Uid="/Resources/AboutMe_PlacesTitle" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,44,0,0" />
+                <Button x:Uid="/Resources/AboutMe_PlacesButton" Margin="0,21,0,0">
+                    <Button.Command>
+                        <Binding Path="PlacesButtonCommand" />
+                    </Button.Command>
+                </Button>
+                <TextBlock x:Uid="/Resources/AboutMe_PlacesCaption" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{StaticResource SecondaryForegroundBrush}" Margin="0,8,0,0" />
+                <HyperlinkButton Margin="0,44,0,0" Foreground="{ThemeResource PrimaryForegroundBrush}">
+                    <HyperlinkButton.Command>
+                        <Binding Path="SignOutCommand" />
+                    </HyperlinkButton.Command>
+                    <HyperlinkButton.Visibility>
+                        <Binding Path="IsConnectedAccountVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </HyperlinkButton.Visibility>
+                    <HyperlinkButton.Content>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <peopleControls:PersonPicture Column="0" Width="32" Height="32" Margin="0,4,10,4">
+                                    <peopleControls:PersonPicture.ProfilePicture>
+                                        <Binding Path="ConnectedAccountPicture" />
+                                    </peopleControls:PersonPicture.ProfilePicture>
+                                </peopleControls:PersonPicture>
+                                <TextBlock Column="1" VerticalAlignment="Center">
+                                    <TextBlock.Text>
+                                        <Binding Path="ConnectedAccountUserName" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </Grid.Children>
+                        </Grid>
+                    </HyperlinkButton.Content>
+                </HyperlinkButton>
+            </StackPanel.Children>
+        </StackPanel>
+    </Page.Content>
+</Page>

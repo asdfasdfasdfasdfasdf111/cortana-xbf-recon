@@ -1,0 +1,187 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Cortana.UI.Views"
+    xmlns:common="using:Cortana.UI.Common"
+    x:Class="Cortana.UI.Views.NotebookPage"
+    IsTabStop="False">
+    <Page.State>
+        <Binding Path="NotebookVisualState" />
+    </Page.State>
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Dictionary.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <common:StringToVisibilityConverter x:Key="StringToVisibilityConverter" />
+            <common:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        </ResourceDictionary>
+    </Page.Resources>
+    <Page.Content>
+        <Grid>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="ApplicationState">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Normal" />
+                        <VisualState x:Name="Loading">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="ProgressBar">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.IsIndeterminate)" TargetName="ProgressBar">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="true" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="MainPage">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="NotebookContent">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="ButtonBar">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="AddButton">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="AddInterestPage">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="NotebookContent">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="InterestPage">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="NotebookContent">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="ButtonBar">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="SaveButton">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="DeleteButton">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="UnknownPage">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetProperty="(UIElement.Visibility)" TargetName="NotebookContent">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <ProgressBar x:Name="ProgressBar" IsTabStop="False" Visibility="Collapsed" Row="0" />
+                        <Grid x:Name="NotebookContent" Visibility="Collapsed" Row="1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <TextBlock x:Name="InterestTitleTextBlock" VerticalAlignment="Bottom" FontSize="20" Margin="10,0,0,0" Row="0">
+                                    <TextBlock.Visibility>
+                                        <Binding Path="InterestTitle" Converter="{StaticResource StringToVisibilityConverter}" />
+                                    </TextBlock.Visibility>
+                                    <TextBlock.Text>
+                                        <Binding Path="InterestTitle" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock x:Name="InterestSubtitleTextBlock" VerticalAlignment="Bottom" FontSize="16" Margin="10,5,0,0" Row="1">
+                                    <TextBlock.Visibility>
+                                        <Binding Path="InterestSubtitle" Converter="{StaticResource StringToVisibilityConverter}" />
+                                    </TextBlock.Visibility>
+                                    <TextBlock.Text>
+                                        <Binding Path="InterestSubtitle" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <local:HostedWebViewControl x:Name="NotebookWebView" Row="2" />
+                                <StackPanel x:Name="ButtonBar" Background="{StaticResource AppBarBackgroundThemeBrush}" HorizontalAlignment="Stretch" Visibility="Collapsed" Row="3">
+                                    <StackPanel.Children>
+                                        <StackPanel Margin="0" HorizontalAlignment="Right" Orientation="Horizontal">
+                                            <StackPanel.Children>
+                                                <Button x:Name="AddButton" x:Uid="AppBarButton_Add" Style="{StaticResource AddAppBarButtonStyle}" Visibility="Collapsed">
+                                                    <Button.Command>
+                                                        <Binding Path="AddCommand" />
+                                                    </Button.Command>
+                                                </Button>
+                                                <Button x:Name="SaveButton" x:Uid="AppBarButton_Save" Style="{StaticResource SaveAppBarButtonStyle}" Visibility="Collapsed">
+                                                    <Button.Command>
+                                                        <Binding Path="SaveCommand" />
+                                                    </Button.Command>
+                                                </Button>
+                                                <Button x:Name="DeleteButton" x:Uid="AppBarButton_Delete" Style="{StaticResource DeleteAppBarButtonStyle}" Visibility="Collapsed">
+                                                    <Button.Command>
+                                                        <Binding Path="DeleteCommand" />
+                                                    </Button.Command>
+                                                </Button>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

@@ -1,0 +1,41 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:Cortana.UI.Common"
+    xmlns:local="using:Cortana.UI.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Cortana.UI.Views.GuiFormLabel">
+    <UserControl.Resources>
+        <common:NullToVisibilityConverter x:Key="NullToCollapsedConverter" />
+        <common:TextSizeNameToTextSizeValueConverter x:Key="TextSizeNameToTextSizeValueConverter" />
+        <ControlTemplate x:Key="TransparentButtonTemplate" TargetType="Button">
+            <ControlTemplate.Template>
+                <Grid Background="#00FFFFFF" />
+            </ControlTemplate.Template>
+        </ControlTemplate>
+        <common:TextSizeNameToFontNameConverter x:Key="TextSizeNameToFontNameConverter" />
+        <common:StringCaseConverter x:Key="StringCaseConverter" />
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid HorizontalAlignment="Left" Margin="0,0,0,12">
+            <Grid.DataContext>
+                <Binding />
+            </Grid.DataContext>
+            <Grid.Children>
+                <TextBlock Foreground="{ThemeResource PrimaryForegroundBrush}" Style="{StaticResource BodyTextBlockStyle}">
+                    <TextBlock.FontFamily>
+                        <Binding Path="Text" Converter="{StaticResource TextSizeNameToFontNameConverter}" />
+                    </TextBlock.FontFamily>
+                    <TextBlock.FontSize>
+                        <Binding Path="Text" Converter="{StaticResource TextSizeNameToTextSizeValueConverter}" />
+                    </TextBlock.FontSize>
+                    <TextBlock.Text>
+                        <Binding Path="Text" Converter="{StaticResource StringCaseConverter}" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <Button HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Template="{StaticResource TransparentButtonTemplate}" />
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

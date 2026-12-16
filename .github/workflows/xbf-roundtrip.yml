@@ -1,0 +1,18 @@
+name: xbf-roundtrip
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  roundtrip:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: RoundTrip (XamlBinaryWriter)
+        run: dotnet run --project tools/RoundTrip/RoundTrip.csproj -c Release -- .
+      - name: XbfDump sanity (XbfAnalyzer re-parse)
+        run: dotnet run --project tools/XbfDump/XbfDump.csproj -c Release -- xbf/Views/SearchBoxControl.xbf xaml
