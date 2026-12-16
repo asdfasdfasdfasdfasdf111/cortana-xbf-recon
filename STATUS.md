@@ -19,3 +19,16 @@
 1) 打出 XamlBinaryWriter 返回的 error info（LineNumber/LinePosition）看报错原因；
 2) 用 XbfDump（XbfAnalyzer）解析 produced 的 XBF，和 xbf/ 的解析结果做「语义树对比」；
 3) 仍要做的 ①：手机 `Windows.UI.Xaml.dll` 的 XBF v2 reader 反编译验证（Ghidra 任务被 kill，尚未完成）。
+
+## 00:47 进展
+- 打出 error info 后定位到两类问题并修了第一类：
+  - `Value="…"` 写法的基元资源 (`<Double Value="0.4"/>`, `<Thickness Value="0"/>`, `<Color …>`) →
+    规范化成 `<x:Double>0.4</x:Double>` / `<Thickness>0</Thickness>` / `<Color>#FF999999</Color>`（60 行 6 文件）
+- 规范化后 error 位置往后跳了（说明有效），新 error 是 **自定义类型无法解析**：
+  `common:StringToVisibilityConverter` / `userControls:SearchResultCompactCard` /
+  `userControls:FavoriteAddEditForm` / `Grid.VisualStateGroups` 等 → 因为传的是 NullProvider
+  (所有 GetXamlType 都返回 null)。
+- 下一步：写一个能返回 **合成 IXamlType/IXamlMember** 的 IXamlMetadataProvider（按名字合成：
+  FullName=全名, IsConstructible=true, IsCollection/IsDictionary 按名字/后缀猜,
+  GetMember(name) 返回合成 IXamlMember）→ 让 XamlBinaryWriter 能把自定义类型也编出 XBF。
+- 待办：① 该 provider；② produced vs orig 语义树对比（XbfDump）；③ 手机 Windows.UI.Xaml.dll 的 reader 反编译。
