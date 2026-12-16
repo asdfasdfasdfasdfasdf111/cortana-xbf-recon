@@ -32,3 +32,18 @@
   FullName=全名, IsConstructible=true, IsCollection/IsDictionary 按名字/后缀猜,
   GetMember(name) 返回合成 IXamlMember）→ 让 XamlBinaryWriter 能把自定义类型也编出 XBF。
 - 待办：① 该 provider；② produced vs orig 语义树对比（XbfDump）；③ 手机 Windows.UI.Xaml.dll 的 reader 反编译。
+
+## 00:52 — SynthProvider 上线
+- 写了合成型 IXamlMetadataProvider（`tools/RoundTrip/synthprovider.cs`）：
+  GetXamlType(任意名字)→按名合成 IXamlType；GetXmlnsDefinitions 从 xaml 里的 `xmlns:xxx="using:Ns"` 生成；
+  IXamlType 补齐 Windows 10 SDK 的 AddToVector/AddToMap/RunInitializer；PS 里要用 GetConstructor([string]).Invoke 构造（Activator 绑不到）。
+- 结果：**17/53 页已经能产出 XBF**（App, EditFavoritePage, PlacesExperiencePage, AboutMePage, AnimatedImage,
+  CortanaWindow, FrameHostPage, HomeburgerMenuControl, InkNotesHostPage, QuietHoursPage,
+  GuiFormDatePicker(+Flyout), GuiFormLabel, GuiFormTimePickerFlyout, GuiInkImage, GuiReminderEntityListView, RemindersHostPage）
+  尺寸都比原 XBF 大（line info / 全量属性展开 / 编译器版本差异），**sameSize 仍 0**。
+- 剩下 36 页的 error 集中在几类「重建丢前缀」：
+  1. `<FontFamily x:Key=.. Value="..."/>` 还在用 Value 属性（没被上次规范化的类型清单覆盖）
+  2. `<UserControl.State>` / `<Page.State>` —— property element 的 owner 被写成了容器类型（XbfAnalyzer ToString 的 `TypeName + "." + prop`）
+  3. `Row="1"`（应是 `Grid.Row`）等 attached property 丢了 owner 前缀
+  4. `AutomationId=` 等个别属性 / `<Grid.VisualStateGroups>` 应为 `<VisualStateManager.VisualStateGroups>`
+- 下一步：按这几类做第二遍规范化（attached property 前缀、property element owner、FontFamily Value→内容、VisualStateManager）
