@@ -9,6 +9,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Probe IXamlMetadataProvider
+        shell: powershell
+        run: ./tools/RoundTrip/probe.ps1
       - name: RoundTrip via Windows PowerShell (WinRT XamlBinaryWriter)
         shell: powershell
         run: ./tools/RoundTrip/roundtrip.ps1
