@@ -26,7 +26,9 @@ Get-ChildItem xaml -Recurse -Filter *.xaml | ForEach-Object {
 }
 [System.IO.File]::WriteAllLines((Join-Path (Get-Location) 'xmlns.txt'), [string[]]$nsLines)
 "xmlns entries: $($nsLines.Count)"
-$provider = [Activator]::CreateInstance($asm.GetType('SynthProvider'), @((Join-Path (Get-Location) 'xmlns.txt')))
+$nsFile = Join-Path (Get-Location) 'xmlns.txt'
+$ctor = $asm.GetType('SynthProvider').GetConstructor(@([string]))
+$provider = $ctor.Invoke(@([string]$nsFile))
 "provider: $($provider.GetType().FullName)"
 
 function Await($WinRtTask, $ResultType) {
