@@ -58,3 +58,12 @@
   - `<UserControl.State>` / `<Page.State>`（owner 不明，3+3 处）
   - `NormalizedAnchorPoint=`（是否真有这属性待查）
   - 个别 Storyboard 内 `ObjectAnimationUsingKeyFrames TargetName="Content"` / `DoubleAnimationUsingKeyFrames …SplitViewControl` 报错（可能是 TargetName 指向的对象不在该 XAML 里）
+
+## 01:08 — pass4
+- 修了：ScrollViewer.* attached（VerticalScrollMode 等 14 个）、FlyoutBase.AttachedFlyout、
+  maps:MapControl.Location / NormalizedAnchorPoint
+- 结果：produced=0 → **18**（35/53 有产出）
+- 剩下 18 页主要是两类：
+  1. `<Page.State>` / `<UserControl.State>`（6 页，owner 类型未知）
+  2. Storyboard 里的 `TargetName=` 报错（GreetingsControl 12:42、Chrome 27:72、COOBEPage 26:96、Dictionary 317:88…）
+     —— TargetName 引用的对象在同一文件里有 x:Name，但仍报错，原因待查
