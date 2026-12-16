@@ -7,9 +7,9 @@
     xmlns:placesControls="using:Cortana.UI.Places.CustomControls"
     x:Class="Cortana.UI.Views.ReactiveCat1Control"
     IsTabStop="False">
-    <UserControl.State>
+    <common:VisualStateHelper.State>
         <Binding Path="VisualState" />
-    </UserControl.State>
+    </common:VisualStateHelper.State>
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>

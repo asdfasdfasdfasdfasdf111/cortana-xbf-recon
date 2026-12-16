@@ -5,9 +5,9 @@
     xmlns:common="using:Cortana.UI.Common"
     x:Class="Cortana.UI.Views.NotebookPage"
     IsTabStop="False">
-    <Page.State>
+    <common:VisualStateHelper.State>
         <Binding Path="NotebookVisualState" />
-    </Page.State>
+    </common:VisualStateHelper.State>
     <Page.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>

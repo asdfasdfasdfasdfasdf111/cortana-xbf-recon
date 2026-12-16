@@ -11,6 +11,15 @@ class Program
         {
             var r = new XbfReader(args[0]);
             if (mode == "json") Console.WriteLine(ToJson(r.RootObject));
+            else if (mode == "types")
+            {
+                foreach (var t in r.TypeTable) Console.WriteLine(t.Namespace?.Name + "|" + t.Name);
+            }
+            else if (mode == "props")
+            {
+                for (int i = 0; i < r.PropertyTable.Length; i++)
+                    Console.WriteLine(i + "\t" + r.PropertyTable[i].Name + "\t" + r.PropertyTable[i].Type?.Name);
+            }
             else Console.WriteLine(r.RootObject.ToString());
             return 0;
         }

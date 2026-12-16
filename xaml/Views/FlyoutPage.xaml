@@ -7,9 +7,9 @@
     xmlns:common="using:Cortana.UI.Common"
     x:Class="Cortana.UI.Views.FlyoutPage"
     IsTabStop="False">
-    <Page.State>
+    <common:VisualStateHelper.State>
         <Binding Path="PageVisualState" />
-    </Page.State>
+    </common:VisualStateHelper.State>
     <Page.Content>
         <Grid>
             <VisualStateManager.VisualStateGroups>

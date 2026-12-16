@@ -9,9 +9,9 @@
     <Page.DataContext>
         <Binding Source="{StaticResource ViewModelLocator}" Path="ReminderItemPage" />
     </Page.DataContext>
-    <Page.State>
+    <common:VisualStateHelper.State>
         <Binding Path="VisualState" />
-    </Page.State>
+    </common:VisualStateHelper.State>
     <Page.Resources>
         <common:NullToVisibilityConverter x:Key="NullToCollapsedConverter" />
         <DataTemplate x:Key="TimeTriggerEditorTemplate">

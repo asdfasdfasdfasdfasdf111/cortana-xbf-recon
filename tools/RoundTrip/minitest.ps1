@@ -33,19 +33,71 @@ function TryWrite2($name, $xamlText) {
     } catch { "$name EXCEPTION $($_.Exception.Message)" }
 }
 
-$hdr = '<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Cortana.UI.Views">'
+$sv = [Windows.UI.Xaml.Controls.ScrollViewer, Windows.UI.Xaml, ContentType=WindowsRuntime]
+$sv.GetProperties() | Where-Object { $_.Name -like '*Placeholder*' } | ForEach-Object { "SVPROP $($_.Name)" }
+$clip = [Windows.UI.Xaml.Media.Clip, Windows.UI.Xaml, ContentType=WindowsRuntime]
+$clip.GetProperties() | ForEach-Object { "CLIPPROP $($_.Name)" }
+
+$hdr = '<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">'
 $ftr = '</UserControl>'
 
-function Res($name, $inner) {
-    TryWrite2 $name ($hdr + "`n  <Grid x:Name=`"G`">`n    <Grid.Resources>`n" + $inner + "`n    </Grid.Resources>`n    <TextBlock Text=`"x`"/>`n  </Grid>`n" + $ftr)
-}
+$sX1 = $hdr + @'
+  <Grid x:Name="G">
+    <Grid.Children>
+      <Button x:Name="B">
+        <Button.Resources>
+          <Storyboard x:Key="S">
+            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="B" Storyboard.TargetProperty="Visibility">
+              <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+            </ObjectAnimationUsingKeyFrames>
+          </Storyboard>
+        </Button.Resources>
+      </Button>
+    </Grid.Children>
+  </Grid>
+'@ + $ftr
+TryWrite2 'X1 DOKF value attr' $sX1
 
-Res 'L empty storyboard' '<Storyboard x:Key="S"/>'
-Res 'M sb duration' '<Storyboard x:Key="S" Duration="0:0:0.05"/>'
-Res 'N sb + DA bare' '<Storyboard x:Key="S"><DoubleAnimation/></Storyboard>'
-Res 'O sb + DA duration' '<Storyboard x:Key="S"><DoubleAnimation Duration="0:0:0.05"/></Storyboard>'
-Res 'P sb + DA to' '<Storyboard x:Key="S"><DoubleAnimation To="0"/></Storyboard>'
-Res 'Q sb + DA targetname' '<Storyboard x:Key="S"><DoubleAnimation TargetName="G"/></Storyboard>'
-Res 'R sb + DA targetprop' '<Storyboard x:Key="S"><DoubleAnimation TargetProperty="Opacity"/></Storyboard>'
+$sX2 = $hdr + @'
+  <Grid x:Name="G">
+    <Grid.Children>
+      <Button x:Name="B">
+        <Button.Resources>
+          <Storyboard x:Key="S">
+            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="B" Storyboard.TargetProperty="Visibility">
+              <DiscreteObjectKeyFrame KeyTime="0">
+                <DiscreteObjectKeyFrame.Value>
+                  <Visibility>Visible</Visibility>
+                </DiscreteObjectKeyFrame.Value>
+              </DiscreteObjectKeyFrame>
+            </ObjectAnimationUsingKeyFrames>
+          </Storyboard>
+        </Button.Resources>
+      </Button>
+    </Grid.Children>
+  </Grid>
+'@ + $ftr
+TryWrite2 'X2 DOKF Visibility elem' $sX2
+
+$sX3 = $hdr + @'
+  <Grid x:Name="G">
+    <Grid.Children>
+      <Button x:Name="B">
+        <Button.Resources>
+          <Storyboard x:Key="S">
+            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="B" Storyboard.TargetProperty="Visibility">
+              <DiscreteObjectKeyFrame KeyTime="0">
+                <DiscreteObjectKeyFrame.Value>
+                  <Visibility Value="Visible"/>
+                </DiscreteObjectKeyFrame.Value>
+              </DiscreteObjectKeyFrame>
+            </ObjectAnimationUsingKeyFrames>
+          </Storyboard>
+        </Button.Resources>
+      </Button>
+    </Grid.Children>
+  </Grid>
+'@ + $ftr
+TryWrite2 'X3 DOKF Visibility Value attr (current form)' $sX3
 
 exit 0
