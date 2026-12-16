@@ -36,64 +36,16 @@ function TryWrite2($name, $xamlText) {
 $hdr = '<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:Cortana.UI.Views">'
 $ftr = '</UserControl>'
 
-$sF = $hdr + @'
-  <Grid x:Name="G">
-    <Grid.Resources>
-      <x:String x:Key="S">hi</x:String>
-    </Grid.Resources>
-    <TextBlock Text="x"/>
-  </Grid>
-'@ + $ftr
-TryWrite2 'F stringres' $sF
+function Res($name, $inner) {
+    TryWrite2 $name ($hdr + "`n  <Grid x:Name=`"G`">`n    <Grid.Resources>`n" + $inner + "`n    </Grid.Resources>`n    <TextBlock Text=`"x`"/>`n  </Grid>`n" + $ftr)
+}
 
-$sG = $hdr + @'
-  <Grid x:Name="G">
-    <Grid.Resources>
-      <SolidColorBrush x:Key="B" Color="Red"/>
-    </Grid.Resources>
-    <TextBlock Text="x"/>
-  </Grid>
-'@ + $ftr
-TryWrite2 'G brushres' $sG
-
-$sH = $hdr + @'
-  <Grid x:Name="G">
-    <Grid.Resources>
-      <Storyboard x:Key="S">
-        <DoubleAnimation TargetName="G" TargetProperty="Opacity" Duration="0:0:0.05" To="0"/>
-      </Storyboard>
-    </Grid.Resources>
-    <TextBlock Text="x"/>
-  </Grid>
-'@ + $ftr
-TryWrite2 'H storyboard direct child' $sH
-
-$sJ = $hdr + @'
-  <Grid x:Name="G">
-    <VisualStateManager.VisualStateGroups>
-      <VisualStateGroup x:Name="VGS">
-        <VisualState x:Name="V">
-          <VisualState.Storyboard>
-            <Storyboard>
-              <DoubleAnimation TargetName="G" TargetProperty="Opacity" Duration="0:0:0.05" To="0"/>
-            </Storyboard>
-          </VisualState.Storyboard>
-        </VisualState>
-      </VisualStateGroup>
-    </VisualStateManager.VisualStateGroups>
-    <TextBlock Text="x"/>
-  </Grid>
-'@ + $ftr
-TryWrite2 'J visualstate direct child' $sJ
-
-$sK = $hdr + @'
-  <Grid x:Name="G">
-    <Grid.Resources>
-      <local:MyThing x:Key="T"/>
-    </Grid.Resources>
-    <TextBlock Text="x"/>
-  </Grid>
-'@ + $ftr
-TryWrite2 'K custom resource type' $sK
+Res 'L empty storyboard' '<Storyboard x:Key="S"/>'
+Res 'M sb duration' '<Storyboard x:Key="S" Duration="0:0:0.05"/>'
+Res 'N sb + DA bare' '<Storyboard x:Key="S"><DoubleAnimation/></Storyboard>'
+Res 'O sb + DA duration' '<Storyboard x:Key="S"><DoubleAnimation Duration="0:0:0.05"/></Storyboard>'
+Res 'P sb + DA to' '<Storyboard x:Key="S"><DoubleAnimation To="0"/></Storyboard>'
+Res 'Q sb + DA targetname' '<Storyboard x:Key="S"><DoubleAnimation TargetName="G"/></Storyboard>'
+Res 'R sb + DA targetprop' '<Storyboard x:Key="S"><DoubleAnimation TargetProperty="Opacity"/></Storyboard>'
 
 exit 0
