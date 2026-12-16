@@ -9,19 +9,11 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: WinRT XamlBinaryWriter signature (diagnostic)
+      - name: RoundTrip via Windows PowerShell (WinRT XamlBinaryWriter)
         shell: powershell
-        run: |
-          $ErrorActionPreference = 'Continue'
-          try {
-            $t = [Windows.UI.Xaml.Markup.XamlBinaryWriter, Windows.UI.Xaml, ContentType=WindowsRuntime]
-            "TYPE: $($t.FullName)"
-            $t.GetMethods() | ForEach-Object { "METHOD: $($_.ToString())" }
-          } catch { "ERR: $_" }
+        run: ./tools/RoundTrip/roundtrip.ps1
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: RoundTrip (XamlBinaryWriter)
-        run: dotnet run --project tools/RoundTrip/RoundTrip.csproj -c Release -- .
       - name: XbfDump sanity (XbfAnalyzer re-parse)
         run: dotnet run --project tools/XbfDump/XbfDump.csproj -c Release -- xbf/Views/SearchBoxControl.xbf xaml
