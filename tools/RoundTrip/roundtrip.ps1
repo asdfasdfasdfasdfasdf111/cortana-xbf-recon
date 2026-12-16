@@ -13,10 +13,20 @@ $facade = Get-ChildItem 'C:\Program Files (x86)\Reference Assemblies\Microsoft\F
           Where-Object { Test-Path $_ } | Select-Object -First 1
 $refs = @('C:\Windows\System32\WinMetadata\Windows.UI.Xaml.winmd','C:\Windows\System32\WinMetadata\Windows.Foundation.winmd','System.Runtime.WindowsRuntime.dll')
 if ($facade) { $refs += $facade }
-$cscArgs = @('/nologo','/t:library','/out:provider.dll') + ($refs | ForEach-Object { '/r:' + $_ }) + @('tools\RoundTrip\provider.cs')
+$cscArgs = @('/nologo','/t:library','/out:provider.dll') + ($refs | ForEach-Object { '/r:' + $_ }) + @('tools\RoundTrip\provider.cs','tools\RoundTrip\synthprovider.cs')
 & $csc @cscArgs 2>&1 | Out-String | Write-Output
 $asm = [Reflection.Assembly]::LoadFrom((Resolve-Path provider.dll).Path)
-$provider = $asm.CreateInstance('NullProvider')
+$nsLines = New-Object System.Collections.Generic.HashSet[string]
+Get-ChildItem xaml -Recurse -Filter *.xaml | ForEach-Object {
+  $t = [System.IO.File]::ReadAllText($_.FullName)
+  [regex]::Matches($t, 'xmlns:[A-Za-z0-9_]+="using:([^"]+)"') | ForEach-Object {
+    $v = 'using:' + $_.Groups[1].Value
+    [void]$nsLines.Add($v + '|' + $_.Groups[1].Value)
+  }
+}
+[System.IO.File]::WriteAllLines((Join-Path (Get-Location) 'xmlns.txt'), [string[]]$nsLines)
+"xmlns entries: $($nsLines.Count)"
+$provider = [Activator]::CreateInstance($asm.GetType('SynthProvider'), @((Join-Path (Get-Location) 'xmlns.txt')))
 "provider: $($provider.GetType().FullName)"
 
 function Await($WinRtTask, $ResultType) {
