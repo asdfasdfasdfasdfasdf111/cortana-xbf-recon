@@ -51,12 +51,12 @@ foreach ($f in $files) {
         $ins  = New-Object 'System.Collections.Generic.List[Windows.Storage.Streams.IRandomAccessStream]'
         $outs = New-Object 'System.Collections.Generic.List[Windows.Storage.Streams.IRandomAccessStream]'
         $ins.Add($in); $outs.Add($out)
-        $null = [Windows.UI.Xaml.Markup.XamlBinaryWriter]::Write($ins, $outs, $provider)
+        $r = [Windows.UI.Xaml.Markup.XamlBinaryWriter]::Write($ins, $outs, $provider)
 
         $origLen = if (Test-Path $origPath) { (Get-Item $origPath).Length } else { -1 }
         $same = ($out.Size -eq $origLen)
         if ($same) { $exact++ } else { $diff++ }
-        "RT $rel produced=$($out.Size) orig=$origLen sameSize=$same"
+        "RT $rel produced=$($out.Size) orig=$origLen sameSize=$same errLn=$($r.LineNumber) errPos=$($r.LinePosition) inIdx=$($r.InputStreamIndex)"
     } catch {
         $err++
         "RT $rel EXCEPTION: $($_.Exception.Message)"
