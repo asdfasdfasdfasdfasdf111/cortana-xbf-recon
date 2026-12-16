@@ -12,15 +12,15 @@
             <SolidColorBrush x:Key="ChromeBackgroundBrush" Color="{StaticResource SystemChromeLowColor}" />
             <SolidColorBrush x:Key="ChromeParentBorderBrush" Color="{StaticResource SystemAltHighColor}" />
             <SolidColorBrush x:Key="ChromeWhiteBackgroundBrush" Color="#FFFFFFFF" />
-            <Thickness x:Key="CortanaHighContrastBorderThickness" Value="0" />
-            <Color x:Key="ColorPrevalenceDisabledGutterColor" Value="#FF999999" />
+            <Thickness x:Key="CortanaHighContrastBorderThickness">0</Thickness>
+            <Color x:Key="ColorPrevalenceDisabledGutterColor">#FF999999</Color>
             <SolidColorBrush x:Key="CortanaPickerButtonHoverBrush" Color="{StaticResource SystemChromeHighColor}" />
             <SolidColorBrush x:Key="ChromeHeaderTextBrush" Color="{StaticResource SystemBaseHighColor}" />
             <SolidColorBrush x:Key="SystemBaseLowBrush" Color="{StaticResource SystemBaseLowColor}" />
             <SolidColorBrush x:Key="SystemAltHighBrush" Color="{StaticResource SystemAltHighColor}" />
-            <Color x:Key="XboxClr-VideoSafeWhiteColor" Value="#FFEBEBEB" />
+            <Color x:Key="XboxClr-VideoSafeWhiteColor">#FFEBEBEB</Color>
             <SolidColorBrush x:Key="SystemAltMediumBrush" Color="{StaticResource SystemAltMediumColor}" />
-            <Double x:Key="Xbox-FocusInnerStrokeOpacity" Value="0.15" />
+            <x:Double x:Key="Xbox-FocusInnerStrokeOpacity">0.15</x:Double>
             <SolidColorBrush x:Key="SystemBaseMediumHighBrush" Color="{StaticResource SystemBaseMediumHighColor}" />
             <SolidColorBrush x:Key="SystemBaseHighBrush" Color="{StaticResource SystemBaseHighColor}" />
             <SolidColorBrush x:Key="AccentDark1Brush">
@@ -63,9 +63,9 @@
             <SolidColorBrush x:Key="CortanaPickerButtonBorderBrush" Color="{ThemeResource SystemAccentColor}" />
             <SolidColorBrush x:Key="IMECandidateWindowPlaceholderBackgroundBrush" Color="{StaticResource SystemAltHighColor}" />
             <SolidColorBrush x:Key="IMECandidateWindowPlaceholderBrush" Color="{StaticResource SystemBaseLowColor}" />
-            <Thickness x:Key="TurnTipBorderThemeThickness" Value="0" />
-            <Thickness x:Key="TurnTipTriangleThemeMargin" Value="0,0,8,0" />
-            <Color x:Key="XboxClr-VideoSafeBlackColor" Value="#FF101010" />
+            <Thickness x:Key="TurnTipBorderThemeThickness">0</Thickness>
+            <Thickness x:Key="TurnTipTriangleThemeMargin">0,0,8,0</Thickness>
+            <Color x:Key="XboxClr-VideoSafeBlackColor">#FF101010</Color>
             <SolidColorBrush x:Key="XboxClr-VideoSafeBlackBrush" Color="{StaticResource XboxClr-VideoSafeBlackColor}" />
             <SolidColorBrush x:Key="XboxClr-VideoSafeWhiteBrush" Color="{StaticResource XboxClr-VideoSafeWhiteColor}" />
         </ResourceDictionary>
@@ -76,15 +76,15 @@
             <SolidColorBrush x:Key="ChromeBackgroundBrush" Color="{StaticResource SystemChromeLowColor}" />
             <SolidColorBrush x:Key="ChromeParentBorderBrush" Color="{StaticResource SystemChromeLowColor}" />
             <SolidColorBrush x:Key="ChromeWhiteBackgroundBrush" Color="#FFFFFFFF" />
-            <Thickness x:Key="CortanaHighContrastBorderThickness" Value="0" />
-            <Color x:Key="ColorPrevalenceDisabledGutterColor" Value="#FF101010" />
+            <Thickness x:Key="CortanaHighContrastBorderThickness">0</Thickness>
+            <Color x:Key="ColorPrevalenceDisabledGutterColor">#FF101010</Color>
             <SolidColorBrush x:Key="CortanaPickerButtonHoverBrush" Color="{StaticResource SystemChromeHighColor}" />
             <SolidColorBrush x:Key="ChromeHeaderTextBrush" Color="{StaticResource SystemBaseHighColor}" />
             <SolidColorBrush x:Key="SystemBaseLowBrush" Color="{StaticResource SystemBaseLowColor}" />
             <SolidColorBrush x:Key="SystemAltHighBrush" Color="{StaticResource SystemAltHighColor}" />
-            <Color x:Key="XboxClr-VideoSafeWhiteColor" Value="#FFEBEBEB" />
+            <Color x:Key="XboxClr-VideoSafeWhiteColor">#FFEBEBEB</Color>
             <SolidColorBrush x:Key="SystemAltMediumBrush" Color="{StaticResource SystemAltMediumColor}" />
-            <Double x:Key="Xbox-FocusInnerStrokeOpacity" Value="0.15" />
+            <x:Double x:Key="Xbox-FocusInnerStrokeOpacity">0.15</x:Double>
             <SolidColorBrush x:Key="SystemBaseMediumHighBrush" Color="{StaticResource SystemBaseMediumHighColor}" />
             <SolidColorBrush x:Key="SystemBaseHighBrush" Color="{StaticResource SystemBaseHighColor}" />
             <SolidColorBrush x:Key="AccentDark1Brush">
@@ -127,9 +127,9 @@
             <SolidColorBrush x:Key="CortanaPickerButtonBorderBrush" Color="{ThemeResource SystemAccentColor}" />
             <SolidColorBrush x:Key="IMECandidateWindowPlaceholderBackgroundBrush" Color="{StaticResource SystemAltHighColor}" />
             <SolidColorBrush x:Key="IMECandidateWindowPlaceholderBrush" Color="{StaticResource SystemBaseLowColor}" />
-            <Thickness x:Key="TurnTipBorderThemeThickness" Value="0" />
-            <Thickness x:Key="TurnTipTriangleThemeMargin" Value="0,0,8,0" />
-            <Color x:Key="XboxClr-VideoSafeBlackColor" Value="#FF101010" />
+            <Thickness x:Key="TurnTipBorderThemeThickness">0</Thickness>
+            <Thickness x:Key="TurnTipTriangleThemeMargin">0,0,8,0</Thickness>
+            <Color x:Key="XboxClr-VideoSafeBlackColor">#FF101010</Color>
             <SolidColorBrush x:Key="XboxClr-VideoSafeBlackBrush" Color="{StaticResource XboxClr-VideoSafeBlackColor}" />
             <SolidColorBrush x:Key="XboxClr-VideoSafeWhiteBrush" Color="{StaticResource XboxClr-VideoSafeWhiteColor}" />
         </ResourceDictionary>
@@ -140,15 +140,15 @@
             <SolidColorBrush x:Key="ChromeBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
             <SolidColorBrush x:Key="ChromeParentBorderBrush" Color="{StaticResource SystemColorButtonTextColor}" />
             <SolidColorBrush x:Key="ChromeWhiteBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
-            <Thickness x:Key="CortanaHighContrastBorderThickness" Value="1" />
-            <Color x:Key="ColorPrevalenceDisabledGutterColor" Value="#FF1F1F1F" />
+            <Thickness x:Key="CortanaHighContrastBorderThickness">1</Thickness>
+            <Color x:Key="ColorPrevalenceDisabledGutterColor">#FF1F1F1F</Color>
             <SolidColorBrush x:Key="CortanaPickerButtonHoverBrush" Color="{ThemeResource SystemColorHighlightColor}" />
             <SolidColorBrush x:Key="ChromeHeaderTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
             <SolidColorBrush x:Key="SystemBaseLowBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
             <SolidColorBrush x:Key="SystemAltHighBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
-            <Color x:Key="XboxClr-VideoSafeWhiteColor" Value="#FFEBEBEB" />
+            <Color x:Key="XboxClr-VideoSafeWhiteColor">#FFEBEBEB</Color>
             <SolidColorBrush x:Key="SystemAltMediumBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
-            <Double x:Key="Xbox-FocusInnerStrokeOpacity" Value="0.15" />
+            <x:Double x:Key="Xbox-FocusInnerStrokeOpacity">0.15</x:Double>
             <SolidColorBrush x:Key="SystemBaseMediumHighBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
             <SolidColorBrush x:Key="SystemBaseHighBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
             <SolidColorBrush x:Key="AccentDark1Brush" Color="{ThemeResource SystemColorWindowColor}" />
@@ -167,9 +167,9 @@
             <SolidColorBrush x:Key="CortanaPickerButtonBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
             <SolidColorBrush x:Key="IMECandidateWindowPlaceholderBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
             <SolidColorBrush x:Key="IMECandidateWindowPlaceholderBrush" Color="{ThemeResource SystemColorWindowColor}" />
-            <Thickness x:Key="TurnTipBorderThemeThickness" Value="2" />
-            <Thickness x:Key="TurnTipTriangleThemeMargin" Value="0,-1,8,0" />
-            <Color x:Key="XboxClr-VideoSafeBlackColor" Value="#FF101010" />
+            <Thickness x:Key="TurnTipBorderThemeThickness">2</Thickness>
+            <Thickness x:Key="TurnTipTriangleThemeMargin">0,-1,8,0</Thickness>
+            <Color x:Key="XboxClr-VideoSafeBlackColor">#FF101010</Color>
             <SolidColorBrush x:Key="XboxClr-VideoSafeBlackBrush" Color="{StaticResource XboxClr-VideoSafeBlackColor}" />
             <SolidColorBrush x:Key="XboxClr-VideoSafeWhiteBrush" Color="{StaticResource XboxClr-VideoSafeWhiteColor}" />
         </ResourceDictionary>
@@ -295,7 +295,7 @@
             </Setter.Value>
         </Setter>
     </Style>
-    <Double x:Key="Xbox-TextFontSize" Value="15" />
+    <x:Double x:Key="Xbox-TextFontSize">15</x:Double>
     <SolidColorBrush x:Key="AccentHighBrush" Color="{ThemeResource SystemAccentColor}" />
     <FontFamily x:Key="SteeringWheelFontFamily" Value="/Assets/Fonts/StrgMDL2.ttf#Steering Wheel MDL2 Assets" />
     <FontFamily x:Key="ThemeFontFamily" Value="Segoe UI Symbol" />
@@ -597,8 +597,8 @@
         <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
         <Setter Property="Content" Value="" />
     </Style>
-    <Thickness x:Key="ButtonThemePadding" Value="0,0,-2,0" />
-    <Thickness x:Key="Xbox-DefaultTileBorderThickness" Value="2.6" />
+    <Thickness x:Key="ButtonThemePadding">0,0,-2,0</Thickness>
+    <Thickness x:Key="Xbox-DefaultTileBorderThickness">2.6</Thickness>
     <FontFamily x:Key="CortanaFontFamily" Value="/Assets/Fonts/CortMDL2.ttf#Cortana MDL2 Assets" />
     <Style x:Key="BasicTextStyle" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource ApplicationForegroundThemeBrush}" />
@@ -772,7 +772,7 @@
             </Setter.Value>
         </Setter>
     </Style>
-    <Thickness x:Key="Xbox-HomeburgerIconMargin" Value="8,10,0,0" />
+    <Thickness x:Key="Xbox-HomeburgerIconMargin">8,10,0,0</Thickness>
     <Style x:Key="MenuIconButtonStyle" TargetType="Button">
         <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
         <Setter Property="FontSize" Value="20" />
@@ -872,14 +872,14 @@
         <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
         <Setter Property="Content" Value="" />
     </Style>
-    <Double x:Key="TitleSafeRight" Value="48" />
-    <Double x:Key="TitleSafeTop" Value="22" />
+    <x:Double x:Key="TitleSafeRight">48</x:Double>
+    <x:Double x:Key="TitleSafeTop">22</x:Double>
     <Style x:Key="CompleteAppBarButtonStyle" TargetType="ButtonBase" BasedOn="{StaticResource AppBarButtonStyle}">
         <Setter Property="AutomationId" Value="CompleteAppBarButton" />
         <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
         <Setter Property="Content" Value="" />
     </Style>
-    <Thickness x:Key="TitleSafeSidesOnlyMargin" Value="24,0,48,0" />
+    <Thickness x:Key="TitleSafeSidesOnlyMargin">24,0,48,0</Thickness>
     <common:StringToVisibilityConverter x:Key="StringToVisibilityConverter" />
     <common:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
     <Style x:Key="Xbox-FocusedContentControlStyle" TargetType="ContentControl">
@@ -907,7 +907,7 @@
             </Setter.Value>
         </Setter>
     </Style>
-    <Double x:Key="TitleSafeLeft" Value="24" />
+    <x:Double x:Key="TitleSafeLeft">24</x:Double>
     <common:VisibilityToBooleanConverter x:Key="VisibilityToBooleanConverter" />
     <Style x:Key="PersonPictureContentStyle" TargetType="ContentControl">
         <Setter Property="Template">
@@ -992,9 +992,9 @@
             </Setter.Value>
         </Setter>
     </Style>
-    <Double x:Key="TitleSafeBottom" Value="66" />
-    <Thickness x:Key="TitleSafeMargin" Value="24,22,48,72" />
-    <Thickness x:Key="Xbox-DefaultTileInnerBorderThickness" Value="1.3" />
+    <x:Double x:Key="TitleSafeBottom">66</x:Double>
+    <Thickness x:Key="TitleSafeMargin">24,22,48,72</Thickness>
+    <Thickness x:Key="Xbox-DefaultTileInnerBorderThickness">1.3</Thickness>
     <SolidColorBrush x:Key="Xbox-BaseHighBrush" Color="{ThemeResource XboxClr-VideoSafeWhiteColor}" />
     <SolidColorBrush x:Key="Xbox-AltMediumBrush" Color="{ThemeResource XboxClr-VideoSafeBlackColor}" Opacity="0.6" />
     <SolidColorBrush x:Key="Xbox-FocusedContentControlStyleStaticBackgroundBrush" Color="{ThemeResource XboxClr-VideoSafeBlackColor}" />

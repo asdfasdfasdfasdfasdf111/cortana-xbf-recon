@@ -53,7 +53,7 @@
                             To="2" />
                     </Storyboard.Children>
                 </Storyboard>
-                <Double x:Key="InkNotesGreetingsLineWidth" Value="493" />
+                <x:Double x:Key="InkNotesGreetingsLineWidth">493</x:Double>
                 <Storyboard x:Key="OneLineGreetingWithWaitAnimation" Duration="00:00:03">
                     <Storyboard.Children>
                         <DoubleAnimation

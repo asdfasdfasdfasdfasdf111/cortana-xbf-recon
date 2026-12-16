@@ -19,9 +19,9 @@
                     <ControlTemplate.Template>
                         <Grid x:Name="ChromeRoot" Height="{TemplateBinding Height}" Width="{TemplateBinding Width}" VerticalAlignment="{TemplateBinding VerticalAlignment}" HorizontalAlignment="{TemplateBinding HorizontalAlignment}">
                             <Grid.Resources>
-                                <Thickness x:Key="ActionButtonMargin" Value="0,0,16,0" />
+                                <Thickness x:Key="ActionButtonMargin">0,0,16,0</Thickness>
                                 <common:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
-                                <Double x:Key="PersonaState80x80Scale" Value="1.57" />
+                                <x:Double x:Key="PersonaState80x80Scale">1.57</x:Double>
                                 <Storyboard x:Key="IsolatedLaunchFromBottomBoxStoryboard">
                                     <Storyboard.Children>
                                         <DoubleAnimationUsingKeyFrames TargetName="SplitViewControl" TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)">
@@ -38,7 +38,7 @@
                                         </DoubleAnimationUsingKeyFrames>
                                     </Storyboard.Children>
                                 </Storyboard>
-                                <Double x:Key="InkNotesHeaderWrapperHeight" Value="88" />
+                                <x:Double x:Key="InkNotesHeaderWrapperHeight">88</x:Double>
                                 <Storyboard x:Key="PageRefreshStoryboard">
                                     <Storyboard.Children>
                                         <DoubleAnimationUsingKeyFrames TargetName="ContentGrid" TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)">
@@ -121,7 +121,7 @@
                                         </DoubleAnimationUsingKeyFrames>
                                     </Storyboard.Children>
                                 </Storyboard>
-                                <Double x:Key="PersonaState28x28Scale" Value="0.55" />
+                                <x:Double x:Key="PersonaState28x28Scale">0.55</x:Double>
                                 <Storyboard x:Key="TransitionFromStartStoryboard">
                                     <Storyboard.Children>
                                         <DoubleAnimation
@@ -148,18 +148,18 @@
                                         </DoubleAnimation>
                                     </Storyboard.Children>
                                 </Storyboard>
-                                <Double x:Key="PersonaState34x34Scale" Value="0.67" />
-                                <Double x:Key="PersonaState48x48Scale" Value="0.95" />
-                                <Double x:Key="PersonaState76x76Scale" Value="1.5" />
-                                <Double x:Key="PersonaHostOneLineMargin" Value="-25" />
-                                <Double x:Key="PersonaGreetingPanelFullscreenOffset" Value="200" />
-                                <Double x:Key="GreetingsControlFullscreenOffset" Value="25" />
-                                <Double x:Key="PersonaGreetingPanelLargeOffset" Value="160" />
-                                <Thickness x:Key="PersonaGreetingPanelLargeMargins" Value="0,0,0,188" />
-                                <Double x:Key="GreetingsControlLargeOffset" Value="25" />
-                                <Double x:Key="InkNotesPersonaHostTranslateY" Value="-32" />
-                                <Double x:Key="InkNotesGreetingsControlTranslateX" Value="-24" />
-                                <Double x:Key="InkNotesGreetingsControlWidth" Value="541" />
+                                <x:Double x:Key="PersonaState34x34Scale">0.67</x:Double>
+                                <x:Double x:Key="PersonaState48x48Scale">0.95</x:Double>
+                                <x:Double x:Key="PersonaState76x76Scale">1.5</x:Double>
+                                <x:Double x:Key="PersonaHostOneLineMargin">-25</x:Double>
+                                <x:Double x:Key="PersonaGreetingPanelFullscreenOffset">200</x:Double>
+                                <x:Double x:Key="GreetingsControlFullscreenOffset">25</x:Double>
+                                <x:Double x:Key="PersonaGreetingPanelLargeOffset">160</x:Double>
+                                <Thickness x:Key="PersonaGreetingPanelLargeMargins">0,0,0,188</Thickness>
+                                <x:Double x:Key="GreetingsControlLargeOffset">25</x:Double>
+                                <x:Double x:Key="InkNotesPersonaHostTranslateY">-32</x:Double>
+                                <x:Double x:Key="InkNotesGreetingsControlTranslateX">-24</x:Double>
+                                <x:Double x:Key="InkNotesGreetingsControlWidth">541</x:Double>
                             </Grid.Resources>
                             <Grid.VisualStateGroups>
                                 <VisualStateGroup x:Name="ChromeStates">

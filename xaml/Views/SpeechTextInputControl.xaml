@@ -18,9 +18,9 @@
                     <SolidColorBrush x:Key="MobileSpeechButtonThinkingForegroundBrush" Color="{StaticResource SystemBaseMediumColor}" />
                     <SolidColorBrush x:Key="SpeechContentLabelActiveInputForegroundBrush" Color="{StaticResource SystemAltHighColor}" />
                     <SolidColorBrush x:Key="SpeechButtonNoFocusForegroundBrush" Color="{StaticResource SystemBaseMediumColor}" />
-                    <Color x:Key="SpeechTextInputGridHighOpacityBackgroundColor" Value="#F2FFFFFF" />
+                    <Color x:Key="SpeechTextInputGridHighOpacityBackgroundColor">#F2FFFFFF</Color>
                     <SolidColorBrush x:Key="SpeechTextInputGridHighOpacityBackgroundBrush" Color="{ThemeResource SpeechTextInputGridHighOpacityBackgroundColor}" />
-                    <Color x:Key="SpeechTextInputGridLowOpacityBackgroundColor" Value="#33FFFFFF" />
+                    <Color x:Key="SpeechTextInputGridLowOpacityBackgroundColor">#33FFFFFF</Color>
                     <SolidColorBrush x:Key="SpeechTextInputGridLowOpacityBackgroundBrush" Color="{ThemeResource SpeechTextInputGridLowOpacityBackgroundColor}" />
                     <SolidColorBrush x:Key="MobileSpeechTextInputControlBackgroundBrush" Color="#FF000000" />
                 </ResourceDictionary>
@@ -36,8 +36,8 @@
                     <SolidColorBrush x:Key="SpeechContentLabelActiveInputForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
                     <SolidColorBrush x:Key="SpeechButtonNoFocusForegroundBrush" Color="{StaticResource SystemBaseMediumColor}" />
                     <SolidColorBrush x:Key="SpeechTextInputGridHighOpacityBackgroundBrush" Color="{ThemeResource SystemAltHighColor}" />
-                    <Color x:Key="MobileSpeechTextInputControlBackgroundColor" Value="#FFD8D9DA" />
-                    <Color x:Key="SpeechTextInputGridLowOpacityBackgroundColor" Value="#FFD8D9DA" />
+                    <Color x:Key="MobileSpeechTextInputControlBackgroundColor">#FFD8D9DA</Color>
+                    <Color x:Key="SpeechTextInputGridLowOpacityBackgroundColor">#FFD8D9DA</Color>
                     <SolidColorBrush x:Key="SpeechTextInputGridLowOpacityBackgroundBrush" Color="{ThemeResource SpeechTextInputGridLowOpacityBackgroundColor}" />
                     <SolidColorBrush x:Key="MobileSpeechTextInputControlBackgroundBrush" Color="{ThemeResource MobileSpeechTextInputControlBackgroundColor}" />
                 </ResourceDictionary>

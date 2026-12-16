@@ -2,21 +2,21 @@
     <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Default">
             <SolidColorBrush x:Key="ForegroundBrush" Color="{ThemeResource SystemBaseHighColor}" />
-            <Double x:Key="EllipseStrokeThickness" Value="0" />
+            <x:Double x:Key="EllipseStrokeThickness">0</x:Double>
             <SolidColorBrush x:Key="EllipseFillBrush" Color="{ThemeResource SystemBaseHighColor}" />
-            <Double x:Key="EllipseOpacity" Value="0.4" />
+            <x:Double x:Key="EllipseOpacity">0.4</x:Double>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Light">
             <SolidColorBrush x:Key="ForegroundBrush" Color="{ThemeResource SystemBaseHighColor}" />
-            <Double x:Key="EllipseStrokeThickness" Value="0" />
+            <x:Double x:Key="EllipseStrokeThickness">0</x:Double>
             <SolidColorBrush x:Key="EllipseFillBrush" Color="{ThemeResource SystemBaseHighColor}" />
-            <Double x:Key="EllipseOpacity" Value="0.4" />
+            <x:Double x:Key="EllipseOpacity">0.4</x:Double>
         </ResourceDictionary>
         <ResourceDictionary x:Key="HighContrast">
             <SolidColorBrush x:Key="ForegroundBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
-            <Double x:Key="EllipseStrokeThickness" Value="1" />
+            <x:Double x:Key="EllipseStrokeThickness">1</x:Double>
             <SolidColorBrush x:Key="EllipseFillBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
-            <Double x:Key="EllipseOpacity" Value="1" />
+            <x:Double x:Key="EllipseOpacity">1</x:Double>
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
     <Style TargetType="local:PersonPicture">
