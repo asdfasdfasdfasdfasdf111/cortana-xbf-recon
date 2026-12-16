@@ -25,7 +25,7 @@
         <DataTemplate x:Key="LocationBasedReminderItemTemplate">
             <DataTemplate.Template>
                 <Grid Height="NaN">
-                    <Grid.AttachedFlyout>
+                    <FlyoutBase.AttachedFlyout>
                         <MenuFlyout>
                             <MenuFlyout.Items>
                                 <MenuFlyoutItem x:Uid="/RemindersUIResources/ReminderContextMenu_Delete" Text="$delete" CommandParameter="2">
@@ -35,7 +35,7 @@
                                 </MenuFlyoutItem>
                             </MenuFlyout.Items>
                         </MenuFlyout>
-                    </Grid.AttachedFlyout>
+                    </FlyoutBase.AttachedFlyout>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
@@ -127,7 +127,7 @@
         <DataTemplate x:Key="TimeBasedReminderItemTemplate">
             <DataTemplate.Template>
                 <Grid Height="NaN">
-                    <Grid.AttachedFlyout>
+                    <FlyoutBase.AttachedFlyout>
                         <MenuFlyout>
                             <MenuFlyout.Items>
                                 <MenuFlyoutItem x:Uid="/RemindersUIResources/ReminderContextMenu_Delete" Text="$delete" CommandParameter="2">
@@ -137,7 +137,7 @@
                                 </MenuFlyoutItem>
                             </MenuFlyout.Items>
                         </MenuFlyout>
-                    </Grid.AttachedFlyout>
+                    </FlyoutBase.AttachedFlyout>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
@@ -229,7 +229,7 @@
         <DataTemplate x:Key="PersonBasedReminderItemTemplate">
             <DataTemplate.Template>
                 <Grid Height="NaN">
-                    <Grid.AttachedFlyout>
+                    <FlyoutBase.AttachedFlyout>
                         <MenuFlyout>
                             <MenuFlyout.Items>
                                 <MenuFlyoutItem x:Uid="/RemindersUIResources/ReminderContextMenu_Delete" Text="$delete" CommandParameter="2">
@@ -239,7 +239,7 @@
                                 </MenuFlyoutItem>
                             </MenuFlyout.Items>
                         </MenuFlyout>
-                    </Grid.AttachedFlyout>
+                    </FlyoutBase.AttachedFlyout>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />

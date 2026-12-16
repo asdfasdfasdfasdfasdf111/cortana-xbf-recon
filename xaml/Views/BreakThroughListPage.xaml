@@ -36,7 +36,7 @@
                                     IsSwipeEnabled="False"
                                     IsItemClickEnabled="True"
                                     Margin="0,10,0,0"
-                                    VerticalScrollMode="Disabled">
+                                    ScrollViewer.VerticalScrollMode="Disabled">
                                     <ListView.ItemsSource>
                                         <Binding Source="{StaticResource BreakThroughContactsViewSource}" />
                                     </ListView.ItemsSource>
@@ -50,7 +50,7 @@
                                         <DataTemplate>
                                             <DataTemplate.Template>
                                                 <Grid>
-                                                    <Grid.AttachedFlyout>
+                                                    <FlyoutBase.AttachedFlyout>
                                                         <MenuFlyout>
                                                             <MenuFlyout.Items>
                                                                 <MenuFlyoutItem x:Uid="/Resources/BreakThroughListPage_RemoveMenuFlyoutItem" Text="$remove">
@@ -63,7 +63,7 @@
                                                                 </MenuFlyoutItem>
                                                             </MenuFlyout.Items>
                                                         </MenuFlyout>
-                                                    </Grid.AttachedFlyout>
+                                                    </FlyoutBase.AttachedFlyout>
                                                     <Grid.RowDefinitions>
                                                         <RowDefinition Height="Auto" />
                                                         <RowDefinition Height="Auto" />

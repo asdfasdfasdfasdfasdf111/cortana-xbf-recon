@@ -196,7 +196,7 @@
                             IsRightTapEnabled="False"
                             IsSwipeEnabled="False"
                             IsItemClickEnabled="False"
-                            VerticalScrollMode="Disabled"
+                            ScrollViewer.VerticalScrollMode="Disabled"
                             VerticalAlignment="Top"
                             HorizontalAlignment="Stretch"
                             SelectionMode="None">
@@ -392,7 +392,7 @@
                                 <Binding Path="IsSavingReminder" Converter="{StaticResource BooleanToVisibilityConverter}" />
                             </ProgressBar.Visibility>
                         </ProgressBar>
-                        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                        <ScrollViewer Grid.Row="0" ScrollViewer.VerticalScrollBarVisibility="Auto">
                             <ScrollViewer.Content>
                                 <Grid Margin="0">
                                     <Grid.RowDefinitions>

@@ -58,7 +58,7 @@
                     SelectionMode="None"
                     IsItemClickEnabled="True"
                     ItemTemplate="{StaticResource NotebookOfflineMenuItemTemplate}"
-                    VerticalScrollBarVisibility="Hidden">
+                    ScrollViewer.VerticalScrollBarVisibility="Hidden">
                     <ListView.ItemsSource>
                         <Binding Path="ListViewItems" />
                     </ListView.ItemsSource>

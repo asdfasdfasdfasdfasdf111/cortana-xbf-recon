@@ -975,7 +975,7 @@
                         <TranslateTransform />
                     </Grid.RenderTransform>
                     <Grid.Children>
-                        <ScrollViewer x:Name="ReactiveScrollViewer" VerticalScrollMode="Auto" VerticalScrollBarVisibility="Auto">
+                        <ScrollViewer x:Name="ReactiveScrollViewer" ScrollViewer.VerticalScrollMode="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto">
                             <ScrollViewer.Content>
                                 <StackPanel x:Name="ReactiveStackPanel" Margin="16,0">
                                     <StackPanel.Children>

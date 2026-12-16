@@ -66,14 +66,14 @@
                     <customControls:PlacesListView.ItemsSource>
                         <Binding Path="Items" />
                     </customControls:PlacesListView.ItemsSource>
-                    <customControls:PlacesListView.AttachedFlyout>
+                    <FlyoutBase.AttachedFlyout>
                         <MenuFlyout x:Name="FavoritesTapHoldMenu" Placement="Bottom">
                             <MenuFlyout.Items>
                                 <MenuFlyoutItem x:Name="EditCommand" x:Uid="PlacesPage_EditCommand" />
                                 <MenuFlyoutItem x:Uid="PlacesPage_DeleteCommand" />
                             </MenuFlyout.Items>
                         </MenuFlyout>
-                    </customControls:PlacesListView.AttachedFlyout>
+                    </FlyoutBase.AttachedFlyout>
                     <customControls:PlacesListView.ItemContainerStyle>
                         <Style TargetType="ListViewItem">
                             <Setter Property="HorizontalContentAlignment" Value="Stretch" />

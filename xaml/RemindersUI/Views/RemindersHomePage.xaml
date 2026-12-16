@@ -57,7 +57,7 @@
         <DataTemplate x:Key="LocationBasedReminderItemTemplate">
             <DataTemplate.Template>
                 <Grid Height="NaN">
-                    <Grid.AttachedFlyout>
+                    <FlyoutBase.AttachedFlyout>
                         <MenuFlyout>
                             <MenuFlyout.Items>
                                 <MenuFlyoutItem x:Uid="/RemindersUIResources/ReminderContextMenu_Complete" Text="$complete" CommandParameter="1">
@@ -72,7 +72,7 @@
                                 </MenuFlyoutItem>
                             </MenuFlyout.Items>
                         </MenuFlyout>
-                    </Grid.AttachedFlyout>
+                    </FlyoutBase.AttachedFlyout>
                     <Grid.Children>
                         <Grid x:Name="ReminderField">
                             <Grid.RowDefinitions>
@@ -214,7 +214,7 @@
         <DataTemplate x:Key="TimeBasedReminderItemTemplate">
             <DataTemplate.Template>
                 <Grid Height="NaN">
-                    <Grid.AttachedFlyout>
+                    <FlyoutBase.AttachedFlyout>
                         <MenuFlyout>
                             <MenuFlyout.Items>
                                 <MenuFlyoutItem x:Uid="/RemindersUIResources/ReminderContextMenu_Complete" Text="$complete" CommandParameter="1">
@@ -229,7 +229,7 @@
                                 </MenuFlyoutItem>
                             </MenuFlyout.Items>
                         </MenuFlyout>
-                    </Grid.AttachedFlyout>
+                    </FlyoutBase.AttachedFlyout>
                     <Grid.Children>
                         <Grid x:Name="ReminderField">
                             <Grid.RowDefinitions>
@@ -357,7 +357,7 @@
         <DataTemplate x:Key="PersonBasedReminderItemTemplate">
             <DataTemplate.Template>
                 <Grid Height="NaN">
-                    <Grid.AttachedFlyout>
+                    <FlyoutBase.AttachedFlyout>
                         <MenuFlyout>
                             <MenuFlyout.Items>
                                 <MenuFlyoutItem x:Uid="/RemindersUIResources/ReminderContextMenu_Complete" Text="$complete" CommandParameter="1">
@@ -372,7 +372,7 @@
                                 </MenuFlyoutItem>
                             </MenuFlyout.Items>
                         </MenuFlyout>
-                    </Grid.AttachedFlyout>
+                    </FlyoutBase.AttachedFlyout>
                     <Grid.Children>
                         <Grid x:Name="ReminderField">
                             <Grid.RowDefinitions>

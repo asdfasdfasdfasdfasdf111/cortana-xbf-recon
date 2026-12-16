@@ -311,7 +311,7 @@
                         <Binding Path="ShowProgressBar" Converter="{StaticResource BooleanToVisibilityConverter}" />
                     </ProgressBar.Visibility>
                 </ProgressBar>
-                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <ScrollViewer Grid.Row="1" ScrollViewer.VerticalScrollBarVisibility="Auto">
                     <ScrollViewer.Content>
                         <StackPanel>
                             <StackPanel.Resources>

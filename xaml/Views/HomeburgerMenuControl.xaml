@@ -103,9 +103,9 @@
                     SelectionMode="Single"
                     IsItemClickEnabled="True"
                     ItemTemplate="{StaticResource TopHomeburgerMenuItemTemplate}"
-                    VerticalScrollBarVisibility="Hidden"
+                    ScrollViewer.VerticalScrollBarVisibility="Hidden"
                     VerticalAlignment="Stretch"
-                    ShowsScrollingPlaceholders="False"
+                    ScrollViewer.ShowsScrollingPlaceholders="False"
                     AutomationProperties.AutomationId="HomeburgerMenuControl">
                     <local:HomeburgerMenuListView.SelectedItem>
                         <Binding Path="HomeburgerMenuSelectedItem" Mode="TwoWay" />
@@ -124,9 +124,9 @@
                     SelectionMode="None"
                     IsItemClickEnabled="True"
                     ItemTemplate="{StaticResource BottomHomeburgerMenuItemTemplate}"
-                    VerticalScrollBarVisibility="Hidden"
+                    ScrollViewer.VerticalScrollBarVisibility="Hidden"
                     VerticalAlignment="Bottom"
-                    ShowsScrollingPlaceholders="False"
+                    ScrollViewer.ShowsScrollingPlaceholders="False"
                     AutomationProperties.AutomationId="BottomHomeburgerMenuControl">
                     <local:HomeburgerMenuListView.ItemsSource>
                         <Binding Path="BottomMenuItems" />
