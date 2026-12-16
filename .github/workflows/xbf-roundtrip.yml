@@ -9,6 +9,15 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: WinRT XamlBinaryWriter signature (diagnostic)
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Continue'
+          try {
+            $t = [Windows.UI.Xaml.Markup.XamlBinaryWriter, Windows.UI.Xaml, ContentType=WindowsRuntime]
+            "TYPE: $($t.FullName)"
+            $t.GetMethods() | ForEach-Object { "METHOD: $($_.ToString())" }
+          } catch { "ERR: $_" }
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
