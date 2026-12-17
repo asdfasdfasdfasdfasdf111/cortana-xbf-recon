@@ -1,0 +1,28 @@
+name: pri-dump
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  dump:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: dump PRIs with makepri
+        shell: pwsh
+        run: |
+          $mk = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\makepri.exe" -ErrorAction SilentlyContinue |
+                Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $mk) { Write-Error "makepri not found"; exit 1 }
+          Write-Host "makepri = $($mk.FullName)"
+          New-Item -ItemType Directory -Force -Path pri-out | Out-Null
+          Get-ChildItem pri\*.pri | ForEach-Object {
+            $out = Join-Path "pri-out" ($_.BaseName + ".xml")
+            & $mk.FullName dump /if $_.FullName /of $out /o
+            Write-Host "dumped $out exists=$(Test-Path $out) size=$(if (Test-Path $out) {(Get-Item $out).Length})"
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pri-dump
+          path: pri-out
